@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="description" content="Spanish Shadowing Studio - 스페인어 440문장 섀도잉 학습 웹앱">
   <title>Shadow Cast - Spanish Shadowing Studio</title>
-  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="icon" type="image/png" href="./icons/logo.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="manifest" href="./manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,10 +43,11 @@
     <div class="max-w-xl mx-auto px-4 space-y-2">
       <!-- Top Title & Quick Actions -->
       <div class="h-12 flex items-center justify-between">
-        <div class="flex items-center gap-1.5 min-w-0">
+        <div class="flex items-center gap-2 min-w-0">
           <button id="headerBackBtn" aria-label="전체 학습으로 돌아가기" class="hidden w-8 h-8 rounded-lg bg-surface-container-low dark:bg-[#2b241f] border border-[#e6dfd3] dark:border-[#3d342d] items-center justify-center text-on-surface hover:text-primary hover:bg-surface-container transition-colors active:scale-95 shrink-0 focus:outline-none focus:ring-0" title="전체 학습으로 돌아가기">
             <span class="material-symbols-outlined text-[20px]">arrow_back</span>
           </button>
+          <img src="./icons/logo.png" alt="Shadow Cast" class="h-8 w-auto object-contain shrink-0 select-none" width="42" height="32">
           <h1 id="headerTitle" class="text-[18px] font-bold text-on-surface tracking-tight whitespace-nowrap">Shadow Cast</h1>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
@@ -123,14 +125,14 @@
         <!-- Shadowing Phase Progress -->
         <div class="space-y-1.5 pt-1">
           <div class="flex items-center justify-between text-[12px]">
-            <div id="phaseBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#ede5d6] text-[#634b2e] dark:bg-[#3d3126] dark:text-[#deb887] font-semibold shrink-0 border border-[#dfd4c0] dark:border-[#473d35]">
+            <div id="phaseBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-medium shrink-0">
               <span id="phaseIcon" class="material-symbols-outlined text-[14px]">headphones</span>
               <span><span id="phaseText">대기 중</span> <span id="countdownTimer"></span></span>
             </div>
             <span id="audioTimeLabel" class="text-on-surface-muted text-[11px] font-medium tracking-tight whitespace-nowrap shrink-0">단일 여성 음성</span>
           </div>
           <div class="h-2 w-full bg-surface-container dark:bg-[#332b25] rounded-full overflow-hidden flex">
-            <div id="speakingProgressFill" class="h-full bg-primary rounded-full will-change-[width]" style="width: 0%"></div>
+            <div id="speakingProgressFill" class="h-full bg-[#6B8E78] dark:bg-[#7DA68C] rounded-full will-change-[width]" style="width: 0%"></div>
           </div>
         </div>
       </section>
@@ -142,7 +144,7 @@
             <span class="material-symbols-outlined text-[20px] text-primary">skip_previous</span>
             <span class="text-[13px] font-bold text-on-surface">이전</span>
           </button>
-          <button id="transportMainPlay" class="w-full h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-md active:scale-95 transition-all hover:brightness-105">
+          <button id="transportMainPlay" class="w-full h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-md active:scale-95 transition-all hover:bg-[#B25336] active:bg-[#B25336]">
             <span id="playIconSpan" class="material-symbols-outlined text-[28px] fill">play_arrow</span>
           </button>
           <button id="transportNext" class="w-full h-12 rounded-xl bg-white dark:bg-[#2b241f] text-on-surface active:scale-95 transition-transform hover:bg-surface-highlight flex items-center justify-center gap-1.5 border border-[#ebe5db] dark:border-[#3d342d] shadow-sm">

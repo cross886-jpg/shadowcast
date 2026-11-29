@@ -7,14 +7,14 @@
   --on-surface: #29221c;
   --on-surface-variant: #665c54;
   --on-surface-muted: #7d736a;
-  --primary: #85613d;
+  --primary: #C86446;
+  --primary-hover: #B25336;
   --on-primary: #ffffff;
   --secondary: #634b2e;
   --secondary-container: #ede5d6;
   --border: #e6dfd3;
   --border-light: #ebe5db;
-  --speaking-bar: #85613d;
-  --speaking-bg: #ede5d6;
+  --audio-progress: #6B8E78;
   --spanish-point: #1A1918;
   --shadow-sm: 0 1px 3px rgba(99, 75, 46, 0.05);
   --shadow-card: 0 4px 16px rgba(99, 75, 46, 0.05);
@@ -29,14 +29,14 @@
   --on-surface: #f5eee6;
   --on-surface-variant: #c3b7ab;
   --on-surface-muted: #9c8e80;
-  --primary: #d4a373;
-  --on-primary: #29221c;
+  --primary: #D97254;
+  --primary-hover: #C86446;
+  --on-primary: #ffffff;
   --secondary: #deb887;
   --secondary-container: #3d3126;
   --border: #3d342d;
   --border-light: #473d35;
-  --speaking-bar: #d4a373;
-  --speaking-bg: #3d3126;
+  --audio-progress: #7DA68C;
   --spanish-point: #f5eee6;
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
   --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.4);
@@ -133,4 +133,19 @@ body {
 }
 .spanish-point-color {
   color: var(--spanish-point);
+}
+
+/* Primary buttons hover and active transitions */
+.bg-primary {
+  background-color: var(--primary);
+}
+button.bg-primary:hover,
+.level-chip.bg-primary:hover,
+#transportMainPlay:hover {
+  background-color: var(--primary-hover);
+}
+button.bg-primary:active,
+.level-chip.bg-primary:active,
+#transportMainPlay:active {
+  background-color: var(--primary-hover);
 }

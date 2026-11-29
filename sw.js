@@ -1,10 +1,13 @@
-const CACHE_NAME = 'shadowcast-v7';
+const CACHE_NAME = 'shadowcast-v10';
 const ASSETS = [
   './',
   './index.html',
   './css/style.css',
   './manifest.json',
-  './icons/icon.svg',
+  './icons/logo.png',
+  './icons/apple-touch-icon.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
   './i18n/ko.json',
   './i18n/en.json',
   './js/i18n.js',

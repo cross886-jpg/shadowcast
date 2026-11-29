@@ -106,13 +106,13 @@ export const UIRenderer = {
     const totalLabel = data.totalIterations === 0 ? '무제한' : `${data.totalIterations}회`;
 
     if (phase === 'listening') {
-      phaseBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#ede5d6] text-[#634b2e] dark:bg-[#3d3126] dark:text-[#deb887] font-semibold shrink-0 border border-[#dfd4c0] dark:border-[#473d35]';
+      phaseBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E6EFEA] text-[#3D5A47] dark:bg-[#1E2D24] dark:text-[#B4D5C0] font-semibold shrink-0 border border-[#C8DBD0] dark:border-[#2C4033]';
       phaseIcon.textContent = 'volume_up';
       phaseText.textContent = `듣기 (${data.iteration}/${totalLabel})`;
       countdownTimer.textContent = '청취 중';
       audioTimeLabel.textContent = '음성 출력';
       progressFill.style.width = '0%';
-      progressFill.className = 'h-full bg-primary rounded-full';
+      progressFill.className = 'h-full bg-[#6B8E78] dark:bg-[#7DA68C] rounded-full will-change-[width]';
     } else if (phase === 'speaking') {
       phaseBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#f3eee5] text-[#85613d] dark:bg-[#332b25] dark:text-[#d4a373] font-semibold shrink-0 border border-[#e6dfd3] dark:border-[#3d342d]';
       phaseIcon.textContent = 'mic';
@@ -120,7 +120,7 @@ export const UIRenderer = {
       countdownTimer.textContent = `${data.waitDuration.toFixed(1)}s`;
       audioTimeLabel.textContent = `반복 ${data.iteration}/${totalLabel}`;
       progressFill.style.width = '0%';
-      progressFill.className = 'h-full bg-primary dark:bg-[#d4a373] rounded-full';
+      progressFill.className = 'h-full bg-primary rounded-full will-change-[width]';
     } else {
       phaseBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-medium shrink-0';
       phaseIcon.textContent = 'headphones';
