@@ -39,7 +39,7 @@
 </head>
 <body class="flex flex-col min-h-screen">
   <!-- Sticky Header -->
-  <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-md border-b border-[#e6dfd3] dark:border-[#3d342d] pb-2.5 shadow-sm pt-[env(safe-area-inset-top,0px)] w-full">
+  <header class="sticky top-0 z-30 bg-surface border-b border-[#e6dfd3] dark:border-[#3d342d] pb-2.5 shadow-sm pt-[env(safe-area-inset-top,0px)] w-full">
     <div class="max-w-xl mx-auto px-4 space-y-2">
       <!-- Top Title & Quick Actions -->
       <div class="h-12 flex items-center justify-between">
@@ -47,7 +47,7 @@
           <button id="headerBackBtn" aria-label="전체 학습으로 돌아가기" class="hidden w-8 h-8 rounded-lg bg-surface-container-low dark:bg-[#2b241f] border border-[#e6dfd3] dark:border-[#3d342d] items-center justify-center text-on-surface hover:text-primary hover:bg-surface-container transition-colors active:scale-95 shrink-0 focus:outline-none focus:ring-0" title="전체 학습으로 돌아가기">
             <span class="material-symbols-outlined text-[20px]">arrow_back</span>
           </button>
-          <img src="./icons/logo.png" alt="Shadow Cast" class="h-8 w-auto object-contain shrink-0 select-none" width="42" height="32">
+          <img id="headerLogo" src="./icons/logo.png" alt="Shadow Cast" class="h-8 w-auto object-contain shrink-0 select-none" width="42" height="32">
           <h1 id="headerTitle" class="text-[18px] font-bold text-on-surface tracking-tight whitespace-nowrap">Shadow Cast</h1>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
@@ -72,13 +72,13 @@
 
       <!-- Category Selector + Scope Progress -->
       <div class="flex items-center gap-2 w-full">
-        <div class="relative min-w-0 flex-[3]">
+        <div class="relative min-w-0 flex-1">
           <select id="scopeSelect" class="w-full h-8 bg-surface-container dark:bg-[#2b241f] text-on-surface text-[12px] py-1 px-2.5 pr-6 rounded-lg appearance-none cursor-pointer focus:outline-none focus:ring-0 border border-[#e6dfd3] dark:border-[#3d342d] truncate">
             <option value="all">전체 주제 로딩 중...</option>
           </select>
           <span class="material-symbols-outlined absolute right-2 top-2 pointer-events-none text-on-surface-variant text-[14px]">expand_more</span>
         </div>
-        <div class="h-8 rounded-lg bg-surface-container dark:bg-[#2b241f] border border-[#e6dfd3] dark:border-[#3d342d] flex items-center justify-center gap-1.5 px-2 text-[11px] text-on-surface-variant font-medium min-w-0 shrink-0 flex-1">
+        <div class="h-8 rounded-lg bg-surface-container dark:bg-[#2b241f] border border-[#e6dfd3] dark:border-[#3d342d] flex items-center justify-center gap-1.5 px-2.5 text-[11px] text-on-surface-variant font-medium min-w-0 shrink-0">
           <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0"></span>
           <span class="truncate whitespace-nowrap">진도 <strong id="scopeProgressText" class="text-primary font-semibold">0/0</strong></span>
         </div>
@@ -97,11 +97,13 @@
 
       <!-- 1. Main Shadowing Audio Card (Fixed Height Layout) -->
       <section class="relative bg-surface-card rounded-xl px-5 py-4 shadow-sm h-[264px] flex flex-col justify-between border border-[#e6dfd3] dark:border-[#3d342d]">
-        <button id="bookmarkBtn" aria-label="북마크" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors active:scale-95 cursor-pointer z-10" title="즐겨찾기">
-          <span id="bookmarkIcon" class="material-symbols-outlined text-[20px]">star</span>
-        </button>
+        <div class="absolute top-3.5 right-3.5 flex items-center gap-1 z-10">
+          <button id="bookmarkBtn" aria-label="북마크" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors active:scale-95 cursor-pointer" title="즐겨찾기">
+            <span id="bookmarkIcon" class="material-symbols-outlined text-[20px]">star</span>
+          </button>
+        </div>
 
-        <div class="text-left pt-2 pb-1 h-[136px] flex flex-col justify-center overflow-y-auto pr-7">
+        <div class="text-left pt-2 pb-1 h-[136px] flex flex-col justify-center overflow-y-auto pr-10">
           <div id="spanishContainer" class="transition-opacity duration-200">
             <h2 id="spanishText" class="text-[21px] sm:text-[23px] font-bold spanish-point-color tracking-tight leading-snug">로딩 중...</h2>
           </div>
@@ -110,16 +112,22 @@
           </div>
         </div>
 
-        <!-- Visibility Toggle Controls -->
-        <div class="flex items-center gap-2 pt-2 border-t border-[#ede6d8] dark:border-[#3d342d]">
-          <button id="toggleEsBtn" class="flex-1 py-1 px-3 rounded-full bg-surface-container-low dark:bg-[#2b241f] hover:bg-surface-container text-[#634b2e] dark:text-[#deb887] border border-[#e6dfd3] dark:border-[#3d342d] flex items-center justify-center gap-1 text-[11px] font-medium transition-colors whitespace-nowrap active:scale-95">
-            <span class="material-symbols-outlined text-[13px]">visibility</span>
-            <span id="toggleEsLabel">스페인어 가리기</span>
-          </button>
-          <button id="toggleKoBtn" class="flex-1 py-1 px-3 rounded-full bg-surface-container-low dark:bg-[#2b241f] hover:bg-surface-container text-[#634b2e] dark:text-[#deb887] border border-[#e6dfd3] dark:border-[#3d342d] flex items-center justify-center gap-1 text-[11px] font-medium transition-colors whitespace-nowrap active:scale-95">
-            <span class="material-symbols-outlined text-[13px]">visibility</span>
-            <span id="toggleKoLabel">한국어 가리기</span>
-          </button>
+        <!-- Visibility & Completion Controls -->
+        <div class="pt-2 border-t border-[#ede6d8] dark:border-[#3d342d]">
+          <div class="grid grid-cols-3 gap-2 w-full">
+            <button id="toggleEsBtn" type="button" class="w-full h-8 rounded-lg bg-surface-container-low dark:bg-[#2b241f] hover:bg-surface-container text-[#634b2e] dark:text-[#deb887] border border-[#e6dfd3] dark:border-[#3d342d] flex items-center justify-center gap-1.5 text-[11px] font-medium transition-colors whitespace-nowrap active:scale-95 min-w-0 px-1 cursor-pointer">
+              <span class="text-[13px] leading-none shrink-0">🇪🇸</span>
+              <span id="toggleEsLabel" class="truncate">숨김</span>
+            </button>
+            <button id="toggleKoBtn" type="button" class="w-full h-8 rounded-lg bg-surface-container-low dark:bg-[#2b241f] hover:bg-surface-container text-[#634b2e] dark:text-[#deb887] border border-[#e6dfd3] dark:border-[#3d342d] flex items-center justify-center gap-1.5 text-[11px] font-medium transition-colors whitespace-nowrap active:scale-95 min-w-0 px-1 cursor-pointer">
+              <span class="text-[13px] leading-none shrink-0">🇰🇷</span>
+              <span id="toggleKoLabel" class="truncate">숨김</span>
+            </button>
+            <button id="completeBtn" type="button" aria-label="암기 완료 체크" class="w-full h-8 rounded-lg bg-surface-container-low dark:bg-[#2b241f] hover:bg-surface-container text-on-surface-variant border border-[#e6dfd3] dark:border-[#3d342d] flex items-center justify-center gap-1 text-[11px] font-medium transition-colors whitespace-nowrap active:scale-95 min-w-0 px-1 cursor-pointer" title="암기 완료 체크">
+              <span id="completeIcon" class="material-symbols-outlined text-[14px] shrink-0">check_circle</span>
+              <span id="completeLabel" class="truncate">암기 완료</span>
+            </button>
+          </div>
         </div>
 
         <!-- Shadowing Phase Progress -->
@@ -222,7 +230,7 @@
   <!-- Settings Full View (overlay screen) -->
   <div id="settingsView" class="fixed inset-0 z-50 overflow-y-auto bg-surface pb-safe safe-ad-area hidden">
     <!-- Settings Header -->
-    <header class="sticky top-0 w-full z-50 bg-surface/95 backdrop-blur-xl border-b border-[#e6dfd3] dark:border-[#3d342d] pt-[env(safe-area-inset-top,0px)]">
+    <header class="sticky top-0 w-full z-50 bg-surface border-b border-[#e6dfd3] dark:border-[#3d342d] pt-[env(safe-area-inset-top,0px)]">
       <div class="h-14 px-4 flex items-center justify-between max-w-xl mx-auto">
         <div class="flex items-center gap-2">
           <button id="closeSettingsViewBtn" aria-label="뒤로 가기" class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-surface-container text-on-surface transition-colors active:scale-95" type="button">
@@ -265,20 +273,6 @@
           </div>
           <div class="w-full bg-surface-container dark:bg-[#332b25] h-1.5 rounded-full overflow-hidden">
             <div id="settingsProgressBar" class="bg-primary h-full rounded-full transition-all duration-300" style="width: 0%"></div>
-          </div>
-        </div>
-
-        <!-- Quick Speed Bar (Synchronized with main controls) -->
-        <div class="pt-1 border-t border-[#e6dfd3]/60 dark:border-[#3d342d]">
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="text-[11px] font-semibold text-on-surface-muted">빠른 오디오 배속</span>
-          </div>
-          <div class="grid grid-cols-5 gap-1 bg-surface-container-low dark:bg-[#2b241f] p-1 rounded-xl">
-            <button data-speed="0.8" class="settings-speed-btn py-1.5 text-center rounded-lg text-[12px] font-medium" type="button">0.8x</button>
-            <button data-speed="1.0" class="settings-speed-btn py-1.5 text-center rounded-lg text-[12px] font-medium" type="button">1.0x</button>
-            <button data-speed="1.2" class="settings-speed-btn py-1.5 text-center rounded-lg text-[12px] font-medium" type="button">1.2x</button>
-            <button data-speed="1.5" class="settings-speed-btn py-1.5 text-center rounded-lg text-[12px] font-medium" type="button">1.5x</button>
-            <button data-speed="2.0" class="settings-speed-btn py-1.5 text-center rounded-lg text-[12px] font-medium" type="button">2.0x</button>
           </div>
         </div>
       </section>
@@ -324,11 +318,11 @@
               <span class="text-[13px] text-on-surface font-medium">원문 오디오 기본 속도</span>
             </div>
             <div class="grid grid-cols-5 gap-1 bg-surface-container-low dark:bg-[#2b241f] p-1 rounded-xl">
-              <button data-speed="0.8" class="settings-speed-btn py-1.5 text-center rounded-lg text-[12px]" type="button">0.8x</button>
+              <button data-speed="0.7" class="settings-speed-btn py-1.5 text-center rounded-lg text-[12px]" type="button">0.7x</button>
+              <button data-speed="0.85" class="settings-speed-btn py-1.5 text-center rounded-lg text-[12px]" type="button">0.85x</button>
               <button data-speed="1.0" class="settings-speed-btn py-1.5 text-center rounded-lg text-[12px]" type="button">1.0x</button>
               <button data-speed="1.2" class="settings-speed-btn py-1.5 text-center rounded-lg text-[12px]" type="button">1.2x</button>
               <button data-speed="1.5" class="settings-speed-btn py-1.5 text-center rounded-lg text-[12px]" type="button">1.5x</button>
-              <button data-speed="2.0" class="settings-speed-btn py-1.5 text-center rounded-lg text-[12px]" type="button">2.0x</button>
             </div>
           </div>
 
@@ -342,6 +336,36 @@
               <input id="settingAutoAdvance" class="sr-only peer" type="checkbox">
               <div class="w-11 h-6 bg-surface-container rounded-full peer peer-checked:bg-primary transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5 shadow-inner"></div>
             </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Memorization Management -->
+      <section class="space-y-2">
+        <div class="flex items-center gap-1.5 px-1">
+          <span class="material-symbols-outlined text-[18px] text-[#3D5A47] dark:text-[#B4D5C0]">check_circle</span>
+          <h2 class="text-[14px] text-on-surface font-bold">암기 완료 관리</h2>
+        </div>
+        <div class="bg-surface-card rounded-2xl p-4 border border-[#e6dfd3] dark:border-[#3d342d] shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[13px] text-on-surface font-medium block">미완료 문장 우선 이어하기</span>
+              <span class="text-[11px] text-on-surface-muted block mt-0.5">앱 시작 및 주제 선택 시 완료된 문장을 건너뛰고 시작</span>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input id="settingPrioritizeUncompleted" class="sr-only peer" type="checkbox">
+              <div class="w-11 h-6 bg-surface-container rounded-full peer peer-checked:bg-primary transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5 shadow-inner"></div>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t border-[#e6dfd3]/60 dark:border-[#3d342d]">
+            <div>
+              <span class="text-[13px] text-on-surface font-medium block">암기 완료 기록 초기화</span>
+              <span class="text-[11px] text-on-surface-muted block mt-0.5">완료 처리된 문장 기록을 모두 지우고 초기화합니다</span>
+            </div>
+            <button id="clearCompletedBtn" class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface text-[12px] font-medium hover:bg-surface-container-high transition-colors border border-[#e6dfd3] dark:border-[#3d342d] active:scale-95" type="button">
+              기록 초기화
+            </button>
           </div>
         </div>
       </section>
@@ -460,11 +484,11 @@
         <div class="bg-surface-card rounded-2xl p-4 border border-[#e6dfd3] dark:border-[#3d342d] shadow-sm space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <span class="text-[13px] text-on-surface font-medium block">학습 진도 데이터 초기화</span>
-              <span class="text-[11px] text-on-surface-muted block mt-0.5">완료 처리된 문장 기록을 초기화합니다</span>
+              <span class="text-[13px] text-on-surface font-medium block">학습 튜토리얼 다시 보기</span>
+              <span class="text-[11px] text-on-surface-muted block mt-0.5">국기 가리기 및 암기 완료 사용 가이드</span>
             </div>
-            <button id="clearProgressBtn" class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface text-[12px] font-medium hover:bg-surface-container-high transition-colors border border-[#e6dfd3] dark:border-[#3d342d]" type="button">
-              진도 초기화
+            <button id="showTutorialBtn" class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface text-[12px] font-medium hover:bg-surface-container-high transition-colors border border-[#e6dfd3] dark:border-[#3d342d]" type="button">
+              가이드 보기
             </button>
           </div>
 
@@ -578,6 +602,45 @@
           확인
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- First Launch Tutorial Modal -->
+  <div id="tutorialModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm bg-surface-card rounded-2xl p-5 border border-[#e6dfd3] dark:border-[#3d342d] shadow-xl space-y-4">
+      <div class="flex items-center gap-2.5 pb-3 border-b border-[#e6dfd3]/60 dark:border-[#3d342d]">
+        <img src="./icons/logo.png" alt="Shadow Cast Logo" class="w-8 h-8 object-contain rounded-lg">
+        <div>
+          <h2 class="text-[16px] font-bold text-on-surface tracking-tight">Shadow Cast 학습 가이드</h2>
+          <p class="text-[11px] text-on-surface-muted">효과적인 스페인어 섀도잉 루틴</p>
+        </div>
+      </div>
+
+      <div class="space-y-3 text-[13px] text-on-surface leading-relaxed">
+        <div class="flex items-start gap-2.5 p-3 rounded-xl bg-surface-container-low dark:bg-[#2b241f] border border-[#e6dfd3] dark:border-[#3d342d]">
+          <span class="text-[18px] shrink-0 mt-0.5">🇪🇸 🇰🇷</span>
+          <div>
+            <strong class="font-bold text-on-surface block mb-0.5">국기 버튼으로 가리기 섀도잉</strong>
+            <p class="text-[12px] text-on-surface-variant leading-normal">
+              스페인어·한국어 국기 버튼을 눌러 문장을 가리고, 귀로 먼저 듣고 입으로 따라 말하는 섀도잉 훈련을 해보세요.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-2.5 p-3 rounded-xl bg-surface-container-low dark:bg-[#2b241f] border border-[#e6dfd3] dark:border-[#3d342d]">
+          <span class="material-symbols-outlined text-[20px] text-[#3D5A47] dark:text-[#B4D5C0] shrink-0 mt-0.5">check_circle</span>
+          <div>
+            <strong class="font-bold text-on-surface block mb-0.5">외운 문장은 암기 완료 체크</strong>
+            <p class="text-[12px] text-on-surface-variant leading-normal">
+              외운 문장은 완료를 누르면 학습 진도에 반영되며, 다음 접속 시 미완료 문장부터 바로 이어집니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <button id="closeTutorialBtn" type="button" class="w-full py-2.5 rounded-xl bg-primary hover:bg-[#B25336] active:bg-[#B25336] text-on-primary font-bold text-[14px] shadow-sm transition-all active:scale-95 text-center cursor-pointer">
+        시작하기
+      </button>
     </div>
   </div>
 

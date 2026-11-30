@@ -5,7 +5,7 @@ export const WakeLock = {
   async request() {
     if (!('wakeLock' in navigator)) return;
     if (document.visibilityState !== 'visible') return;
-    if (sentinel !== null) return;
+    if (sentinel !== null && !sentinel.released) return;
     sentinel = await navigator.wakeLock.request('screen');
     sentinel.addEventListener('release', () => {
       sentinel = null;
@@ -14,8 +14,9 @@ export const WakeLock = {
 
   async release() {
     if (sentinel) {
-      await sentinel.release();
+      const lock = sentinel;
       sentinel = null;
+      await lock.release();
     }
   },
 

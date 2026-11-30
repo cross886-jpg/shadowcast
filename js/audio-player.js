@@ -1,5 +1,6 @@
 // Audio player module: Local MP3 file playback and shadowing loop with requestAnimationFrame.
 import { WakeLock } from './wake-lock.js';
+import { MediaSession } from './media-session.js';
 
 export const AudioPlayer = {
   isPlaying: false,
@@ -22,7 +23,9 @@ export const AudioPlayer = {
   callbacks: {
     onPhaseChange: () => {},
     onProgress: () => {},
-    onSentenceComplete: () => {}
+    onSentenceComplete: () => {},
+    onPrevious: () => {},
+    onNext: () => {}
   },
 
   getAudioUrl(sentence, lang = 'es', voice = 'female') {
@@ -59,12 +62,14 @@ export const AudioPlayer = {
   },
 
   start(sentence) {
-    this.stop();
+    this.stopAudio();
     this.currentSentence = sentence;
     this.currentIteration = 1;
     this.isPlaying = true;
     this.isPaused = false;
     WakeLock.request();
+    MediaSession.updateMetadata(sentence);
+    MediaSession.setPlaybackState('playing');
     this.playListeningPhase();
   },
 
@@ -209,6 +214,7 @@ export const AudioPlayer = {
     if (this.isPaused) {
       this.isPaused = false;
       WakeLock.request();
+      MediaSession.setPlaybackState('playing');
       if (this.currentPhase === 'listening') {
         if (this.audio && this.audio.src) {
           this.audio.play();
@@ -222,6 +228,7 @@ export const AudioPlayer = {
     } else {
       this.isPaused = true;
       WakeLock.release();
+      MediaSession.setPlaybackState('paused');
       if (this.currentPhase === 'listening' && this.audio) {
         this.audio.pause();
       } else if (this.currentPhase === 'speaking') {
@@ -243,13 +250,8 @@ export const AudioPlayer = {
     }
   },
 
-  stop() {
-    this.isPlaying = false;
-    this.isPaused = false;
-    this.currentPhase = 'idle';
-    this.speakingElapsedBeforePause = 0;
-    WakeLock.release();
-
+  stopAudio() {
+    this.cancelAnimation();
     if (this.audio) {
       this.audio.pause();
       this.audio.currentTime = 0;
@@ -257,11 +259,36 @@ export const AudioPlayer = {
       this.audio.onended = null;
       this.audio.onerror = null;
     }
+  },
 
-    this.cancelAnimation();
+  stop() {
+    this.isPlaying = false;
+    this.isPaused = false;
+    this.currentPhase = 'idle';
+    this.speakingElapsedBeforePause = 0;
+    this.stopAudio();
+    WakeLock.release();
+    MediaSession.setPlaybackState('none');
     this.callbacks.onPhaseChange('idle', { iteration: 0, totalIterations: this.repeatCount });
   }
 };
 
 WakeLock.bindVisibility(() => AudioPlayer.isPlaying && !AudioPlayer.isPaused);
+
+MediaSession.initHandlers({
+  onPlay: () => {
+    if (AudioPlayer.isPlaying && AudioPlayer.isPaused) {
+      AudioPlayer.togglePause();
+    } else if (AudioPlayer.currentSentence) {
+      AudioPlayer.start(AudioPlayer.currentSentence);
+    }
+  },
+  onPause: () => {
+    if (AudioPlayer.isPlaying && !AudioPlayer.isPaused) {
+      AudioPlayer.togglePause();
+    }
+  },
+  onPrevious: () => AudioPlayer.callbacks.onPrevious?.(),
+  onNext: () => AudioPlayer.callbacks.onNext?.()
+});
 

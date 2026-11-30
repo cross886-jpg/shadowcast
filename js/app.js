@@ -17,40 +17,22 @@ let appState = {
 };
 
 async function init() {
-  const domMap = {
-    spanishText: document.getElementById('spanishText'),
-    koreanText: document.getElementById('koreanText'),
-    spanishContainer: document.getElementById('spanishContainer'),
-    koreanContainer: document.getElementById('koreanContainer'),
-    bookmarkBtn: document.getElementById('bookmarkBtn'),
-    bookmarkIcon: document.getElementById('bookmarkIcon'),
-    phaseBadge: document.getElementById('phaseBadge'),
-    phaseIcon: document.getElementById('phaseIcon'),
-    phaseText: document.getElementById('phaseText'),
-    countdownTimer: document.getElementById('countdownTimer'),
-    audioTimeLabel: document.getElementById('audioTimeLabel'),
-    progressFill: document.getElementById('speakingProgressFill'),
-    vocabContainer: document.getElementById('vocabContainer'),
-    verbsContainer: document.getElementById('verbsContainer'),
-    verbsSection: document.getElementById('verbsSection'),
-    playlistContainer: document.getElementById('playlistContainer'),
-    scopeSelect: document.getElementById('scopeSelect'),
-    scopeProgressText: document.getElementById('scopeProgressText'),
-    scopeProgressBar: document.getElementById('scopeProgressBar'),
-    playIconSpan: document.getElementById('playIconSpan'),
-    repeatChipLabel: document.getElementById('repeatChipLabel'),
-    speedChipLabel: document.getElementById('speedChipLabel'),
-    waitChipLabel: document.getElementById('waitChipLabel')
-  };
+  const domIds = [
+    'spanishText', 'koreanText', 'spanishContainer', 'koreanContainer',
+    'completeBtn', 'completeIcon', 'bookmarkBtn',
+    'bookmarkIcon', 'phaseBadge', 'phaseIcon', 'phaseText', 'countdownTimer',
+    'audioTimeLabel', 'vocabContainer', 'verbsContainer', 'verbsSection',
+    'playlistContainer', 'scopeSelect', 'scopeProgressText', 'scopeProgressBar',
+    'playIconSpan', 'repeatChipLabel', 'speedChipLabel', 'waitChipLabel'
+  ];
+  const domMap = Object.fromEntries(domIds.map((id) => [id, document.getElementById(id)]));
+  domMap.progressFill = document.getElementById('speakingProgressFill');
 
   UIRenderer.init(domMap);
   applyTheme(getEffectiveTheme(appState.settings.theme, appState.settings.nightAutoDark));
 
-  if (appState.settings.defaultTextExposure === 'hide_es') {
-    appState.isEsHidden = true;
-  } else if (appState.settings.defaultTextExposure === 'hide_ko') {
-    appState.isKoHidden = true;
-  }
+  if (appState.settings.defaultTextExposure === 'hide_es') appState.isEsHidden = true;
+  else if (appState.settings.defaultTextExposure === 'hide_ko') appState.isKoHidden = true;
 
   if (!appState.settings.autoExpandVerbs) {
     document.getElementById('grammarContent').classList.add('hidden');
@@ -74,11 +56,20 @@ async function init() {
     onProgress: (phase, progress, remaining) => {
       UIRenderer.updateProgress(phase, progress, remaining);
     },
+    onPrevious: () => document.getElementById('transportPrev').click(),
+    onNext: () => document.getElementById('transportNext').click(),
     onSentenceComplete: (sentence) => {
-      Storage.setCompleted(sentence.id, true);
       if (appState.settings.autoAdvance) {
-        const nextId = DataLoader.getNextId(sentence.id, appState.currentLevel, appState.currentCategory, getActiveBookmarkIds());
-        selectSentence(nextId, true);
+        const list = getCurrentList();
+        if (list.length > 0) {
+          const idx = list.findIndex((s) => s.id === sentence.id);
+          const nextId = (idx === -1 || idx >= list.length - 1 ? list[0] : list[idx + 1]).id;
+          selectSentence(nextId, true);
+        } else {
+          AudioPlayer.stop();
+          refreshPlaylist();
+          updateScopeStats();
+        }
       } else {
         AudioPlayer.stop();
         refreshPlaylist();
@@ -92,15 +83,9 @@ async function init() {
       appState.settings = { ...appState.settings, ...changes };
       Storage.saveSettings(appState.settings);
 
-      if (changes.speed !== undefined) {
-        AudioPlayer.setSpeed(changes.speed);
-      }
-      if (changes.repeatCount !== undefined) {
-        AudioPlayer.setRepeatCount(changes.repeatCount);
-      }
-      if (changes.waitMultiplier !== undefined) {
-        AudioPlayer.setWaitMultiplier(changes.waitMultiplier);
-      }
+      if (changes.speed !== undefined) AudioPlayer.setSpeed(changes.speed);
+      if (changes.repeatCount !== undefined) AudioPlayer.setRepeatCount(changes.repeatCount);
+      if (changes.waitMultiplier !== undefined) AudioPlayer.setWaitMultiplier(changes.waitMultiplier);
       if (changes.theme !== undefined || changes.nightAutoDark !== undefined) {
         applyTheme(getEffectiveTheme(appState.settings.theme, appState.settings.nightAutoDark));
       }
@@ -109,28 +94,23 @@ async function init() {
         appState.isKoHidden = changes.defaultTextExposure === 'hide_ko';
         const sentence = DataLoader.getById(appState.currentSentenceId);
         if (sentence) {
-          UIRenderer.renderCard(sentence, Storage.isBookmarked(sentence.id), appState.isEsHidden, appState.isKoHidden);
+          UIRenderer.renderCard(sentence, Storage.isBookmarked(sentence.id), Storage.isCompleted(sentence.id), appState.isEsHidden, appState.isKoHidden);
         }
       }
       if (changes.autoExpandVerbs !== undefined) {
         const grammarContent = document.getElementById('grammarContent');
         const chevron = document.getElementById('grammarChevron');
         const label = document.getElementById('grammarToggleLabel');
-        if (changes.autoExpandVerbs) {
-          grammarContent.classList.remove('hidden');
-          chevron.textContent = 'expand_less';
-          label.textContent = '해설 가리기';
-        } else {
-          grammarContent.classList.add('hidden');
-          chevron.textContent = 'expand_more';
-          label.textContent = '해설 펼치기';
-        }
+        grammarContent.classList.toggle('hidden', !changes.autoExpandVerbs);
+        chevron.textContent = changes.autoExpandVerbs ? 'expand_less' : 'expand_more';
+        label.textContent = changes.autoExpandVerbs ? '해설 가리기' : '해설 펼치기';
       }
 
       updateMultiplierChips();
       SettingsView.renderOptions(appState.settings);
     },
     onClearCompleted: () => {
+      UIRenderer.updateCompletionUI(false);
       refreshPlaylist();
       updateScopeStats();
     },
@@ -140,20 +120,14 @@ async function init() {
   });
 
   updateHeaderProfile(Storage.getProfile());
-
   populateCategories();
 
-  const savedLastId = Storage.getLastId();
-  const initialSentence = DataLoader.getById(savedLastId) || DataLoader.getAll()[0];
-  if (initialSentence) {
-    selectSentence(initialSentence.id, false);
-  }
+  const currentList = getCurrentList();
+  const initialSentence = getResumeSentence(currentList);
+  selectSentence(initialSentence?.id || null, false);
 
   bindEventListeners(domMap);
-
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js');
-  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
 }
 
 function getActiveBookmarkIds() {
@@ -164,12 +138,22 @@ function getCurrentList() {
   return DataLoader.filter(appState.currentLevel, appState.currentCategory, getActiveBookmarkIds());
 }
 
+function getResumeSentence(list) {
+  if (!list || list.length === 0) return null;
+  if (!appState.settings.prioritizeUncompleted) return list[0];
+  const completed = Storage.getCompleted();
+  return list.find((s) => !completed.includes(s.id)) || list[0] || null;
+}
+
 function selectSentence(id, autoPlay = false) {
   const sentence = id ? DataLoader.getById(id) : null;
   if (!sentence) {
     appState.currentSentenceId = null;
     AudioPlayer.stop();
-    UIRenderer.renderCard(null, false, appState.isEsHidden, appState.isKoHidden);
+    const emptyMsg = appState.onlyBookmarks
+      ? { title: '즐겨찾기한 문장이 없습니다.', desc: '문장 카드의 별표를 눌러 추가해보세요.' }
+      : { title: '학습할 문장이 없습니다.', desc: '레벨이나 주제를 변경해보세요.' };
+    UIRenderer.renderCard(null, false, false, appState.isEsHidden, appState.isKoHidden, emptyMsg);
     UIRenderer.renderVocab([]);
     UIRenderer.renderVerbs([]);
     refreshPlaylist();
@@ -181,35 +165,43 @@ function selectSentence(id, autoPlay = false) {
   Storage.setLastId(sentence.id);
 
   const isBookmarked = Storage.isBookmarked(sentence.id);
-  UIRenderer.renderCard(sentence, isBookmarked, appState.isEsHidden, appState.isKoHidden);
+  const isCompleted = Storage.isCompleted(sentence.id);
+  UIRenderer.renderCard(sentence, isBookmarked, isCompleted, appState.isEsHidden, appState.isKoHidden);
   UIRenderer.renderVocab(sentence.vocab);
   UIRenderer.renderVerbs(sentence.verbs);
 
   refreshPlaylist();
   updateScopeStats();
 
-  if (autoPlay) {
-    AudioPlayer.start(sentence);
-  } else {
-    AudioPlayer.stop();
+  if (autoPlay) AudioPlayer.start(sentence);
+  else AudioPlayer.stop();
+}
+
+function handleToggleComplete(id) {
+  const isDone = Storage.toggleCompleted(id);
+  if (id === appState.currentSentenceId) {
+    UIRenderer.updateCompletionUI(isDone);
   }
+  refreshPlaylist();
+  updateScopeStats();
 }
 
 function refreshPlaylist() {
   const currentList = getCurrentList();
   const completed = Storage.getCompleted();
   const bookmarks = Storage.getBookmarks();
+  const emptyMsg = appState.onlyBookmarks ? '즐겨찾기한 문장이 없습니다.' : '표시할 문장이 없습니다.';
   UIRenderer.renderPlaylist(currentList, appState.currentSentenceId, completed, bookmarks, (id) => {
     selectSentence(id, true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+  }, handleToggleComplete, emptyMsg);
 }
 
 function updateScopeStats() {
-  const currentList = getCurrentList();
+  const list = getCurrentList();
   const completed = Storage.getCompleted();
-  const doneCount = currentList.filter((s) => completed.includes(s.id)).length;
-  UIRenderer.renderScopeProgress(doneCount, currentList.length);
+  const doneCount = list.filter((s) => completed.includes(s.id)).length;
+  UIRenderer.renderScopeProgress(doneCount, list.length);
 }
 
 function populateCategories() {
@@ -225,13 +217,8 @@ function populateCategories() {
   }
 
   const labelPrefix = appState.onlyBookmarks ? '즐겨찾기 전체' : '전체 주제';
-  scopeSelect.innerHTML = `<option value="all">${labelPrefix} (${total})</option>`;
-  for (const c of cats) {
-    const opt = document.createElement('option');
-    opt.value = c.name;
-    opt.textContent = `${c.name} (${c.count})`;
-    scopeSelect.appendChild(opt);
-  }
+  scopeSelect.innerHTML = `<option value="all">${labelPrefix} (${total})</option>` +
+    cats.map((c) => `<option value="${c.name}">${c.name} (${c.count})</option>`).join('');
 
   if (appState.currentCategory !== 'all' && !cats.some((c) => c.name === appState.currentCategory)) {
     appState.currentCategory = 'all';
@@ -242,41 +229,22 @@ function populateCategories() {
 function updateMultiplierChips() {
   const count = AudioPlayer.repeatCount;
   const label = count === 0 ? '무제한' : `${count}회`;
+  const speedLabel = AudioPlayer.speed === 1 ? '1.0x' : `${AudioPlayer.speed}x`;
   document.getElementById('repeatChipLabel').textContent = `반복 ${label}`;
-  document.getElementById('speedChipLabel').textContent = `배속 ${AudioPlayer.speed.toFixed(1)}x`;
+  document.getElementById('speedChipLabel').textContent = `배속 ${speedLabel}`;
   document.getElementById('waitChipLabel').textContent = `대기 ${AudioPlayer.waitMultiplier.toFixed(1)}x`;
 }
 
-function applyRepeatCount(count) {
-  AudioPlayer.setRepeatCount(count);
-  appState.settings.repeatCount = count;
-  Storage.saveSettings(appState.settings);
-  updateMultiplierChips();
-  SettingsView.renderOptions(appState.settings);
-}
-
-function applySpeed(speed) {
-  AudioPlayer.setSpeed(speed);
-  appState.settings.speed = speed;
-  Storage.saveSettings(appState.settings);
-  updateMultiplierChips();
-  SettingsView.renderOptions(appState.settings);
-}
-
-function applyWaitMultiplier(wait) {
-  AudioPlayer.setWaitMultiplier(wait);
-  appState.settings.waitMultiplier = wait;
+function applySetting(key, val, setter) {
+  setter(val);
+  appState.settings[key] = val;
   Storage.saveSettings(appState.settings);
   updateMultiplierChips();
   SettingsView.renderOptions(appState.settings);
 }
 
 function applyTheme(theme) {
-  if (theme === 'dark') {
-    document.documentElement.classList.add('dark');
-  } else {
-    document.documentElement.classList.remove('dark');
-  }
+  document.documentElement.classList.toggle('dark', theme === 'dark');
 }
 
 function updateHeaderProfile(profile) {
@@ -300,11 +268,13 @@ function toggleBookmarkMode(targetState) {
   const headerTitle = document.getElementById('headerTitle');
   const headerBackBtn = document.getElementById('headerBackBtn');
   const headerBookmarkBtn = document.getElementById('headerBookmarkBtn');
+  const headerLogo = document.getElementById('headerLogo');
 
   if (appState.onlyBookmarks) {
     headerTitle.textContent = '즐겨찾기';
     headerBackBtn.classList.remove('hidden');
     headerBackBtn.classList.add('flex');
+    headerLogo.classList.add('hidden');
     headerBookmarkBtn.classList.add('text-primary');
     headerBookmarkBtn.querySelector('.material-symbols-outlined').classList.add('fill');
     headerBookmarkBtn.title = '전체 학습으로 돌아가기';
@@ -312,6 +282,7 @@ function toggleBookmarkMode(targetState) {
     headerTitle.textContent = 'Shadow Cast';
     headerBackBtn.classList.add('hidden');
     headerBackBtn.classList.remove('flex');
+    headerLogo.classList.remove('hidden');
     headerBookmarkBtn.classList.remove('text-primary');
     headerBookmarkBtn.querySelector('.material-symbols-outlined').classList.remove('fill');
     headerBookmarkBtn.title = '즐겨찾기 목록';
@@ -326,7 +297,7 @@ function toggleBookmarkMode(targetState) {
   const currentList = getCurrentList();
   if (currentList.length > 0) {
     const exists = currentList.some((s) => s.id === appState.currentSentenceId);
-    selectSentence(exists ? appState.currentSentenceId : currentList[0].id, false);
+    selectSentence(exists ? appState.currentSentenceId : getResumeSentence(currentList)?.id || currentList[0].id, false);
   } else {
     selectSentence(null, false);
   }
@@ -345,7 +316,7 @@ function bindEventListeners(domMap) {
       appState.currentCategory = 'all';
       populateCategories();
       const currentList = getCurrentList();
-      selectSentence(currentList[0]?.id || null, false);
+      selectSentence(getResumeSentence(currentList)?.id || null, false);
     });
   });
 
@@ -353,7 +324,12 @@ function bindEventListeners(domMap) {
   domMap.scopeSelect.addEventListener('change', (e) => {
     appState.currentCategory = e.target.value;
     const currentList = getCurrentList();
-    selectSentence(currentList[0]?.id || null, false);
+    selectSentence(getResumeSentence(currentList)?.id || null, false);
+  });
+
+  // Complete toggle
+  domMap.completeBtn.addEventListener('click', () => {
+    if (appState.currentSentenceId) handleToggleComplete(appState.currentSentenceId);
   });
 
   // Bookmark toggle
@@ -363,10 +339,9 @@ function bindEventListeners(domMap) {
 
     if (appState.onlyBookmarks && !isBookmarked) {
       populateCategories();
-      const currentList = getCurrentList();
-      selectSentence(currentList[0]?.id || null, AudioPlayer.isPlaying);
+      selectSentence(getCurrentList()[0]?.id || null, AudioPlayer.isPlaying);
     } else {
-      UIRenderer.renderCard(DataLoader.getById(appState.currentSentenceId), isBookmarked, appState.isEsHidden, appState.isKoHidden);
+      UIRenderer.renderCard(DataLoader.getById(appState.currentSentenceId), isBookmarked, Storage.isCompleted(appState.currentSentenceId), appState.isEsHidden, appState.isKoHidden);
       populateCategories();
       refreshPlaylist();
       updateScopeStats();
@@ -374,33 +349,51 @@ function bindEventListeners(domMap) {
   });
 
   // Visibility buttons
-  const toggleEsBtn = document.getElementById('toggleEsBtn');
-  const toggleKoBtn = document.getElementById('toggleKoBtn');
-  const toggleEsLabel = document.getElementById('toggleEsLabel');
-  const toggleKoLabel = document.getElementById('toggleKoLabel');
+  const setupToggle = (btnId, key, container) => {
+    document.getElementById(btnId).addEventListener('click', () => {
+      appState[key] = !appState[key];
+      container.style.opacity = appState[key] ? '0' : '1';
+      container.style.pointerEvents = appState[key] ? 'none' : 'auto';
+      UIRenderer.updateVisibilityUI(appState.isEsHidden, appState.isKoHidden);
+    });
+  };
+  setupToggle('toggleEsBtn', 'isEsHidden', domMap.spanishContainer);
+  setupToggle('toggleKoBtn', 'isKoHidden', domMap.koreanContainer);
 
-  toggleEsBtn.addEventListener('click', () => {
-    appState.isEsHidden = !appState.isEsHidden;
-    domMap.spanishContainer.style.opacity = appState.isEsHidden ? '0' : '1';
-    domMap.spanishContainer.style.pointerEvents = appState.isEsHidden ? 'none' : 'auto';
-    toggleEsLabel.textContent = appState.isEsHidden ? '스페인어 보기' : '스페인어 가리기';
+  // Tutorial modal
+  const tutorialModal = document.getElementById('tutorialModal');
+  const closeTutorialBtn = document.getElementById('closeTutorialBtn');
+  const toggleTutorial = (show, fromSettings = false) => {
+    tutorialModal.classList.toggle('hidden', !show);
+    tutorialModal.classList.toggle('flex', show);
+    if (show) {
+      closeTutorialBtn.textContent = fromSettings ? '확인' : '시작하기';
+    } else {
+      Storage.setTutorialSeen();
+    }
+  };
+  closeTutorialBtn.addEventListener('click', () => toggleTutorial(false));
+  document.getElementById('showTutorialBtn').addEventListener('click', () => toggleTutorial(true, true));
+  tutorialModal.addEventListener('click', (e) => {
+    if (e.target === tutorialModal) toggleTutorial(false);
   });
-
-  toggleKoBtn.addEventListener('click', () => {
-    appState.isKoHidden = !appState.isKoHidden;
-    domMap.koreanContainer.style.opacity = appState.isKoHidden ? '0' : '1';
-    toggleKoLabel.textContent = appState.isKoHidden ? '한국어 보기' : '한국어 가리기';
-  });
+  if (!Storage.isTutorialSeen()) toggleTutorial(true);
 
   // Transport
   document.getElementById('transportPrev').addEventListener('click', () => {
-    const prevId = DataLoader.getPrevId(appState.currentSentenceId, appState.currentLevel, appState.currentCategory, getActiveBookmarkIds());
-    if (prevId) selectSentence(prevId, AudioPlayer.isPlaying);
+    const list = getCurrentList();
+    if (list.length === 0) return;
+    const idx = list.findIndex((s) => s.id === appState.currentSentenceId);
+    const prevId = (idx <= 0 ? list[list.length - 1] : list[idx - 1]).id;
+    selectSentence(prevId, AudioPlayer.isPlaying);
   });
 
   document.getElementById('transportNext').addEventListener('click', () => {
-    const nextId = DataLoader.getNextId(appState.currentSentenceId, appState.currentLevel, appState.currentCategory, getActiveBookmarkIds());
-    if (nextId) selectSentence(nextId, AudioPlayer.isPlaying);
+    const list = getCurrentList();
+    if (list.length === 0) return;
+    const idx = list.findIndex((s) => s.id === appState.currentSentenceId);
+    const nextId = (idx === -1 || idx >= list.length - 1 ? list[0] : list[idx + 1]).id;
+    selectSentence(nextId, AudioPlayer.isPlaying);
   });
 
   document.getElementById('transportMainPlay').addEventListener('click', () => {
@@ -414,69 +407,43 @@ function bindEventListeners(domMap) {
   });
 
   // Multiplier chips cycle
-  document.getElementById('repeatChip').addEventListener('click', () => {
-    const cycles = [1, 2, 3, 5, 10, 0];
-    const currentIndex = cycles.indexOf(AudioPlayer.repeatCount);
-    const next = cycles[(currentIndex + 1) % cycles.length];
-    applyRepeatCount(next);
-  });
-
-  document.getElementById('speedChip').addEventListener('click', () => {
-    const cycles = [0.8, 1.0, 1.2, 1.5, 2.0];
-    const currentIndex = cycles.indexOf(AudioPlayer.speed);
-    const next = cycles[(currentIndex + 1) % cycles.length];
-    applySpeed(next);
-  });
-
-  document.getElementById('waitChip').addEventListener('click', () => {
-    const cycles = [1.0, 1.3, 1.5, 2.0];
-    const currentIndex = cycles.indexOf(AudioPlayer.waitMultiplier);
-    const next = cycles[(currentIndex + 1) % cycles.length];
-    applyWaitMultiplier(next);
-  });
+  const setupCycle = (id, cycles, getter, setter, key) => {
+    document.getElementById(id).addEventListener('click', () => {
+      const current = getter();
+      const idx = cycles.findIndex((v) => Math.abs(v - current) < 0.02);
+      applySetting(key, cycles[(idx + 1) % cycles.length], setter);
+    });
+  };
+  setupCycle('repeatChip', [1, 2, 3, 5, 10, 0], () => AudioPlayer.repeatCount, (v) => AudioPlayer.setRepeatCount(v), 'repeatCount');
+  setupCycle('speedChip', [0.7, 0.85, 1.0, 1.2, 1.5], () => AudioPlayer.speed, (v) => AudioPlayer.setSpeed(v), 'speed');
+  setupCycle('waitChip', [1.0, 1.3, 1.5, 2.0], () => AudioPlayer.waitMultiplier, (v) => AudioPlayer.setWaitMultiplier(v), 'waitMultiplier');
 
   // Header bookmark filter & back button
-  document.getElementById('headerBookmarkBtn').addEventListener('click', () => {
-    toggleBookmarkMode();
-  });
-
-  document.getElementById('headerBackBtn').addEventListener('click', () => {
-    toggleBookmarkMode(false);
-  });
-
-  // Settings view open
+  document.getElementById('headerBookmarkBtn').addEventListener('click', () => toggleBookmarkMode());
+  document.getElementById('headerBackBtn').addEventListener('click', () => toggleBookmarkMode(false));
   document.getElementById('headerSettingsBtn').addEventListener('click', () => {
     AudioPlayer.stop();
     SettingsView.open(appState, DataLoader.getAll().length);
   });
 
-  // Word meaning popup modal close bindings
+  // Word popup modal bindings
   const wordPopup = document.getElementById('wordPopupModal');
-  const closeWordPopup = () => {
-    wordPopup.classList.add('hidden');
-    wordPopup.classList.remove('flex');
-  };
-  document.getElementById('closeWordPopupBtn').addEventListener('click', closeWordPopup);
-  document.getElementById('confirmWordPopupBtn').addEventListener('click', closeWordPopup);
-  wordPopup.addEventListener('click', (e) => {
-    if (e.target === wordPopup) closeWordPopup();
-  });
+  const closeWordPopup = () => { wordPopup.classList.add('hidden'); wordPopup.classList.remove('flex'); };
+  ['closeWordPopupBtn', 'confirmWordPopupBtn'].forEach((id) => document.getElementById(id).addEventListener('click', closeWordPopup));
+  wordPopup.addEventListener('click', (e) => { if (e.target === wordPopup) closeWordPopup(); });
 
-  // Grammar & Playlist collapsible accordions
+  // Accordions & Keyboard navigation
   document.getElementById('toggleGrammarBody').addEventListener('click', () => {
-    const grammarContent = document.getElementById('grammarContent');
-    const isHidden = grammarContent.classList.toggle('hidden');
+    const isHidden = document.getElementById('grammarContent').classList.toggle('hidden');
     document.getElementById('grammarChevron').textContent = isHidden ? 'expand_more' : 'expand_less';
     document.getElementById('grammarToggleLabel').textContent = isHidden ? '해설 펼치기' : '해설 가리기';
   });
 
   document.getElementById('togglePlaylistHeader').addEventListener('click', () => {
-    const playlistContainer = document.getElementById('playlistContainer');
-    const isHidden = playlistContainer.classList.toggle('hidden');
+    const isHidden = document.getElementById('playlistContainer').classList.toggle('hidden');
     document.getElementById('playlistChevron').textContent = isHidden ? 'expand_more' : 'expand_less';
   });
 
-  // Keyboard navigation
   window.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
     if (e.code === 'Space') {

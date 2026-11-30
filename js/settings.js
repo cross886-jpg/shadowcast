@@ -27,6 +27,8 @@ export const SettingsView = {
   },
 
   open(state, totalSentences) {
+    this.totalSentences = totalSentences;
+    this.currentLevel = state.currentLevel;
     this.updateStats(totalSentences, state.currentLevel);
     this.renderOptions(state.settings);
     this.viewElement.classList.remove('hidden');
@@ -107,10 +109,10 @@ export const SettingsView = {
       }`;
     });
 
-    // 3. Audio Speed (0.8, 1.0, 1.2, 1.5, 2.0) - both quick header row & detailed section
+    // 3. Audio Speed (0.7, 0.85, 1.0, 1.2, 1.5)
     document.querySelectorAll('.settings-speed-btn').forEach((btn) => {
       const val = parseFloat(btn.dataset.speed);
-      const isActive = Math.abs(val - settings.speed) < 0.05;
+      const isActive = Math.abs(val - settings.speed) < 0.02;
       btn.className = `settings-speed-btn py-2 text-center rounded-lg text-[13px] transition-colors ${
         isActive
           ? 'bg-primary text-on-primary font-bold shadow-sm'
@@ -121,6 +123,10 @@ export const SettingsView = {
     // 4. Auto Advance Checkbox
     const autoAdvanceInput = document.getElementById('settingAutoAdvance');
     if (autoAdvanceInput) autoAdvanceInput.checked = Boolean(settings.autoAdvance);
+
+    // Prioritize Uncompleted Checkbox
+    const prioritizeInput = document.getElementById('settingPrioritizeUncompleted');
+    if (prioritizeInput) prioritizeInput.checked = Boolean(settings.prioritizeUncompleted);
 
     // 5. Default Text Exposure ('all', 'hide_es', 'hide_ko')
     document.querySelectorAll('.settings-exposure-btn').forEach((btn) => {
@@ -179,7 +185,7 @@ export const SettingsView = {
       });
     });
 
-    // Audio speed clicks (handles both quick bar and detailed list)
+    // Audio speed clicks
     document.querySelectorAll('.settings-speed-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const speed = parseFloat(btn.dataset.speed);
@@ -218,10 +224,16 @@ export const SettingsView = {
       appCallbacks.onSettingChange({ nightAutoDark: e.target.checked });
     });
 
+    // Prioritize uncompleted toggle
+    document.getElementById('settingPrioritizeUncompleted').addEventListener('change', (e) => {
+      appCallbacks.onSettingChange({ prioritizeUncompleted: e.target.checked });
+    });
+
     // Clear completed progress
-    document.getElementById('clearProgressBtn').addEventListener('click', () => {
+    document.getElementById('clearCompletedBtn').addEventListener('click', () => {
+      if (!confirm('암기 완료 기록을 모두 초기화하시겠습니까?')) return;
       Storage.clearCompleted();
-      this.updateStats();
+      this.updateStats(this.totalSentences, this.currentLevel);
       appCallbacks.onClearCompleted();
     });
 

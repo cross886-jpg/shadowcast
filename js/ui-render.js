@@ -6,14 +6,18 @@ export const UIRenderer = {
     this.elements = domMap;
   },
 
-  renderCard(sentence, isBookmarked, isEsHidden, isKoHidden) {
+  renderCard(sentence, isBookmarked, isCompleted, isEsHidden, isKoHidden, emptyMsg = null) {
     if (!sentence) {
-      this.elements.spanishText.textContent = '즐겨찾기한 문장이 없습니다.';
-      this.elements.koreanText.textContent = '문장 카드의 별표를 눌러 즐겨찾기에 추가해보세요.';
+      this.elements.spanishText.textContent = emptyMsg ? emptyMsg.title : '학습할 문장이 없습니다.';
+      this.elements.koreanText.textContent = emptyMsg ? emptyMsg.desc : '필터를 변경하거나 전체 문장 보기를 선택해보세요.';
       this.elements.spanishContainer.style.opacity = '1';
       this.elements.koreanContainer.style.opacity = '1';
       this.elements.bookmarkBtn.classList.remove('text-primary');
       this.elements.bookmarkIcon.classList.remove('fill');
+      if (this.elements.completeBtn) {
+        this.elements.completeBtn.className = 'w-full h-8 rounded-lg border flex items-center justify-center gap-1 text-[11px] font-medium transition-colors whitespace-nowrap min-w-0 px-1 bg-surface-container-low dark:bg-[#2b241f] text-on-surface-variant border-[#e6dfd3] dark:border-[#3d342d] opacity-40 pointer-events-none';
+        this.elements.completeIcon.classList.remove('fill');
+      }
       return;
     }
 
@@ -29,6 +33,37 @@ export const UIRenderer = {
     } else {
       this.elements.bookmarkBtn.classList.remove('text-primary');
       this.elements.bookmarkIcon.classList.remove('fill');
+    }
+
+    this.updateVisibilityUI(isEsHidden, isKoHidden);
+    this.updateCompletionUI(isCompleted);
+  },
+
+  updateVisibilityUI(isEsHidden, isKoHidden) {
+    const esBtn = document.getElementById('toggleEsBtn');
+    if (esBtn) {
+      esBtn.className = isEsHidden
+        ? 'w-full h-8 rounded-lg border flex items-center justify-center gap-1.5 text-[11px] font-semibold transition-colors whitespace-nowrap min-w-0 px-1 bg-[#F5ECE8] dark:bg-[#3D251E] text-primary dark:text-[#E8927C] border-primary/40 active:scale-95 cursor-pointer shadow-sm'
+        : 'w-full h-8 rounded-lg border flex items-center justify-center gap-1.5 text-[11px] font-medium transition-colors whitespace-nowrap min-w-0 px-1 bg-surface-container-low dark:bg-[#2b241f] hover:bg-surface-container text-[#634b2e] dark:text-[#deb887] border-[#e6dfd3] dark:border-[#3d342d] active:scale-95 cursor-pointer';
+    }
+
+    const koBtn = document.getElementById('toggleKoBtn');
+    if (koBtn) {
+      koBtn.className = isKoHidden
+        ? 'w-full h-8 rounded-lg border flex items-center justify-center gap-1.5 text-[11px] font-semibold transition-colors whitespace-nowrap min-w-0 px-1 bg-[#F5ECE8] dark:bg-[#3D251E] text-primary dark:text-[#E8927C] border-primary/40 active:scale-95 cursor-pointer shadow-sm'
+        : 'w-full h-8 rounded-lg border flex items-center justify-center gap-1.5 text-[11px] font-medium transition-colors whitespace-nowrap min-w-0 px-1 bg-surface-container-low dark:bg-[#2b241f] hover:bg-surface-container text-[#634b2e] dark:text-[#deb887] border-[#e6dfd3] dark:border-[#3d342d] active:scale-95 cursor-pointer';
+    }
+  },
+
+  updateCompletionUI(isCompleted) {
+    if (!this.elements.completeBtn) return;
+    this.elements.completeBtn.className = isCompleted
+      ? 'w-full h-8 rounded-lg border flex items-center justify-center gap-1 text-[11px] font-semibold transition-colors whitespace-nowrap min-w-0 px-1 bg-[#E6EFEA] dark:bg-[#1E2D24] text-[#3D5A47] dark:text-[#B4D5C0] border-[#C8DBD0] dark:border-[#2C4033] active:scale-95 cursor-pointer shadow-sm'
+      : 'w-full h-8 rounded-lg border flex items-center justify-center gap-1 text-[11px] font-medium transition-colors whitespace-nowrap min-w-0 px-1 bg-surface-container-low dark:bg-[#2b241f] hover:bg-surface-container text-on-surface-variant border-[#e6dfd3] dark:border-[#3d342d] active:scale-95 cursor-pointer';
+    if (this.elements.completeIcon) {
+      this.elements.completeIcon.className = isCompleted
+        ? 'material-symbols-outlined text-[14px] shrink-0 fill text-[#3D5A47] dark:text-[#B4D5C0]'
+        : 'material-symbols-outlined text-[14px] shrink-0 text-on-surface-variant';
     }
   },
 
@@ -277,12 +312,12 @@ export const UIRenderer = {
     }
   },
 
-  renderPlaylist(sentences, activeId, completedIds, bookmarks, onItemClick) {
+  renderPlaylist(sentences, activeId, completedIds, bookmarks, onItemClick, onToggleComplete, emptyMsg = null) {
     const container = this.elements.playlistContainer;
     container.innerHTML = '';
 
     if (!sentences || sentences.length === 0) {
-      container.innerHTML = '<div class="py-8 text-center text-on-surface-muted text-[13px] font-medium">즐겨찾기한 문장이 없습니다.</div>';
+      container.innerHTML = `<div class="py-8 text-center text-on-surface-muted text-[13px] font-medium">${emptyMsg || '표시할 문장이 없습니다.'}</div>`;
       return;
     }
 
@@ -306,17 +341,27 @@ export const UIRenderer = {
           </div>
           <p class="font-body-sm text-[12px] text-on-surface-variant truncate">${item.ko}</p>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
+        <div class="flex items-center gap-2 shrink-0">
           ${isStarred ? '<span class="material-symbols-outlined text-[16px] text-primary fill">star</span>' : ''}
+          ${isDone ? `
+          <button type="button" class="playlist-complete-btn w-6 h-6 rounded-full flex items-center justify-center text-[#3D5A47] bg-[#E6EFEA] dark:bg-[#1E2D24] dark:text-[#B4D5C0] hover:opacity-80 transition-opacity active:scale-95" title="암기 완료 해제">
+            <span class="material-symbols-outlined text-[16px] fill">check_circle</span>
+          </button>` : ''}
           ${
             isCurrent
               ? '<span class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-[11px] font-bold flex items-center gap-0.5"><span class="material-symbols-outlined text-[12px] animate-pulse">volume_up</span><span>재생중</span></span>'
-              : isDone
-              ? '<span class="px-2 py-0.5 rounded-full bg-surface-container text-[#85613d] dark:text-[#d4a373] font-label-sm text-[11px] font-semibold border border-border-light">완료</span>'
               : '<span class="material-symbols-outlined text-[#85613d] dark:text-[#d4a373] text-[20px]">play_circle</span>'
           }
         </div>
       `;
+
+      const completeBtn = el.querySelector('.playlist-complete-btn');
+      if (completeBtn && onToggleComplete) {
+        completeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          onToggleComplete(item.id);
+        });
+      }
 
       el.addEventListener('click', () => onItemClick(item.id));
       container.appendChild(el);

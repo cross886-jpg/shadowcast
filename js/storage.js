@@ -4,7 +4,8 @@ const STORAGE_KEYS = {
   COMPLETED: 'shadowcast_completed',
   BOOKMARKS: 'shadowcast_bookmarks',
   LAST_ID: 'shadowcast_last_id',
-  PROFILE: 'shadowcast_profile'
+  PROFILE: 'shadowcast_profile',
+  TUTORIAL_SEEN: 'shadowcast_tutorial_seen'
 };
 
 const DEFAULT_PROFILE = {
@@ -21,14 +22,20 @@ const DEFAULT_SETTINGS = {
   nightAutoDark: false,
   autoAdvance: true,
   defaultTextExposure: 'all',
-  autoExpandVerbs: true
+  autoExpandVerbs: true,
+  prioritizeUncompleted: true
 };
+
+const VALID_SPEEDS = [0.7, 0.85, 1.0, 1.2, 1.5];
 
 export const Storage = {
   getSettings() {
     const raw = localStorage.getItem(STORAGE_KEYS.SETTINGS);
-    if (!raw) return { ...DEFAULT_SETTINGS };
-    return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+    const settings = raw ? { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } : { ...DEFAULT_SETTINGS };
+    if (!VALID_SPEEDS.includes(settings.speed)) {
+      settings.speed = 1.0;
+    }
+    return settings;
   },
 
   saveSettings(settings) {
@@ -55,6 +62,22 @@ export const Storage = {
     }
     localStorage.setItem(STORAGE_KEYS.COMPLETED, JSON.stringify(list));
     return list;
+  },
+
+  isCompleted(id) {
+    return this.getCompleted().includes(id);
+  },
+
+  toggleCompleted(id) {
+    const list = this.getCompleted();
+    const index = list.indexOf(id);
+    if (index === -1) {
+      list.push(id);
+    } else {
+      list.splice(index, 1);
+    }
+    localStorage.setItem(STORAGE_KEYS.COMPLETED, JSON.stringify(list));
+    return index === -1;
   },
 
   getBookmarks() {
@@ -95,5 +118,13 @@ export const Storage = {
   saveProfile(profile) {
     localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(profile));
     return profile;
+  },
+
+  isTutorialSeen() {
+    return localStorage.getItem(STORAGE_KEYS.TUTORIAL_SEEN) === 'true';
+  },
+
+  setTutorialSeen() {
+    localStorage.setItem(STORAGE_KEYS.TUTORIAL_SEEN, 'true');
   }
 };
