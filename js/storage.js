@@ -5,7 +5,10 @@ const STORAGE_KEYS = {
   BOOKMARKS: 'shadowcast_bookmarks',
   LAST_ID: 'shadowcast_last_id',
   PROFILE: 'shadowcast_profile',
-  TUTORIAL_SEEN: 'shadowcast_tutorial_seen'
+  TUTORIAL_SEEN: 'shadowcast_tutorial_seen',
+  LEVEL: 'shadowcast_level',
+  CATEGORY: 'shadowcast_category',
+  STREAK: 'shadowcast_streak'
 };
 
 const DEFAULT_PROFILE = {
@@ -17,7 +20,7 @@ const DEFAULT_PROFILE = {
 const DEFAULT_SETTINGS = {
   repeatCount: 2,
   speed: 1.0,
-  waitMultiplier: 1.3,
+  waitMultiplier: 1.2,
   theme: 'light',
   nightAutoDark: false,
   autoAdvance: true,
@@ -27,6 +30,7 @@ const DEFAULT_SETTINGS = {
 };
 
 const VALID_SPEEDS = [0.7, 0.85, 1.0, 1.2, 1.5];
+const VALID_WAIT_MULTIPLIERS = [0.7, 1.0, 1.2, 1.5, 1.8];
 
 export const Storage = {
   getSettings() {
@@ -34,6 +38,9 @@ export const Storage = {
     const settings = raw ? { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } : { ...DEFAULT_SETTINGS };
     if (!VALID_SPEEDS.includes(settings.speed)) {
       settings.speed = 1.0;
+    }
+    if (!VALID_WAIT_MULTIPLIERS.includes(settings.waitMultiplier)) {
+      settings.waitMultiplier = 1.2;
     }
     return settings;
   },
@@ -126,5 +133,45 @@ export const Storage = {
 
   setTutorialSeen() {
     localStorage.setItem(STORAGE_KEYS.TUTORIAL_SEEN, 'true');
+  },
+
+  getLevel() {
+    const lvl = localStorage.getItem(STORAGE_KEYS.LEVEL);
+    return ['all', 'a1', 'a2', 'b1', 'b2'].includes(lvl) ? lvl : 'all';
+  },
+
+  setLevel(level) {
+    localStorage.setItem(STORAGE_KEYS.LEVEL, level);
+  },
+
+  getCategory() {
+    return localStorage.getItem(STORAGE_KEYS.CATEGORY) || 'all';
+  },
+
+  setCategory(category) {
+    localStorage.setItem(STORAGE_KEYS.CATEGORY, category);
+  },
+
+  getStreak() {
+    const raw = localStorage.getItem(STORAGE_KEYS.STREAK);
+    const today = new Date().toISOString().slice(0, 10);
+    if (!raw) {
+      const initial = { count: 1, lastDate: today };
+      localStorage.setItem(STORAGE_KEYS.STREAK, JSON.stringify(initial));
+      return 1;
+    }
+    const data = JSON.parse(raw);
+    if (data.lastDate === today) {
+      return data.count || 1;
+    }
+    const last = new Date(data.lastDate);
+    const cur = new Date(today);
+    const diffDays = Math.round((cur - last) / (1000 * 60 * 60 * 24));
+    let newCount = 1;
+    if (diffDays === 1) {
+      newCount = (data.count || 0) + 1;
+    }
+    localStorage.setItem(STORAGE_KEYS.STREAK, JSON.stringify({ count: newCount, lastDate: today }));
+    return newCount;
   }
 };

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shadowcast-v21';
+const CACHE_NAME = 'shadowcast-v33';
 const ASSETS = [
   './',
   './index.html',
@@ -18,6 +18,8 @@ const ASSETS = [
   './js/media-session.js',
   './js/ui-render.js',
   './js/settings.js',
+  './js/progress.js',
+  './js/modals.js',
   './js/app.js',
   './data/es/a1_part1.json',
   './data/es/a1_part2.json',

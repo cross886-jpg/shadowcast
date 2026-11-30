@@ -4,15 +4,18 @@ import { DataLoader } from './data-loader.js';
 import { AudioPlayer } from './audio-player.js';
 import { UIRenderer } from './ui-render.js';
 import { SettingsView, getEffectiveTheme } from './settings.js';
+import { ProgressView } from './progress.js';
+import { ModalHelper } from './modals.js';
 import { I18n } from './i18n.js';
 
 let appState = {
-  currentLevel: 'all',
-  currentCategory: 'all',
+  currentLevel: Storage.getLevel(),
+  currentCategory: Storage.getCategory(),
   currentSentenceId: null,
   isEsHidden: false,
   isKoHidden: false,
   onlyBookmarks: false,
+  filterMode: null, // null | 'completed' | 'uncompleted' | 'bookmarks'
   settings: Storage.getSettings()
 };
 
@@ -29,13 +32,14 @@ async function init() {
   domMap.progressFill = document.getElementById('speakingProgressFill');
 
   UIRenderer.init(domMap);
-  applyTheme(getEffectiveTheme(appState.settings.theme, appState.settings.nightAutoDark));
+  const theme = getEffectiveTheme(appState.settings.theme, appState.settings.nightAutoDark);
+  document.documentElement.classList.toggle('dark', theme === 'dark');
 
   if (appState.settings.defaultTextExposure === 'hide_es') appState.isEsHidden = true;
   else if (appState.settings.defaultTextExposure === 'hide_ko') appState.isKoHidden = true;
 
   if (!appState.settings.autoExpandVerbs) {
-    document.getElementById('grammarContent').classList.add('hidden');
+    document.getElementById('grammarContent')?.classList.add('hidden');
     document.getElementById('grammarChevron').textContent = 'expand_more';
     document.getElementById('grammarToggleLabel').textContent = '해설 펼치기';
   }
@@ -59,17 +63,11 @@ async function init() {
     onPrevious: () => document.getElementById('transportPrev').click(),
     onNext: () => document.getElementById('transportNext').click(),
     onSentenceComplete: (sentence) => {
-      if (appState.settings.autoAdvance) {
-        const list = getCurrentList();
-        if (list.length > 0) {
-          const idx = list.findIndex((s) => s.id === sentence.id);
-          const nextId = (idx === -1 || idx >= list.length - 1 ? list[0] : list[idx + 1]).id;
-          selectSentence(nextId, true);
-        } else {
-          AudioPlayer.stop();
-          refreshPlaylist();
-          updateScopeStats();
-        }
+      const list = getCurrentList();
+      if (appState.settings.autoAdvance && list.length > 0) {
+        const idx = list.findIndex((s) => s.id === sentence.id);
+        const nextId = (idx === -1 || idx >= list.length - 1 ? list[0] : list[idx + 1]).id;
+        selectSentence(nextId, true);
       } else {
         AudioPlayer.stop();
         refreshPlaylist();
@@ -87,7 +85,8 @@ async function init() {
       if (changes.repeatCount !== undefined) AudioPlayer.setRepeatCount(changes.repeatCount);
       if (changes.waitMultiplier !== undefined) AudioPlayer.setWaitMultiplier(changes.waitMultiplier);
       if (changes.theme !== undefined || changes.nightAutoDark !== undefined) {
-        applyTheme(getEffectiveTheme(appState.settings.theme, appState.settings.nightAutoDark));
+        const theme = getEffectiveTheme(appState.settings.theme, appState.settings.nightAutoDark);
+        document.documentElement.classList.toggle('dark', theme === 'dark');
       }
       if (changes.defaultTextExposure !== undefined) {
         appState.isEsHidden = changes.defaultTextExposure === 'hide_es';
@@ -98,12 +97,9 @@ async function init() {
         }
       }
       if (changes.autoExpandVerbs !== undefined) {
-        const grammarContent = document.getElementById('grammarContent');
-        const chevron = document.getElementById('grammarChevron');
-        const label = document.getElementById('grammarToggleLabel');
-        grammarContent.classList.toggle('hidden', !changes.autoExpandVerbs);
-        chevron.textContent = changes.autoExpandVerbs ? 'expand_less' : 'expand_more';
-        label.textContent = changes.autoExpandVerbs ? '해설 가리기' : '해설 펼치기';
+        document.getElementById('grammarContent')?.classList.toggle('hidden', !changes.autoExpandVerbs);
+        document.getElementById('grammarChevron').textContent = changes.autoExpandVerbs ? 'expand_less' : 'expand_more';
+        document.getElementById('grammarToggleLabel').textContent = changes.autoExpandVerbs ? '해설 가리기' : '해설 펼치기';
       }
 
       updateMultiplierChips();
@@ -116,10 +112,26 @@ async function init() {
     },
     onProfileChange: (profile) => {
       updateHeaderProfile(profile);
+    },
+    onOpenProgress: () => {
+      ProgressView.open();
+    }
+  });
+
+  ProgressView.init({
+    onSelectFilter: (filterMode) => {
+      applyFilterMode(filterMode);
+    },
+    onSelectLevel: (level) => {
+      setStudyLevel(level);
+    },
+    onSelectCategory: (category, level) => {
+      setStudyCategory(category, level);
     }
   });
 
   updateHeaderProfile(Storage.getProfile());
+  updateLevelChipsUI(appState.currentLevel);
   populateCategories();
 
   const currentList = getCurrentList();
@@ -135,12 +147,75 @@ function getActiveBookmarkIds() {
 }
 
 function getCurrentList() {
-  return DataLoader.filter(appState.currentLevel, appState.currentCategory, getActiveBookmarkIds());
+  const baseList = DataLoader.filter(appState.currentLevel, appState.currentCategory, getActiveBookmarkIds());
+  if (!appState.filterMode) return baseList;
+
+  const completed = Storage.getCompleted();
+  if (appState.filterMode === 'completed') {
+    return baseList.filter((s) => completed.includes(s.id));
+  }
+  if (appState.filterMode === 'uncompleted') {
+    return baseList.filter((s) => !completed.includes(s.id));
+  }
+  if (appState.filterMode === 'bookmarks') {
+    const bookmarks = Storage.getBookmarks();
+    return baseList.filter((s) => bookmarks.includes(s.id));
+  }
+  return baseList;
+}
+
+function applyFilterMode(mode) {
+  appState.filterMode = mode;
+  UIRenderer.renderActiveFilterBanner(mode, () => clearFilterMode());
+  populateCategories();
+  const list = getCurrentList();
+  selectSentence(getResumeSentence(list)?.id || null, false);
+}
+
+function clearFilterMode() {
+  appState.filterMode = null;
+  UIRenderer.renderActiveFilterBanner(null);
+  populateCategories();
+  const list = getCurrentList();
+  selectSentence(getResumeSentence(list)?.id || null, false);
+}
+
+function setStudyLevel(level) {
+  clearFilterMode();
+  appState.currentLevel = level;
+  appState.currentCategory = 'all';
+  Storage.setLevel(level);
+  Storage.setCategory('all');
+  updateLevelChipsUI(level);
+  populateCategories();
+  const list = getCurrentList();
+  selectSentence(getResumeSentence(list)?.id || null, false);
+}
+
+function setStudyCategory(category, level) {
+  clearFilterMode();
+  if (level && level !== 'all') {
+    appState.currentLevel = level;
+    Storage.setLevel(level);
+    updateLevelChipsUI(level);
+  }
+  appState.currentCategory = category;
+  Storage.setCategory(category);
+  populateCategories();
+  const list = getCurrentList();
+  selectSentence(getResumeSentence(list)?.id || null, false);
 }
 
 function getResumeSentence(list) {
   if (!list || list.length === 0) return null;
-  if (!appState.settings.prioritizeUncompleted) return list[0];
+  if (!appState.settings.prioritizeUncompleted) {
+    const lastId = Storage.getLastId();
+    if (lastId) {
+      const found = list.find((s) => s.id === lastId);
+      if (found) return found;
+    }
+    return list[0];
+  }
   const completed = Storage.getCompleted();
   return list.find((s) => !completed.includes(s.id)) || list[0] || null;
 }
@@ -222,6 +297,7 @@ function populateCategories() {
 
   if (appState.currentCategory !== 'all' && !cats.some((c) => c.name === appState.currentCategory)) {
     appState.currentCategory = 'all';
+    Storage.setCategory('all');
   }
   scopeSelect.value = appState.currentCategory;
 }
@@ -243,16 +319,12 @@ function applySetting(key, val, setter) {
   SettingsView.renderOptions(appState.settings);
 }
 
-function applyTheme(theme) {
-  document.documentElement.classList.toggle('dark', theme === 'dark');
-}
-
 function updateHeaderProfile(profile) {
   const icon = document.getElementById('headerSettingsIcon');
   const avatar = document.getElementById('headerProfileAvatar');
   if (!icon || !avatar) return;
 
-  if (profile && profile.photo) {
+  if (profile?.photo) {
     avatar.src = profile.photo;
     avatar.classList.remove('hidden');
     icon.classList.add('hidden');
@@ -267,25 +339,26 @@ function toggleBookmarkMode(targetState) {
 
   const headerTitle = document.getElementById('headerTitle');
   const headerBackBtn = document.getElementById('headerBackBtn');
-  const headerBookmarkBtn = document.getElementById('headerBookmarkBtn');
   const headerLogo = document.getElementById('headerLogo');
+  const headerStarIcon = document.getElementById('headerBookmarkTitleIcon');
+  const headerActions = [
+    document.getElementById('headerProgressBtn'),
+    document.getElementById('headerBookmarkBtn'),
+    document.getElementById('headerSettingsBtn')
+  ];
 
   if (appState.onlyBookmarks) {
     headerTitle.textContent = '즐겨찾기';
-    headerBackBtn.classList.remove('hidden');
-    headerBackBtn.classList.add('flex');
+    headerBackBtn.classList.replace('hidden', 'flex');
     headerLogo.classList.add('hidden');
-    headerBookmarkBtn.classList.add('text-primary');
-    headerBookmarkBtn.querySelector('.material-symbols-outlined').classList.add('fill');
-    headerBookmarkBtn.title = '전체 학습으로 돌아가기';
+    headerStarIcon?.classList.remove('hidden');
+    headerActions.forEach((el) => el?.classList.add('hidden'));
   } else {
     headerTitle.textContent = 'Shadow Cast';
-    headerBackBtn.classList.add('hidden');
-    headerBackBtn.classList.remove('flex');
+    headerBackBtn.classList.replace('flex', 'hidden');
     headerLogo.classList.remove('hidden');
-    headerBookmarkBtn.classList.remove('text-primary');
-    headerBookmarkBtn.querySelector('.material-symbols-outlined').classList.remove('fill');
-    headerBookmarkBtn.title = '즐겨찾기 목록';
+    headerStarIcon?.classList.add('hidden');
+    headerActions.forEach((el) => el?.classList.remove('hidden'));
   }
 
   const playlistHeaderLabel = document.getElementById('playlistHeaderLabel');
@@ -303,17 +376,22 @@ function toggleBookmarkMode(targetState) {
   }
 }
 
+function updateLevelChipsUI(currentLevel) {
+  document.querySelectorAll('.level-chip').forEach((btn) => {
+    const isActive = btn.dataset.level === currentLevel;
+    btn.className = `level-chip flex-1 py-1 rounded-lg text-[13px] whitespace-nowrap text-center ${isActive ? 'bg-primary text-on-primary font-semibold shadow-sm' : 'bg-surface-container text-on-surface-variant'}`;
+  });
+}
+
 function bindEventListeners(domMap) {
   // Level switcher
-  const levelBtns = document.querySelectorAll('.level-chip');
-  levelBtns.forEach((btn) => {
+  document.querySelectorAll('.level-chip').forEach((btn) => {
     btn.addEventListener('click', () => {
-      levelBtns.forEach((b) => {
-        b.className = 'level-chip flex-1 py-1 rounded-lg bg-surface-container text-on-surface-variant font-label-md text-label-md whitespace-nowrap text-center';
-      });
-      btn.className = 'level-chip flex-1 py-1 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-semibold whitespace-nowrap text-center shadow-sm';
       appState.currentLevel = btn.dataset.level;
       appState.currentCategory = 'all';
+      Storage.setLevel(appState.currentLevel);
+      Storage.setCategory('all');
+      updateLevelChipsUI(appState.currentLevel);
       populateCategories();
       const currentList = getCurrentList();
       selectSentence(getResumeSentence(currentList)?.id || null, false);
@@ -323,6 +401,7 @@ function bindEventListeners(domMap) {
   // Category select
   domMap.scopeSelect.addEventListener('change', (e) => {
     appState.currentCategory = e.target.value;
+    Storage.setCategory(appState.currentCategory);
     const currentList = getCurrentList();
     selectSentence(getResumeSentence(currentList)?.id || null, false);
   });
@@ -341,7 +420,7 @@ function bindEventListeners(domMap) {
       populateCategories();
       selectSentence(getCurrentList()[0]?.id || null, AudioPlayer.isPlaying);
     } else {
-      UIRenderer.renderCard(DataLoader.getById(appState.currentSentenceId), isBookmarked, Storage.isCompleted(appState.currentSentenceId), appState.isEsHidden, appState.isKoHidden);
+      UIRenderer.updateBookmarkUI(isBookmarked);
       populateCategories();
       refreshPlaylist();
       updateScopeStats();
@@ -360,24 +439,15 @@ function bindEventListeners(domMap) {
   setupToggle('toggleEsBtn', 'isEsHidden', domMap.spanishContainer);
   setupToggle('toggleKoBtn', 'isKoHidden', domMap.koreanContainer);
 
-  // Tutorial modal
-  const tutorialModal = document.getElementById('tutorialModal');
-  const closeTutorialBtn = document.getElementById('closeTutorialBtn');
-  const toggleTutorial = (show, fromSettings = false) => {
-    tutorialModal.classList.toggle('hidden', !show);
-    tutorialModal.classList.toggle('flex', show);
-    if (show) {
-      closeTutorialBtn.textContent = fromSettings ? '확인' : '시작하기';
-    } else {
-      Storage.setTutorialSeen();
-    }
-  };
-  closeTutorialBtn.addEventListener('click', () => toggleTutorial(false));
-  document.getElementById('showTutorialBtn').addEventListener('click', () => toggleTutorial(true, true));
-  tutorialModal.addEventListener('click', (e) => {
-    if (e.target === tutorialModal) toggleTutorial(false);
-  });
-  if (!Storage.isTutorialSeen()) toggleTutorial(true);
+  // Modals & Popups
+  ModalHelper.bindTutorialModal();
+  ModalHelper.bindWordPopup();
+  ModalHelper.bindAccordions();
+  ModalHelper.bindKeyboard(
+    () => document.getElementById('transportMainPlay').click(),
+    () => document.getElementById('transportPrev').click(),
+    () => document.getElementById('transportNext').click()
+  );
 
   // Transport
   document.getElementById('transportPrev').addEventListener('click', () => {
@@ -407,18 +477,11 @@ function bindEventListeners(domMap) {
   });
 
   // Multiplier chips cycle
-  const setupCycle = (id, cycles, getter, setter, key) => {
-    document.getElementById(id).addEventListener('click', () => {
-      const current = getter();
-      const idx = cycles.findIndex((v) => Math.abs(v - current) < 0.02);
-      applySetting(key, cycles[(idx + 1) % cycles.length], setter);
-    });
-  };
-  setupCycle('repeatChip', [1, 2, 3, 5, 10, 0], () => AudioPlayer.repeatCount, (v) => AudioPlayer.setRepeatCount(v), 'repeatCount');
-  setupCycle('speedChip', [0.7, 0.85, 1.0, 1.2, 1.5], () => AudioPlayer.speed, (v) => AudioPlayer.setSpeed(v), 'speed');
-  setupCycle('waitChip', [1.0, 1.3, 1.5, 2.0], () => AudioPlayer.waitMultiplier, (v) => AudioPlayer.setWaitMultiplier(v), 'waitMultiplier');
+  ModalHelper.setupCycle('repeatChip', [1, 2, 3, 5, 10, 0], () => AudioPlayer.repeatCount, (v) => AudioPlayer.setRepeatCount(v), (val, s) => applySetting('repeatCount', val, s));
+  ModalHelper.setupCycle('speedChip', [0.7, 0.85, 1.0, 1.2, 1.5], () => AudioPlayer.speed, (v) => AudioPlayer.setSpeed(v), (val, s) => applySetting('speed', val, s));
+  ModalHelper.setupCycle('waitChip', [0.7, 1.0, 1.2, 1.5, 1.8], () => AudioPlayer.waitMultiplier, (v) => AudioPlayer.setWaitMultiplier(v), (val, s) => applySetting('waitMultiplier', val, s));
 
-  // Header bookmark filter & back button
+  // Header buttons
   document.getElementById('headerBookmarkBtn').addEventListener('click', () => toggleBookmarkMode());
   document.getElementById('headerBackBtn').addEventListener('click', () => toggleBookmarkMode(false));
   document.getElementById('headerSettingsBtn').addEventListener('click', () => {
@@ -426,37 +489,9 @@ function bindEventListeners(domMap) {
     SettingsView.open(appState, DataLoader.getAll().length);
   });
 
-  // Word popup modal bindings
-  const wordPopup = document.getElementById('wordPopupModal');
-  const closeWordPopup = () => { wordPopup.classList.add('hidden'); wordPopup.classList.remove('flex'); };
-  ['closeWordPopupBtn', 'confirmWordPopupBtn'].forEach((id) => document.getElementById(id).addEventListener('click', closeWordPopup));
-  wordPopup.addEventListener('click', (e) => { if (e.target === wordPopup) closeWordPopup(); });
-
-  // Accordions & Keyboard navigation
-  document.getElementById('toggleGrammarBody').addEventListener('click', () => {
-    const isHidden = document.getElementById('grammarContent').classList.toggle('hidden');
-    document.getElementById('grammarChevron').textContent = isHidden ? 'expand_more' : 'expand_less';
-    document.getElementById('grammarToggleLabel').textContent = isHidden ? '해설 펼치기' : '해설 가리기';
-  });
-
-  document.getElementById('togglePlaylistHeader').addEventListener('click', () => {
-    const isHidden = document.getElementById('playlistContainer').classList.toggle('hidden');
-    document.getElementById('playlistChevron').textContent = isHidden ? 'expand_more' : 'expand_less';
-  });
-
-  window.addEventListener('keydown', (e) => {
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
-    if (e.code === 'Space') {
-      e.preventDefault();
-      document.getElementById('transportMainPlay').click();
-    } else if (e.code === 'ArrowLeft') {
-      e.preventDefault();
-      document.getElementById('transportPrev').click();
-    } else if (e.code === 'ArrowRight') {
-      e.preventDefault();
-      document.getElementById('transportNext').click();
-    }
-  });
+  const openProgress = () => { AudioPlayer.stop(); ProgressView.open(); };
+  document.getElementById('headerProgressBtn')?.addEventListener('click', openProgress);
+  document.getElementById('scopeProgressBtn')?.addEventListener('click', openProgress);
 }
 
 document.addEventListener('DOMContentLoaded', init);

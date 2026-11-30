@@ -3,7 +3,8 @@ import { Storage } from './storage.js';
 
 let appCallbacks = {
   onSettingChange: () => {},
-  onClearCompleted: () => {}
+  onClearCompleted: () => {},
+  onOpenProgress: () => {}
 };
 
 function getEffectiveTheme(themeSetting, nightAutoDark) {
@@ -98,7 +99,7 @@ export const SettingsView = {
       }`;
     });
 
-    // 2. Speech Wait Multiplier (1.0, 1.3, 1.5, 2.0)
+    // 2. Speech Wait Multiplier (0.7, 1.0, 1.2, 1.5, 1.8)
     document.querySelectorAll('.settings-wait-btn').forEach((btn) => {
       const val = parseFloat(btn.dataset.wait);
       const isActive = Math.abs(val - settings.waitMultiplier) < 0.05;
@@ -236,6 +237,29 @@ export const SettingsView = {
       this.updateStats(this.totalSentences, this.currentLevel);
       appCallbacks.onClearCompleted();
     });
+
+    // Direct navigation to 'My Progress' screen
+    const navigateToProgress = () => {
+      this.close();
+      if (appCallbacks.onOpenProgress) {
+        appCallbacks.onOpenProgress();
+      }
+    };
+
+    const linkBtn = document.getElementById('settingsProgressLinkBtn');
+    if (linkBtn) {
+      linkBtn.addEventListener('click', navigateToProgress);
+      linkBtn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          navigateToProgress();
+        }
+      });
+    }
+    const progressTrack = document.getElementById('progressTrackClick');
+    if (progressTrack) {
+      progressTrack.addEventListener('click', navigateToProgress);
+    }
 
     // Profile Edit Modal bindings
     const profileModal = document.getElementById('profileEditModal');

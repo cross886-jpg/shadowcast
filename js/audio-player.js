@@ -8,7 +8,7 @@ export const AudioPlayer = {
   currentPhase: 'idle', // 'idle' | 'listening' | 'speaking'
   currentSentence: null,
   speed: 1.0,
-  waitMultiplier: 1.3,
+  waitMultiplier: 1.2,
   repeatCount: 2,
   currentIteration: 0,
   speechDuration: 0,

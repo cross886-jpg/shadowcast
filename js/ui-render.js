@@ -12,14 +12,15 @@ export const UIRenderer = {
       this.elements.koreanText.textContent = emptyMsg ? emptyMsg.desc : '필터를 변경하거나 전체 문장 보기를 선택해보세요.';
       this.elements.spanishContainer.style.opacity = '1';
       this.elements.koreanContainer.style.opacity = '1';
-      this.elements.bookmarkBtn.classList.remove('text-primary');
-      this.elements.bookmarkIcon.classList.remove('fill');
-      if (this.elements.completeBtn) {
-        this.elements.completeBtn.className = 'w-full h-8 rounded-lg border flex items-center justify-center gap-1 text-[11px] font-medium transition-colors whitespace-nowrap min-w-0 px-1 bg-surface-container-low dark:bg-[#2b241f] text-on-surface-variant border-[#e6dfd3] dark:border-[#3d342d] opacity-40 pointer-events-none';
-        this.elements.completeIcon.classList.remove('fill');
-      }
+      this.updateBookmarkUI(false);
+      this.updateCompletionUI(false);
+      if (this.elements.completeBtn) this.elements.completeBtn.classList.add('opacity-40', 'pointer-events-none');
+      if (this.elements.bookmarkBtn) this.elements.bookmarkBtn.classList.add('opacity-40', 'pointer-events-none');
       return;
     }
+
+    if (this.elements.completeBtn) this.elements.completeBtn.classList.remove('opacity-40', 'pointer-events-none');
+    if (this.elements.bookmarkBtn) this.elements.bookmarkBtn.classList.remove('opacity-40', 'pointer-events-none');
 
     this.renderInteractiveSpanish(sentence);
     this.elements.koreanText.textContent = sentence.ko;
@@ -27,14 +28,7 @@ export const UIRenderer = {
     this.elements.spanishContainer.style.pointerEvents = isEsHidden ? 'none' : 'auto';
     this.elements.koreanContainer.style.opacity = isKoHidden ? '0' : '1';
 
-    if (isBookmarked) {
-      this.elements.bookmarkBtn.classList.add('text-primary');
-      this.elements.bookmarkIcon.classList.add('fill');
-    } else {
-      this.elements.bookmarkBtn.classList.remove('text-primary');
-      this.elements.bookmarkIcon.classList.remove('fill');
-    }
-
+    this.updateBookmarkUI(isBookmarked);
     this.updateVisibilityUI(isEsHidden, isKoHidden);
     this.updateCompletionUI(isCompleted);
   },
@@ -43,27 +37,39 @@ export const UIRenderer = {
     const esBtn = document.getElementById('toggleEsBtn');
     if (esBtn) {
       esBtn.className = isEsHidden
-        ? 'w-full h-8 rounded-lg border flex items-center justify-center gap-1.5 text-[11px] font-semibold transition-colors whitespace-nowrap min-w-0 px-1 bg-[#F5ECE8] dark:bg-[#3D251E] text-primary dark:text-[#E8927C] border-primary/40 active:scale-95 cursor-pointer shadow-sm'
-        : 'w-full h-8 rounded-lg border flex items-center justify-center gap-1.5 text-[11px] font-medium transition-colors whitespace-nowrap min-w-0 px-1 bg-surface-container-low dark:bg-[#2b241f] hover:bg-surface-container text-[#634b2e] dark:text-[#deb887] border-[#e6dfd3] dark:border-[#3d342d] active:scale-95 cursor-pointer';
+        ? 'w-full h-8 rounded-lg border flex items-center justify-center transition-colors active:scale-95 cursor-pointer shadow-sm bg-[#F5ECE8] dark:bg-[#3D251E] text-primary dark:text-[#E8927C] border-primary/50 dark:border-primary/60 ring-1 ring-primary/30'
+        : 'w-full h-8 rounded-lg border flex items-center justify-center transition-colors active:scale-95 cursor-pointer bg-surface-container-low dark:bg-[#2b241f] hover:bg-surface-container text-[#634b2e] dark:text-[#deb887] border-[#e6dfd3] dark:border-[#3d342d]';
     }
 
     const koBtn = document.getElementById('toggleKoBtn');
     if (koBtn) {
       koBtn.className = isKoHidden
-        ? 'w-full h-8 rounded-lg border flex items-center justify-center gap-1.5 text-[11px] font-semibold transition-colors whitespace-nowrap min-w-0 px-1 bg-[#F5ECE8] dark:bg-[#3D251E] text-primary dark:text-[#E8927C] border-primary/40 active:scale-95 cursor-pointer shadow-sm'
-        : 'w-full h-8 rounded-lg border flex items-center justify-center gap-1.5 text-[11px] font-medium transition-colors whitespace-nowrap min-w-0 px-1 bg-surface-container-low dark:bg-[#2b241f] hover:bg-surface-container text-[#634b2e] dark:text-[#deb887] border-[#e6dfd3] dark:border-[#3d342d] active:scale-95 cursor-pointer';
+        ? 'w-full h-8 rounded-lg border flex items-center justify-center transition-colors active:scale-95 cursor-pointer shadow-sm bg-[#F5ECE8] dark:bg-[#3D251E] text-primary dark:text-[#E8927C] border-primary/50 dark:border-primary/60 ring-1 ring-primary/30'
+        : 'w-full h-8 rounded-lg border flex items-center justify-center transition-colors active:scale-95 cursor-pointer bg-surface-container-low dark:bg-[#2b241f] hover:bg-surface-container text-[#634b2e] dark:text-[#deb887] border-[#e6dfd3] dark:border-[#3d342d]';
     }
   },
 
   updateCompletionUI(isCompleted) {
     if (!this.elements.completeBtn) return;
     this.elements.completeBtn.className = isCompleted
-      ? 'w-full h-8 rounded-lg border flex items-center justify-center gap-1 text-[11px] font-semibold transition-colors whitespace-nowrap min-w-0 px-1 bg-[#E6EFEA] dark:bg-[#1E2D24] text-[#3D5A47] dark:text-[#B4D5C0] border-[#C8DBD0] dark:border-[#2C4033] active:scale-95 cursor-pointer shadow-sm'
-      : 'w-full h-8 rounded-lg border flex items-center justify-center gap-1 text-[11px] font-medium transition-colors whitespace-nowrap min-w-0 px-1 bg-surface-container-low dark:bg-[#2b241f] hover:bg-surface-container text-on-surface-variant border-[#e6dfd3] dark:border-[#3d342d] active:scale-95 cursor-pointer';
+      ? 'w-full h-8 rounded-lg border flex items-center justify-center transition-colors active:scale-95 cursor-pointer shadow-sm bg-[#E6EFEA] dark:bg-[#1E2D24] text-[#3D5A47] dark:text-[#B4D5C0] border-[#6B8E78]/60 dark:border-[#6B8E78]/70 ring-1 ring-[#6B8E78]/30'
+      : 'w-full h-8 rounded-lg border flex items-center justify-center transition-colors active:scale-95 cursor-pointer bg-surface-container-low dark:bg-[#2b241f] hover:bg-surface-container text-on-surface-variant border-[#e6dfd3] dark:border-[#3d342d]';
     if (this.elements.completeIcon) {
       this.elements.completeIcon.className = isCompleted
-        ? 'material-symbols-outlined text-[14px] shrink-0 fill text-[#3D5A47] dark:text-[#B4D5C0]'
-        : 'material-symbols-outlined text-[14px] shrink-0 text-on-surface-variant';
+        ? 'material-symbols-outlined text-[18px] shrink-0 fill text-[#3D5A47] dark:text-[#B4D5C0]'
+        : 'material-symbols-outlined text-[18px] shrink-0 text-on-surface-variant';
+    }
+  },
+
+  updateBookmarkUI(isBookmarked) {
+    if (!this.elements.bookmarkBtn) return;
+    this.elements.bookmarkBtn.className = isBookmarked
+      ? 'w-full h-8 rounded-lg border flex items-center justify-center transition-colors active:scale-95 cursor-pointer shadow-sm bg-[#FDF4E7] dark:bg-[#382C1E] text-[#B87A28] dark:text-[#E8B870] border-[#D49E35]/50 dark:border-[#D49E35]/60 ring-1 ring-[#D49E35]/30'
+      : 'w-full h-8 rounded-lg border flex items-center justify-center transition-colors active:scale-95 cursor-pointer bg-surface-container-low dark:bg-[#2b241f] hover:bg-surface-container text-on-surface-variant border-[#e6dfd3] dark:border-[#3d342d]';
+    if (this.elements.bookmarkIcon) {
+      this.elements.bookmarkIcon.className = isBookmarked
+        ? 'material-symbols-outlined text-[18px] shrink-0 fill text-[#B87A28] dark:text-[#E8B870]'
+        : 'material-symbols-outlined text-[18px] shrink-0 text-on-surface-variant';
     }
   },
 
@@ -161,7 +167,7 @@ export const UIRenderer = {
       phaseIcon.textContent = 'headphones';
       phaseText.textContent = '대기 중';
       countdownTimer.textContent = '';
-      audioTimeLabel.textContent = '준비 완료';
+      audioTimeLabel.textContent = '';
       progressFill.style.width = '0%';
     }
   },
@@ -372,5 +378,36 @@ export const UIRenderer = {
     this.elements.scopeProgressText.textContent = `${doneCount}/${totalCount}`;
     const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
     this.elements.scopeProgressBar.style.width = `${pct}%`;
+  },
+
+  renderActiveFilterBanner(filterMode, onClear) {
+    const banner = document.getElementById('activeFilterBanner');
+    const label = document.getElementById('activeFilterLabel');
+    const icon = document.getElementById('activeFilterIcon');
+    const clearBtn = document.getElementById('clearActiveFilterBtn');
+    if (!banner) return;
+
+    if (!filterMode) {
+      banner.classList.add('hidden');
+      banner.classList.remove('flex');
+      return;
+    }
+
+    const configs = {
+      completed: { text: '완료된 문장 학습 중', icon: 'check_circle' },
+      uncompleted: { text: '미완료 문장 학습 중', icon: 'schedule' },
+      bookmarks: { text: '즐겨찾기 문장 학습 중', icon: 'star' }
+    };
+
+    const cfg = configs[filterMode] || { text: '필터링 문장 학습 중', icon: 'filter_alt' };
+    if (label) label.textContent = cfg.text;
+    if (icon) icon.textContent = cfg.icon;
+
+    banner.classList.remove('hidden');
+    banner.classList.add('flex');
+
+    if (clearBtn && onClear) {
+      clearBtn.onclick = onClear;
+    }
   }
 };

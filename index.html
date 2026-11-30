@@ -48,9 +48,13 @@
             <span class="material-symbols-outlined text-[20px]">arrow_back</span>
           </button>
           <img id="headerLogo" src="./icons/logo.png" alt="Shadow Cast" class="h-8 w-auto object-contain shrink-0 select-none" width="42" height="32">
+          <span id="headerBookmarkTitleIcon" class="hidden material-symbols-outlined text-[20px] text-primary fill shrink-0">star</span>
           <h1 id="headerTitle" class="text-[18px] font-bold text-on-surface tracking-tight whitespace-nowrap">Shadow Cast</h1>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
+          <button id="headerProgressBtn" aria-label="내 진도" class="w-8 h-8 rounded-lg bg-surface-container-low dark:bg-[#2b241f] border border-[#e6dfd3] dark:border-[#3d342d] flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors active:scale-95 focus:outline-none focus:ring-0" title="내 진도">
+            <span class="material-symbols-outlined text-[18px]">bar_chart</span>
+          </button>
           <button id="headerBookmarkBtn" aria-label="즐겨찾기 목록" class="w-8 h-8 rounded-lg bg-surface-container-low dark:bg-[#2b241f] border border-[#e6dfd3] dark:border-[#3d342d] flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors active:scale-95 focus:outline-none focus:ring-0" title="즐겨찾기 목록">
             <span class="material-symbols-outlined text-[18px]">star</span>
           </button>
@@ -73,12 +77,12 @@
       <!-- Category Selector + Scope Progress -->
       <div class="flex items-center gap-2 w-full">
         <div class="relative min-w-0 flex-1">
-          <select id="scopeSelect" class="w-full h-8 bg-surface-container dark:bg-[#2b241f] text-on-surface text-[12px] py-1 px-2.5 pr-6 rounded-lg appearance-none cursor-pointer focus:outline-none focus:ring-0 border border-[#e6dfd3] dark:border-[#3d342d] truncate">
+          <select id="scopeSelect" class="w-full h-9 bg-surface-container dark:bg-[#2b241f] text-on-surface text-[13px] font-medium py-1.5 px-3 pr-7 rounded-lg appearance-none cursor-pointer focus:outline-none focus:ring-0 border border-[#e6dfd3] dark:border-[#3d342d] truncate leading-normal">
             <option value="all">전체 주제 로딩 중...</option>
           </select>
-          <span class="material-symbols-outlined absolute right-2 top-2 pointer-events-none text-on-surface-variant text-[14px]">expand_more</span>
+          <span class="material-symbols-outlined absolute right-2.5 top-2.5 pointer-events-none text-on-surface-variant text-[16px]">expand_more</span>
         </div>
-        <div class="h-8 rounded-lg bg-surface-container dark:bg-[#2b241f] border border-[#e6dfd3] dark:border-[#3d342d] flex items-center justify-center gap-1.5 px-2.5 text-[11px] text-on-surface-variant font-medium min-w-0 shrink-0">
+        <div id="scopeProgressBtn" role="button" tabindex="0" class="h-9 rounded-lg bg-surface-container dark:bg-[#2b241f] border border-[#e6dfd3] dark:border-[#3d342d] hover:border-primary/50 flex items-center justify-center gap-1.5 px-3 text-[12px] text-on-surface-variant font-medium min-w-0 shrink-0 cursor-pointer active:scale-95 transition-all select-none" title="내 진도 화면 열기">
           <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0"></span>
           <span class="truncate whitespace-nowrap">진도 <strong id="scopeProgressText" class="text-primary font-semibold">0/0</strong></span>
         </div>
@@ -87,6 +91,18 @@
       <!-- Mini Progress bar -->
       <div class="w-full bg-surface-container dark:bg-[#332b25] h-1 rounded-full overflow-hidden">
         <div id="scopeProgressBar" class="bg-primary h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Active Filter Banner (Visible when completed/uncompleted/bookmark filter is active) -->
+      <div id="activeFilterBanner" class="hidden items-center justify-between px-3 py-1.5 rounded-lg bg-primary/10 border border-primary/20 text-[12px] text-primary font-medium animate-in fade-in duration-150">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span id="activeFilterIcon" class="material-symbols-outlined text-[16px] shrink-0">filter_alt</span>
+          <span id="activeFilterLabel" class="truncate font-semibold">완료된 문장 학습 중</span>
+        </div>
+        <button id="clearActiveFilterBtn" type="button" class="flex items-center gap-0.5 px-2 py-0.5 rounded bg-primary text-on-primary text-[11px] font-bold hover:opacity-90 active:scale-95 transition-all shrink-0">
+          <span>해제</span>
+          <span class="material-symbols-outlined text-[14px]">close</span>
+        </button>
       </div>
     </div>
   </header>
@@ -97,13 +113,7 @@
 
       <!-- 1. Main Shadowing Audio Card (Fixed Height Layout) -->
       <section class="relative bg-surface-card rounded-xl px-5 py-4 shadow-sm h-[264px] flex flex-col justify-between border border-[#e6dfd3] dark:border-[#3d342d]">
-        <div class="absolute top-3.5 right-3.5 flex items-center gap-1 z-10">
-          <button id="bookmarkBtn" aria-label="북마크" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors active:scale-95 cursor-pointer" title="즐겨찾기">
-            <span id="bookmarkIcon" class="material-symbols-outlined text-[20px]">star</span>
-          </button>
-        </div>
-
-        <div class="text-left pt-2 pb-1 h-[136px] flex flex-col justify-center overflow-y-auto pr-10">
+        <div class="text-left pt-2 pb-1 h-[136px] flex flex-col justify-center overflow-y-auto">
           <div id="spanishContainer" class="transition-opacity duration-200">
             <h2 id="spanishText" class="text-[21px] sm:text-[23px] font-bold spanish-point-color tracking-tight leading-snug">로딩 중...</h2>
           </div>
@@ -112,35 +122,57 @@
           </div>
         </div>
 
-        <!-- Visibility & Completion Controls -->
-        <div class="pt-2 border-t border-[#ede6d8] dark:border-[#3d342d]">
-          <div class="grid grid-cols-3 gap-2 w-full">
-            <button id="toggleEsBtn" type="button" class="w-full h-8 rounded-lg bg-surface-container-low dark:bg-[#2b241f] hover:bg-surface-container text-[#634b2e] dark:text-[#deb887] border border-[#e6dfd3] dark:border-[#3d342d] flex items-center justify-center gap-1.5 text-[11px] font-medium transition-colors whitespace-nowrap active:scale-95 min-w-0 px-1 cursor-pointer">
-              <span class="text-[13px] leading-none shrink-0">🇪🇸</span>
-              <span id="toggleEsLabel" class="truncate">숨김</span>
-            </button>
-            <button id="toggleKoBtn" type="button" class="w-full h-8 rounded-lg bg-surface-container-low dark:bg-[#2b241f] hover:bg-surface-container text-[#634b2e] dark:text-[#deb887] border border-[#e6dfd3] dark:border-[#3d342d] flex items-center justify-center gap-1.5 text-[11px] font-medium transition-colors whitespace-nowrap active:scale-95 min-w-0 px-1 cursor-pointer">
-              <span class="text-[13px] leading-none shrink-0">🇰🇷</span>
-              <span id="toggleKoLabel" class="truncate">숨김</span>
-            </button>
-            <button id="completeBtn" type="button" aria-label="암기 완료 체크" class="w-full h-8 rounded-lg bg-surface-container-low dark:bg-[#2b241f] hover:bg-surface-container text-on-surface-variant border border-[#e6dfd3] dark:border-[#3d342d] flex items-center justify-center gap-1 text-[11px] font-medium transition-colors whitespace-nowrap active:scale-95 min-w-0 px-1 cursor-pointer" title="암기 완료 체크">
-              <span id="completeIcon" class="material-symbols-outlined text-[14px] shrink-0">check_circle</span>
-              <span id="completeLabel" class="truncate">암기 완료</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Shadowing Phase Progress -->
+        <!-- Audio Status Bar (Phase Badge + Speaking Progress Fill) -->
         <div class="space-y-1.5 pt-1">
           <div class="flex items-center justify-between text-[12px]">
             <div id="phaseBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-medium shrink-0">
               <span id="phaseIcon" class="material-symbols-outlined text-[14px]">headphones</span>
               <span><span id="phaseText">대기 중</span> <span id="countdownTimer"></span></span>
             </div>
-            <span id="audioTimeLabel" class="text-on-surface-muted text-[11px] font-medium tracking-tight whitespace-nowrap shrink-0">단일 여성 음성</span>
+            <span id="audioTimeLabel" class="text-on-surface-muted text-[11px] font-medium tracking-tight whitespace-nowrap shrink-0"></span>
           </div>
           <div class="h-2 w-full bg-surface-container dark:bg-[#332b25] rounded-full overflow-hidden flex">
             <div id="speakingProgressFill" class="h-full bg-[#6B8E78] dark:bg-[#7DA68C] rounded-full will-change-[width]" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Visibility & Action Controls: 4 Icon Buttons & Onboarding Balloon Hint -->
+        <div class="relative pt-2 border-t border-[#ede6d8] dark:border-[#3d342d]">
+          <!-- Onboarding Balloon Tooltip for Action Buttons -->
+          <div id="actionTooltip" class="hidden absolute bottom-[46px] left-0 right-0 z-20 bg-[#29221C] dark:bg-[#1E1915] text-white rounded-xl p-3 shadow-lg border border-[#473D35]">
+            <div class="flex items-start justify-between gap-2">
+              <div class="space-y-1 text-[11px] leading-snug">
+                <div class="font-bold text-[#E8927C] flex items-center gap-1 text-[12px]">
+                  <span class="material-symbols-outlined text-[14px]">tips_and_updates</span>
+                  <span>버튼 안내</span>
+                </div>
+                <p class="text-white/90">
+                  <strong>🇪🇸 🇰🇷</strong> 문장 가리기 · 
+                  <strong class="text-[#8ED4A5]">✓</strong> 암기 완료 · 
+                  <strong class="text-[#F2C078]">★</strong> 즐겨찾기
+                </p>
+              </div>
+              <button id="closeTooltipBtn" type="button" class="shrink-0 px-2.5 py-1 rounded-lg bg-primary hover:bg-[#B25336] text-white text-[11px] font-bold transition-all active:scale-95 cursor-pointer">
+                확인
+              </button>
+            </div>
+            <!-- Arrow pointing down -->
+            <div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#29221C] dark:bg-[#1E1915] border-r border-b border-[#473D35] rotate-45"></div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 w-full">
+            <button id="toggleEsBtn" type="button" aria-label="스페인어 문장 가리기" class="w-full h-8 rounded-lg bg-surface-container-low dark:bg-[#2b241f] hover:bg-surface-container text-[#634b2e] dark:text-[#deb887] border border-[#e6dfd3] dark:border-[#3d342d] flex items-center justify-center transition-colors active:scale-95 cursor-pointer" title="스페인어 문장 가리기">
+              <span class="text-[15px] leading-none select-none">🇪🇸</span>
+            </button>
+            <button id="toggleKoBtn" type="button" aria-label="한국어 뜻 가리기" class="w-full h-8 rounded-lg bg-surface-container-low dark:bg-[#2b241f] hover:bg-surface-container text-[#634b2e] dark:text-[#deb887] border border-[#e6dfd3] dark:border-[#3d342d] flex items-center justify-center transition-colors active:scale-95 cursor-pointer" title="한국어 뜻 가리기">
+              <span class="text-[15px] leading-none select-none">🇰🇷</span>
+            </button>
+            <button id="completeBtn" type="button" aria-label="암기 완료 체크" class="w-full h-8 rounded-lg bg-surface-container-low dark:bg-[#2b241f] hover:bg-surface-container text-on-surface-variant border border-[#e6dfd3] dark:border-[#3d342d] flex items-center justify-center transition-colors active:scale-95 cursor-pointer" title="암기 완료 체크">
+              <span id="completeIcon" class="material-symbols-outlined text-[18px]">check_circle</span>
+            </button>
+            <button id="bookmarkBtn" type="button" aria-label="즐겨찾기" class="w-full h-8 rounded-lg bg-surface-container-low dark:bg-[#2b241f] hover:bg-surface-container text-on-surface-variant border border-[#e6dfd3] dark:border-[#3d342d] flex items-center justify-center transition-colors active:scale-95 cursor-pointer" title="즐겨찾기">
+              <span id="bookmarkIcon" class="material-symbols-outlined text-[18px]">star</span>
+            </button>
           </div>
         </div>
       </section>
@@ -173,7 +205,7 @@
             </button>
             <button id="waitChip" class="w-full h-9 flex items-center justify-center gap-1 px-2 rounded-xl bg-white dark:bg-[#2b241f] hover:bg-surface-highlight text-on-surface text-[12px] font-bold transition-colors whitespace-nowrap min-w-0 border border-[#ebe5db] dark:border-[#3d342d] shadow-sm">
               <span class="material-symbols-outlined text-[15px] text-primary shrink-0">hourglass_top</span>
-              <span id="waitChipLabel" class="truncate">대기 1.3x</span>
+              <span id="waitChipLabel" class="truncate">대기 1.2x</span>
             </button>
           </div>
         </div>
@@ -227,6 +259,123 @@
     </div>
   </aside>
 
+  <!-- 'My Progress' Full View (Overlay Screen based on Stitch Design) -->
+  <div id="progressView" class="fixed inset-0 z-50 overflow-y-auto bg-surface pb-safe safe-ad-area hidden">
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-md px-4 h-14 flex items-center justify-between border-b border-[#e6dfd3] dark:border-[#3d342d] pt-[env(safe-area-inset-top,0px)] max-w-xl mx-auto">
+      <div class="flex items-center gap-2">
+        <button id="closeProgressViewBtn" aria-label="뒤로 가기" class="w-9 h-9 flex items-center justify-center -ml-1.5 rounded-full text-on-surface hover:bg-surface-container active:scale-95 transition-all" type="button">
+          <span class="material-symbols-outlined text-[20px]">chevron_left</span>
+        </button>
+        <h1 class="text-base font-bold text-on-surface tracking-tight flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[18px] text-primary">bar_chart</span>
+          <span>내 진도</span>
+        </h1>
+      </div>
+      <div class="flex items-center">
+        <span class="inline-flex items-center gap-1 text-xs font-semibold text-primary bg-[#FAF3EC] dark:bg-[#3d2f26] border border-[#F4D7CE] dark:border-[#523d32] px-2.5 py-1 rounded-full shadow-xs">
+          <span>🔥</span>
+          <span id="progressStreakText">연속 1일</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Scrollable Content -->
+    <main class="max-w-xl mx-auto px-4 py-4 space-y-4 pb-12">
+      <!-- 1. Overall Progress Summary Card -->
+      <section class="bg-surface-card rounded-2xl p-5 border border-[#e6dfd3] dark:border-[#3d342d] shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-primary"></span>
+            <span class="text-xs font-semibold text-on-surface-variant tracking-tight">전체 학습 진도</span>
+          </div>
+          <span id="progressTotalPct" class="text-xs font-bold text-primary bg-[#FAF3EC] dark:bg-[#3d2f26] border border-[#F4D7CE] dark:border-[#523d32] px-2.5 py-0.5 rounded-full">0%</span>
+        </div>
+        <div class="flex items-baseline gap-1.5 mb-3.5">
+          <span id="progressCompletedNum" class="text-[28px] font-bold text-on-surface leading-none tracking-tight">0</span>
+          <span id="progressTotalNum" class="text-base font-semibold text-on-surface-variant">/ 440 문장</span>
+        </div>
+        <!-- Main Progress Bar -->
+        <div class="w-full h-3 rounded-full bg-surface-container dark:bg-[#332b25] overflow-hidden p-0.5 mb-3.5 flex items-center">
+          <div id="progressOverallBar" class="h-full rounded-full bg-primary transition-all duration-500 shadow-sm" style="width: 0%;"></div>
+        </div>
+        <!-- Filter Buttons Sub-Row -->
+        <div class="grid grid-cols-3 gap-2 pt-3 border-t border-[#e6dfd3]/60 dark:border-[#3d342d]">
+          <button id="progressFilterDoneBtn" type="button" class="flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-low dark:bg-[#2b241f] border border-[#e6dfd3] dark:border-[#3d342d] hover:bg-surface-container active:scale-95 transition-all text-center group cursor-pointer">
+            <div class="w-6 h-6 rounded-full bg-[#EDF3EF] dark:bg-[#223328] flex items-center justify-center text-[#6B8E78] mb-1 group-hover:scale-105 transition-transform">
+              <span class="material-symbols-outlined text-[15px] font-bold">check</span>
+            </div>
+            <span class="text-[11px] text-on-surface-variant font-medium leading-none mb-1">완료</span>
+            <span id="progressSubDoneCount" class="text-xs font-bold text-on-surface">0개</span>
+          </button>
+          <button id="progressFilterUndoneBtn" type="button" class="flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-low dark:bg-[#2b241f] border border-[#e6dfd3] dark:border-[#3d342d] hover:bg-surface-container active:scale-95 transition-all text-center group cursor-pointer">
+            <div class="w-6 h-6 rounded-full bg-surface-container dark:bg-[#332b25] flex items-center justify-center text-on-surface-variant mb-1 group-hover:scale-105 transition-transform">
+              <span class="material-symbols-outlined text-[15px]">schedule</span>
+            </div>
+            <span class="text-[11px] text-on-surface-variant font-medium leading-none mb-1">미완료</span>
+            <span id="progressSubUndoneCount" class="text-xs font-bold text-on-surface">0개</span>
+          </button>
+          <button id="progressFilterBookmarkBtn" type="button" class="flex flex-col items-center justify-center p-2 rounded-xl bg-surface-container-low dark:bg-[#2b241f] border border-[#e6dfd3] dark:border-[#3d342d] hover:bg-surface-container active:scale-95 transition-all text-center group cursor-pointer">
+            <div class="w-6 h-6 rounded-full bg-[#FAF3EC] dark:bg-[#3d2f26] flex items-center justify-center text-primary mb-1 group-hover:scale-105 transition-transform">
+              <span class="material-symbols-outlined text-[15px] fill">star</span>
+            </div>
+            <span class="text-[11px] text-on-surface-variant font-medium leading-none mb-1">즐겨찾기</span>
+            <span id="progressSubBookmarkCount" class="text-xs font-bold text-on-surface">0개</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. CEFR Level Breakdown Card -->
+      <section class="bg-surface-card rounded-2xl p-5 border border-[#e6dfd3] dark:border-[#3d342d] shadow-sm space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-on-surface">레벨별 진도</h2>
+          <span class="text-[11px] text-on-surface-variant">CEFR 프레임워크</span>
+        </div>
+        <div id="progressLevelList" class="space-y-2.5">
+          <!-- Dynamically populated level rows with Chevron right -->
+        </div>
+      </section>
+
+      <!-- 3. Topic Progress List Card -->
+      <section class="bg-surface-card rounded-2xl p-5 border border-[#e6dfd3] dark:border-[#3d342d] shadow-sm space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-on-surface">주제별 진도</h2>
+          <span class="text-[11px] text-on-surface-variant">카테고리별 학습률</span>
+        </div>
+        <!-- Level Pills Filter -->
+        <div class="grid grid-cols-5 gap-1.5 w-full text-xs">
+          <button class="progress-topic-pill w-full text-center flex items-center justify-center py-1 rounded-full text-xs font-bold bg-primary text-on-primary shadow-xs transition-all" data-level="all" type="button">
+            <span>전체</span>
+          </button>
+          <button class="progress-topic-pill w-full text-center flex items-center justify-center py-1 rounded-full text-xs font-semibold bg-surface-container-low dark:bg-[#2b241f] text-on-surface border border-[#e6dfd3] dark:border-[#3d342d] hover:bg-surface-container active:scale-95 transition-all" data-level="a1" type="button">
+            <span>A1</span>
+          </button>
+          <button class="progress-topic-pill w-full text-center flex items-center justify-center py-1 rounded-full text-xs font-semibold bg-surface-container-low dark:bg-[#2b241f] text-on-surface border border-[#e6dfd3] dark:border-[#3d342d] hover:bg-surface-container active:scale-95 transition-all" data-level="a2" type="button">
+            <span>A2</span>
+          </button>
+          <button class="progress-topic-pill w-full text-center flex items-center justify-center py-1 rounded-full text-xs font-semibold bg-surface-container-low dark:bg-[#2b241f] text-on-surface border border-[#e6dfd3] dark:border-[#3d342d] hover:bg-surface-container active:scale-95 transition-all" data-level="b1" type="button">
+            <span>B1</span>
+          </button>
+          <button class="progress-topic-pill w-full text-center flex items-center justify-center py-1 rounded-full text-xs font-semibold bg-surface-container-low dark:bg-[#2b241f] text-on-surface border border-[#e6dfd3] dark:border-[#3d342d] hover:bg-surface-container active:scale-95 transition-all" data-level="b2" type="button">
+            <span>B2</span>
+          </button>
+        </div>
+        <!-- Topic Items -->
+        <div id="progressTopicItems" class="divide-y divide-[#e6dfd3]/60 dark:divide-[#3d342d]">
+          <!-- Dynamically populated topic rows with Chevron right -->
+        </div>
+      </section>
+
+      <!-- Bottom Tip / Encouragement Note -->
+      <div class="p-3.5 rounded-xl bg-surface-container-low dark:bg-[#2b241f] border border-[#e6dfd3] dark:border-[#3d342d] flex items-start gap-2.5">
+        <span class="text-base leading-none mt-0.5">💡</span>
+        <p class="text-[12px] text-on-surface-variant leading-relaxed">
+          <strong class="font-bold text-on-surface">암기 완료 체크 안내:</strong> 문장 카드 하단의 <span class="font-bold text-primary">체크(✓)</span> 버튼을 직접 눌러 암기 완료 상태로 기록할 수 있으며, 진도율 통계에 즉시 반영됩니다.
+        </p>
+      </div>
+    </main>
+  </div>
+
   <!-- Settings Full View (overlay screen) -->
   <div id="settingsView" class="fixed inset-0 z-50 overflow-y-auto bg-surface pb-safe safe-ad-area hidden">
     <!-- Settings Header -->
@@ -266,13 +415,18 @@
           </button>
         </div>
 
-        <div class="space-y-1.5 pt-1 border-t border-[#e6dfd3]/60 dark:border-[#3d342d]">
-          <div class="flex items-center justify-between text-[12px]">
-            <span class="text-on-surface-variant font-medium">전체 진도율</span>
-            <span id="settingsCompletedCount" class="font-bold text-primary">0 / 440문장 (0%)</span>
+        <!-- Progress Summary Link to My Progress Screen -->
+        <div class="pt-2 border-t border-[#e6dfd3]/60 dark:border-[#3d342d]" id="detailedProgressSection">
+          <div id="settingsProgressLinkBtn" role="button" tabindex="0" class="w-full flex items-center justify-between py-1.5 px-2 -mx-2 rounded-lg hover:bg-surface-container/60 dark:hover:bg-[#2b241f] transition-colors text-left group cursor-pointer select-none active:scale-[0.99]" title="내 진도 화면으로 이동">
+            <div class="text-[12px] text-on-surface-variant font-medium flex items-center gap-1.5 group-hover:text-primary transition-colors">
+              <span class="font-bold text-on-surface">전체 진도율</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-surface-container dark:bg-[#332b25] text-primary font-semibold border border-primary/20">상세 보기</span>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-primary group-hover:translate-x-0.5 transition-all">chevron_right</span>
+            </div>
+            <span id="settingsCompletedCount" class="font-bold text-primary text-[12px]">0 / 440문장 (0%)</span>
           </div>
-          <div class="w-full bg-surface-container dark:bg-[#332b25] h-1.5 rounded-full overflow-hidden">
-            <div id="settingsProgressBar" class="bg-primary h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+          <div class="w-full bg-surface-container dark:bg-[#332b25] h-1.5 rounded-full overflow-hidden mt-1 cursor-pointer" id="progressTrackClick" title="내 진도 화면으로 이동">
+            <div id="settingsProgressBar" class="bg-primary h-full rounded-full transition-all duration-300 pointer-events-none" style="width: 0%"></div>
           </div>
         </div>
       </section>
@@ -304,11 +458,12 @@
             <div class="flex items-center justify-between mb-1.5">
               <span class="text-[13px] text-on-surface font-medium">따라 말하기 시간 배율</span>
             </div>
-            <div class="grid grid-cols-4 gap-1.5 bg-surface-container-low dark:bg-[#2b241f] p-1 rounded-xl">
+            <div class="grid grid-cols-5 gap-1 bg-surface-container-low dark:bg-[#2b241f] p-1 rounded-xl">
+              <button data-wait="0.7" class="settings-wait-btn py-1.5 text-center rounded-lg text-[12px]" type="button">0.7x</button>
               <button data-wait="1.0" class="settings-wait-btn py-1.5 text-center rounded-lg text-[12px]" type="button">1.0x</button>
-              <button data-wait="1.3" class="settings-wait-btn py-1.5 text-center rounded-lg text-[12px]" type="button">1.3x</button>
+              <button data-wait="1.2" class="settings-wait-btn py-1.5 text-center rounded-lg text-[12px]" type="button">1.2x</button>
               <button data-wait="1.5" class="settings-wait-btn py-1.5 text-center rounded-lg text-[12px]" type="button">1.5x</button>
-              <button data-wait="2.0" class="settings-wait-btn py-1.5 text-center rounded-lg text-[12px]" type="button">2.0x</button>
+              <button data-wait="1.8" class="settings-wait-btn py-1.5 text-center rounded-lg text-[12px]" type="button">1.8x</button>
             </div>
           </div>
 
@@ -484,11 +639,11 @@
         <div class="bg-surface-card rounded-2xl p-4 border border-[#e6dfd3] dark:border-[#3d342d] shadow-sm space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <span class="text-[13px] text-on-surface font-medium block">학습 튜토리얼 다시 보기</span>
-              <span class="text-[11px] text-on-surface-muted block mt-0.5">국기 가리기 및 암기 완료 사용 가이드</span>
+              <span class="text-[13px] text-on-surface font-medium block">사용 설명서</span>
+              <span class="text-[11px] text-on-surface-muted block mt-0.5">기능 안내 및 섀도잉 학습 가이드</span>
             </div>
-            <button id="showTutorialBtn" class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface text-[12px] font-medium hover:bg-surface-container-high transition-colors border border-[#e6dfd3] dark:border-[#3d342d]" type="button">
-              가이드 보기
+            <button id="showTutorialBtn" class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface text-[12px] font-medium hover:bg-surface-container-high transition-colors border border-[#e6dfd3] dark:border-[#3d342d] active:scale-95 cursor-pointer" type="button">
+              설명서 보기
             </button>
           </div>
 
@@ -605,13 +760,13 @@
     </div>
   </div>
 
-  <!-- First Launch Tutorial Modal -->
+  <!-- User Guide Modal ('사용 설명서') -->
   <div id="tutorialModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
     <div class="w-full max-w-sm bg-surface-card rounded-2xl p-5 border border-[#e6dfd3] dark:border-[#3d342d] shadow-xl space-y-4">
       <div class="flex items-center gap-2.5 pb-3 border-b border-[#e6dfd3]/60 dark:border-[#3d342d]">
         <img src="./icons/logo.png" alt="Shadow Cast Logo" class="w-8 h-8 object-contain rounded-lg">
         <div>
-          <h2 class="text-[16px] font-bold text-on-surface tracking-tight">Shadow Cast 학습 가이드</h2>
+          <h2 class="text-[16px] font-bold text-on-surface tracking-tight">Shadow Cast 사용 설명서</h2>
           <p class="text-[11px] text-on-surface-muted">효과적인 스페인어 섀도잉 루틴</p>
         </div>
       </div>
@@ -636,10 +791,20 @@
             </p>
           </div>
         </div>
+
+        <div class="flex items-start gap-2.5 p-3 rounded-xl bg-surface-container-low dark:bg-[#2b241f] border border-[#e6dfd3] dark:border-[#3d342d]">
+          <span class="material-symbols-outlined text-[20px] text-[#B87A28] dark:text-[#E8B870] shrink-0 mt-0.5">star</span>
+          <div>
+            <strong class="font-bold text-on-surface block mb-0.5">중요 문장은 즐겨찾기 보관</strong>
+            <p class="text-[12px] text-on-surface-variant leading-normal">
+              별표 버튼으로 나만의 즐겨찾기 문장 목록을 만들고 집중적으로 복습할 수 있습니다.
+            </p>
+          </div>
+        </div>
       </div>
 
       <button id="closeTutorialBtn" type="button" class="w-full py-2.5 rounded-xl bg-primary hover:bg-[#B25336] active:bg-[#B25336] text-on-primary font-bold text-[14px] shadow-sm transition-all active:scale-95 text-center cursor-pointer">
-        시작하기
+        확인
       </button>
     </div>
   </div>
