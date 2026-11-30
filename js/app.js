@@ -91,10 +91,8 @@ async function init() {
       if (changes.defaultTextExposure !== undefined) {
         appState.isEsHidden = changes.defaultTextExposure === 'hide_es';
         appState.isKoHidden = changes.defaultTextExposure === 'hide_ko';
-        const sentence = DataLoader.getById(appState.currentSentenceId);
-        if (sentence) {
-          UIRenderer.renderCard(sentence, Storage.isBookmarked(sentence.id), Storage.isCompleted(sentence.id), appState.isEsHidden, appState.isKoHidden);
-        }
+        const s = DataLoader.getById(appState.currentSentenceId);
+        if (s) UIRenderer.renderCard(s, Storage.isBookmarked(s.id), Storage.isCompleted(s.id), appState.isEsHidden, appState.isKoHidden);
       }
       if (changes.autoExpandVerbs !== undefined) {
         document.getElementById('grammarContent')?.classList.toggle('hidden', !changes.autoExpandVerbs);
@@ -110,24 +108,14 @@ async function init() {
       refreshPlaylist();
       updateScopeStats();
     },
-    onProfileChange: (profile) => {
-      updateHeaderProfile(profile);
-    },
-    onOpenProgress: () => {
-      ProgressView.open();
-    }
+    onProfileChange: (profile) => updateHeaderProfile(profile),
+    onOpenProgress: () => ProgressView.open()
   });
 
   ProgressView.init({
-    onSelectFilter: (filterMode) => {
-      applyFilterMode(filterMode);
-    },
-    onSelectLevel: (level) => {
-      setStudyLevel(level);
-    },
-    onSelectCategory: (category, level) => {
-      setStudyCategory(category, level);
-    }
+    onSelectFilter: (mode) => applyFilterMode(mode),
+    onSelectLevel: (lvl) => setStudyLevel(lvl),
+    onSelectCategory: (cat, lvl) => setStudyCategory(cat, lvl)
   });
 
   updateHeaderProfile(Storage.getProfile());
@@ -178,6 +166,19 @@ function clearFilterMode() {
   populateCategories();
   const list = getCurrentList();
   selectSentence(getResumeSentence(list)?.id || null, false);
+}
+
+function resetToHome() {
+  AudioPlayer.stop();
+  SettingsView.close();
+  ProgressView.close();
+  if (appState.onlyBookmarks) toggleBookmarkMode(false);
+  if (appState.filterMode) clearFilterMode();
+  else {
+    const list = getCurrentList();
+    selectSentence(getResumeSentence(list)?.id || null, false);
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function setStudyLevel(level) {
@@ -406,16 +407,13 @@ function bindEventListeners(domMap) {
     selectSentence(getResumeSentence(currentList)?.id || null, false);
   });
 
-  // Complete toggle
+  // Complete & Bookmark toggles
   domMap.completeBtn.addEventListener('click', () => {
     if (appState.currentSentenceId) handleToggleComplete(appState.currentSentenceId);
   });
-
-  // Bookmark toggle
   domMap.bookmarkBtn.addEventListener('click', () => {
     if (!appState.currentSentenceId) return;
     const isBookmarked = Storage.toggleBookmark(appState.currentSentenceId);
-
     if (appState.onlyBookmarks && !isBookmarked) {
       populateCategories();
       selectSentence(getCurrentList()[0]?.id || null, AudioPlayer.isPlaying);
@@ -482,6 +480,7 @@ function bindEventListeners(domMap) {
   ModalHelper.setupCycle('waitChip', [0.7, 1.0, 1.2, 1.5, 1.8], () => AudioPlayer.waitMultiplier, (v) => AudioPlayer.setWaitMultiplier(v), (val, s) => applySetting('waitMultiplier', val, s));
 
   // Header buttons
+  document.getElementById('headerLogo')?.addEventListener('click', resetToHome);
   document.getElementById('headerBookmarkBtn').addEventListener('click', () => toggleBookmarkMode());
   document.getElementById('headerBackBtn').addEventListener('click', () => toggleBookmarkMode(false));
   document.getElementById('headerSettingsBtn').addEventListener('click', () => {

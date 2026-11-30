@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shadowcast-v33';
+const CACHE_NAME = 'shadowcast-v34';
 const ASSETS = [
   './',
   './index.html',
