@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shadowcast-v36';
+const CACHE_NAME = 'shadowcast-v37';
 // Offline audio downloads live in their own cache and must survive every shell
 // update, so activate keeps these prefixes instead of wiping all other caches.
 const PRESERVED_CACHE_PREFIXES = ['shadowcast-audio-'];
@@ -37,8 +37,12 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (e) => {
+  // cache: 'reload' bypasses the browser's HTTP cache, so a new version always
+  // installs the files of that deploy instead of a copy still fresh locally.
   e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.addAll(ASSETS.map((asset) => new Request(asset, { cache: 'reload' })))
+    )
   );
   self.skipWaiting();
 });
