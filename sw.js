@@ -39,9 +39,12 @@ const ASSETS = [
 self.addEventListener('install', (e) => {
   // cache: 'reload' bypasses the browser's HTTP cache, so a new version always
   // installs the files of that deploy instead of a copy still fresh locally.
+  // Request() needs an absolute url: a service worker has no document base.
   e.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
-      cache.addAll(ASSETS.map((asset) => new Request(asset, { cache: 'reload' })))
+      cache.addAll(
+        ASSETS.map((asset) => new Request(new URL(asset, self.location.href).href, { cache: 'reload' }))
+      )
     )
   );
   self.skipWaiting();
