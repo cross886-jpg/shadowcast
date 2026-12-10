@@ -1,5 +1,6 @@
 // Settings view management module: Synchronizes study options, theme, and real progress metrics.
 import { Storage } from './storage.js';
+import { OfflineAudioView } from './offline-audio.js';
 
 let appCallbacks = {
   onSettingChange: () => {},
@@ -33,6 +34,7 @@ export const SettingsView = {
     this.updateStats(totalSentences, state.currentLevel);
     this.renderOptions(state.settings);
     this.viewElement.classList.remove('hidden');
+    OfflineAudioView.refresh();
     window.scrollTo(0, 0);
   },
 

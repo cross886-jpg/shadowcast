@@ -1,6 +1,7 @@
 // Audio player module: Local MP3 file playback and shadowing loop with requestAnimationFrame.
 import { WakeLock } from './wake-lock.js';
 import { MediaSession } from './media-session.js';
+import { AudioCache } from './audio-cache.js';
 
 export const AudioPlayer = {
   isPlaying: false,
@@ -17,6 +18,8 @@ export const AudioPlayer = {
   timerId: null,
   listeningStartWallTime: 0,
   listeningEstimatedDuration: 0,
+  playToken: 0,
+  currentObjectUrl: null,
   speakingStartTime: 0,
   speakingTotalDuration: 0,
   speakingElapsedBeforePause: 0,
@@ -84,19 +87,60 @@ export const AudioPlayer = {
       totalIterations: this.repeatCount
     });
 
-    const src = this.getAudioUrl(this.currentSentence);
+    const networkSrc = this.getAudioUrl(this.currentSentence);
+    const token = ++this.playToken;
+
     if (!this.audio) {
       this.audio = new Audio();
     } else {
       this.audio.pause();
     }
 
-    this.audio.src = src;
     this.audio.playbackRate = this.speed;
 
     const charCount = this.currentSentence.es.length;
     this.listeningEstimatedDuration = Math.max(1.2, (charCount * 0.08) / this.speed);
 
+    this.bindAudioEvents();
+    this.startListeningAnimation();
+
+    // A stored copy is played from a blob url, which never touches the network,
+    // so the sentence still sounds with no connection. Without a stored copy the
+    // network url is used exactly as before.
+    AudioCache.getObjectUrl(networkSrc).then((cachedSrc) => {
+      const stale = token !== this.playToken
+        || !this.isPlaying
+        || this.isPaused
+        || this.currentPhase !== 'listening'
+        || !this.audio;
+      if (stale) {
+        if (cachedSrc) URL.revokeObjectURL(cachedSrc);
+        return;
+      }
+      this.applyAudioSource(cachedSrc || networkSrc, cachedSrc || null);
+    });
+  },
+
+  // Sets the source and starts it. The previous blob url is released only after
+  // its audio element has been paused for the new source.
+  applyAudioSource(src, objectUrl) {
+    if (!this.audio) this.audio = new Audio();
+    this.releaseObjectUrl();
+    this.currentObjectUrl = objectUrl;
+    this.audio.src = src;
+    this.audio.playbackRate = this.speed;
+    const played = this.audio.play();
+    if (played && typeof played.catch === 'function') played.catch(() => {});
+  },
+
+  releaseObjectUrl() {
+    if (this.currentObjectUrl) {
+      URL.revokeObjectURL(this.currentObjectUrl);
+      this.currentObjectUrl = null;
+    }
+  },
+
+  bindAudioEvents() {
     this.audio.onloadedmetadata = () => {
       if (this.audio && this.audio.duration && !isNaN(this.audio.duration)) {
         this.speechDuration = this.audio.duration;
@@ -135,9 +179,6 @@ export const AudioPlayer = {
 
       this.rafId = requestAnimationFrame(step);
     };
-
-    this.audio.play();
-    this.startListeningAnimation();
   },
 
   startListeningAnimation() {
@@ -252,6 +293,7 @@ export const AudioPlayer = {
 
   stopAudio() {
     this.cancelAnimation();
+    this.playToken += 1;
     if (this.audio) {
       this.audio.pause();
       this.audio.currentTime = 0;
@@ -259,6 +301,7 @@ export const AudioPlayer = {
       this.audio.onended = null;
       this.audio.onerror = null;
     }
+    this.releaseObjectUrl();
   },
 
   stop() {

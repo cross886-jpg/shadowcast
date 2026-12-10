@@ -4,6 +4,7 @@ import { DataLoader } from './data-loader.js';
 import { AudioPlayer } from './audio-player.js';
 import { UIRenderer } from './ui-render.js';
 import { SettingsView, getEffectiveTheme } from './settings.js';
+import { OfflineAudioView } from './offline-audio.js';
 import { ProgressView } from './progress.js';
 import { ModalHelper } from './modals.js';
 import { I18n } from './i18n.js';
@@ -117,6 +118,9 @@ async function init() {
     onSelectLevel: (lvl) => setStudyLevel(lvl),
     onSelectCategory: (cat, lvl) => setStudyCategory(cat, lvl)
   });
+
+  // Offline audio section of the settings screen (downloads the sentence MP3s).
+  OfflineAudioView.init();
 
   updateHeaderProfile(Storage.getProfile());
   updateLevelChipsUI(appState.currentLevel);

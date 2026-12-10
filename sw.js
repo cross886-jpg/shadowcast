@@ -1,4 +1,7 @@
-const CACHE_NAME = 'shadowcast-v35';
+const CACHE_NAME = 'shadowcast-v36';
+// Offline audio downloads live in their own cache and must survive every shell
+// update, so activate keeps these prefixes instead of wiping all other caches.
+const PRESERVED_CACHE_PREFIXES = ['shadowcast-audio-'];
 const ASSETS = [
   './',
   './index.html',
@@ -16,6 +19,8 @@ const ASSETS = [
   './js/i18n.js',
   './js/storage.js',
   './js/data-loader.js',
+  './js/audio-cache.js',
+  './js/offline-audio.js',
   './js/audio-player.js',
   './js/wake-lock.js',
   './js/media-session.js',
@@ -42,7 +47,9 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
-        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+        keys
+          .filter((k) => k !== CACHE_NAME && !PRESERVED_CACHE_PREFIXES.some((prefix) => k.startsWith(prefix)))
+          .map((k) => caches.delete(k))
       )
     )
   );
@@ -50,6 +57,11 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
+  // Sentence audio is left to the page: cached files are played from a blob url
+  // and the rest are ordinary network requests. Media requests ask for byte
+  // ranges, which this cache-first handler must not answer.
+  if (e.request.url.endsWith('.mp3') || e.request.destination === 'audio') return;
+
   e.respondWith(
     caches.match(e.request).then((res) => res || fetch(e.request))
   );
