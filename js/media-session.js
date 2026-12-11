@@ -1,14 +1,14 @@
 // Media Session controller: integrates with OS lock screen and media notifications
 export const MediaSession = {
-  updateMetadata(sentence) {
+  updateMetadata(sentence, lang = 'es', uiLang = 'ko') {
     if (!('mediaSession' in navigator) || !sentence) return;
     const albumText = sentence.level && sentence.category
       ? `${sentence.level} · ${sentence.category}`
-      : (sentence.category || 'Shadow Cast');
+      : (sentence.category || 'Mimiloop');
 
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: sentence.es,
-      artist: sentence.ko,
+      title: sentence[lang] || sentence.target || sentence.es || '',
+      artist: sentence.translations?.[uiLang] || sentence[uiLang] || sentence.ko || '',
       album: albumText,
       artwork: [
         { src: './icons/icon-192.png', sizes: '192x192', type: 'image/png' },

@@ -1,6 +1,7 @@
 // Progress View module: Displays overall progress, CEFR level breakdown, topic breakdown, and triggers study filters.
 import { Storage } from './storage.js';
 import { DataLoader } from './data-loader.js';
+import { I18n } from './i18n.js';
 
 let progressCallbacks = {
   onSelectFilter: () => {},
@@ -43,7 +44,7 @@ export const ProgressView = {
 
     // 1. Streak Badge
     const streakElem = document.getElementById('progressStreakText');
-    if (streakElem) streakElem.textContent = `연속 ${streak}일`;
+    if (streakElem) streakElem.textContent = I18n.t('streakFormat', '연속 {n}일', { n: streak });
 
     // 2. Summary Card
     const pctElem = document.getElementById('progressTotalPct');
@@ -53,19 +54,20 @@ export const ProgressView = {
     if (doneNumElem) doneNumElem.textContent = completedCount;
 
     const totalNumElem = document.getElementById('progressTotalNum');
-    if (totalNumElem) totalNumElem.textContent = `/ ${totalCount} 문장`;
+    if (totalNumElem) totalNumElem.textContent = `/ ${totalCount} ${I18n.t('sentencesUnit', '문장')}`;
 
     const progressBar = document.getElementById('progressOverallBar');
     if (progressBar) progressBar.style.width = `${totalPct}%`;
 
+    const unit = I18n.t('itemsUnit', '');
     const subDoneElem = document.getElementById('progressSubDoneCount');
-    if (subDoneElem) subDoneElem.textContent = `${completedCount}개`;
+    if (subDoneElem) subDoneElem.textContent = `${completedCount}${unit}`;
 
     const subUndoneElem = document.getElementById('progressSubUndoneCount');
-    if (subUndoneElem) subUndoneElem.textContent = `${uncompletedCount}개`;
+    if (subUndoneElem) subUndoneElem.textContent = `${uncompletedCount}${unit}`;
 
     const subBookmarkElem = document.getElementById('progressSubBookmarkCount');
-    if (subBookmarkElem) subBookmarkElem.textContent = `${bookmarkCount}개`;
+    if (subBookmarkElem) subBookmarkElem.textContent = `${bookmarkCount}${unit}`;
 
     // 3. CEFR Level Breakdown
     this.renderLevelBreakdown(allSentences, completedSet);
@@ -79,10 +81,10 @@ export const ProgressView = {
     if (!container) return;
 
     const levels = [
-      { key: 'a1', label: 'A1', sub: '기초 (Principiante)', color: '#6B8E78', bgLight: '#EDF3EF' },
-      { key: 'a2', label: 'A2', sub: '초급 (Básico)', color: '#C86D51', bgLight: '#FDF0EC' },
-      { key: 'b1', label: 'B1', sub: '중급 (Intermedio)', color: '#A0988E', bgLight: '#EFE9DF' },
-      { key: 'b2', label: 'B2', sub: '고급 (Avanzado)', color: '#A0988E', bgLight: '#EFE9DF' }
+      { key: 'a1', label: 'A1', sub: I18n.t('levelSubA1', '기초 (Principiante)'), color: '#6B8E78', bgLight: '#EDF3EF' },
+      { key: 'a2', label: 'A2', sub: I18n.t('levelSubA2', '초급 (Básico)'), color: '#C86D51', bgLight: '#FDF0EC' },
+      { key: 'b1', label: 'B1', sub: I18n.t('levelSubB1', '중급 (Intermedio)'), color: '#A0988E', bgLight: '#EFE9DF' },
+      { key: 'b2', label: 'B2', sub: I18n.t('levelSubB2', '고급 (Avanzado)'), color: '#A0988E', bgLight: '#EFE9DF' }
     ];
 
     container.innerHTML = levels.map((lvl) => {
@@ -133,7 +135,7 @@ export const ProgressView = {
 
     const catMap = new Map();
     for (const item of targetSentences) {
-      const cat = item.category || '기타';
+      const cat = item.category || I18n.t('otherCategory', '기타');
       if (!catMap.has(cat)) catMap.set(cat, []);
       catMap.get(cat).push(item);
     }
@@ -157,7 +159,7 @@ export const ProgressView = {
           <div class="flex items-center justify-between mb-1.5">
             <div class="flex items-center gap-2 min-w-0 pr-2">
               <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: ${color}"></span>
-              <span class="text-xs font-semibold text-on-surface group-hover:text-primary transition-colors truncate">${catName}</span>
+              <span class="text-xs font-semibold text-on-surface group-hover:text-primary transition-colors truncate">${I18n.tCategory(catName)}</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <span class="text-xs font-semibold text-on-surface">${done} <span class="text-on-surface-variant font-normal">/ ${total}</span></span>

@@ -1,7 +1,7 @@
 {
-  "name": "Spanish Shadowing Studio",
-  "short_name": "ShadowCast",
-  "description": "스페인어 기초-중급(A1-B2) 440문장 섀도잉 스튜디오 PWA",
+  "name": "Mimiloop — 다국어 섀도잉 스튜디오",
+  "short_name": "Mimiloop",
+  "description": "다국어 기초-중급(A1-B2) 섀도잉 학습 PWA",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f8f5ee",

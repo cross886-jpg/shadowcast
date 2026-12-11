@@ -1,20 +1,25 @@
 // Audio player module: Local MP3 file playback and shadowing loop with requestAnimationFrame.
 import { WakeLock } from './wake-lock.js';
 import { MediaSession } from './media-session.js';
+import { AudioPack } from './audio-pack.js';
 
 export const AudioPlayer = {
   isPlaying: false,
   isPaused: false,
   currentPhase: 'idle', // 'idle' | 'listening' | 'speaking'
   currentSentence: null,
+  lang: 'es',
   speed: 1.0,
   waitMultiplier: 1.2,
   repeatCount: 2,
   currentIteration: 0,
   speechDuration: 0,
   audio: null,
+  activeObjectUrl: null,
   rafId: null,
   timerId: null,
+  ttsActive: false,
+  ttsNoticeShown: false,
   listeningStartWallTime: 0,
   listeningEstimatedDuration: 0,
   speakingStartTime: 0,
@@ -25,21 +30,16 @@ export const AudioPlayer = {
     onProgress: () => {},
     onSentenceComplete: () => {},
     onPrevious: () => {},
-    onNext: () => {}
+    onNext: () => {},
+    onTtsUnavailable: () => {}
+  },
+
+  setLanguage(lang) {
+    this.lang = ['ko', 'en', 'es', 'ja'].includes(lang) ? lang : 'es';
   },
 
   getAudioUrl(sentence, lang = 'es', voice = 'female') {
-    if (!sentence) return '';
-    if (typeof sentence.audioUrl === 'string') {
-      const raw = sentence.audioUrl.startsWith('/') ? sentence.audioUrl.slice(1) : sentence.audioUrl;
-      return raw.startsWith('./') ? raw : `./${raw}`;
-    }
-    if (sentence.audioUrl && sentence.audioUrl[voice]) {
-      const raw = sentence.audioUrl[voice];
-      const clean = raw.startsWith('/') ? raw.slice(1) : raw;
-      return clean.startsWith('./') ? clean : `./${clean}`;
-    }
-    return `./audio/${lang}/${voice}/${sentence.id}.mp3`;
+    return AudioPack.resolveUrl(sentence, lang, voice);
   },
 
   setCallbacks(cb) {
@@ -65,15 +65,16 @@ export const AudioPlayer = {
     this.stopAudio();
     this.currentSentence = sentence;
     this.currentIteration = 1;
+    this.speakingElapsedBeforePause = 0;
     this.isPlaying = true;
     this.isPaused = false;
     WakeLock.request();
-    MediaSession.updateMetadata(sentence);
+    MediaSession.updateMetadata(sentence, this.lang);
     MediaSession.setPlaybackState('playing');
     this.playListeningPhase();
   },
 
-  playListeningPhase() {
+  async playListeningPhase() {
     if (!this.isPlaying || this.isPaused || !this.currentSentence) return;
 
     this.currentPhase = 'listening';
@@ -84,7 +85,28 @@ export const AudioPlayer = {
       totalIterations: this.repeatCount
     });
 
-    const src = this.getAudioUrl(this.currentSentence);
+    const sentence = this.currentSentence;
+    const rawSrc = this.getAudioUrl(sentence, this.lang);
+    const cachedRes = rawSrc ? await AudioPack.matchCached(rawSrc, this.lang) : null;
+    if (!this.isPlaying || this.isPaused || this.currentSentence !== sentence || this.currentPhase !== 'listening') {
+      return;
+    }
+
+    const text = this.currentSentence[this.lang] || this.currentSentence.target || this.currentSentence.es || '';
+    this.listeningEstimatedDuration = Math.max(1.2, (text.length * 0.08) / this.speed);
+
+    if (!cachedRes && !rawSrc) {
+      this.fallbackToSpeechSynthesis(text);
+      return;
+    }
+
+    this.revokeObjectUrl();
+    let src = rawSrc;
+    if (cachedRes) {
+      this.activeObjectUrl = URL.createObjectURL(await cachedRes.blob());
+      src = this.activeObjectUrl;
+    }
+
     if (!this.audio) {
       this.audio = new Audio();
     } else {
@@ -94,8 +116,12 @@ export const AudioPlayer = {
     this.audio.src = src;
     this.audio.playbackRate = this.speed;
 
-    const charCount = this.currentSentence.es.length;
-    this.listeningEstimatedDuration = Math.max(1.2, (charCount * 0.08) / this.speed);
+    let fellBack = false;
+    const handleFallback = () => {
+      if (fellBack || !this.isPlaying || this.currentPhase !== 'listening') return;
+      fellBack = true;
+      this.fallbackToSpeechSynthesis(text);
+    };
 
     this.audio.onloadedmetadata = () => {
       if (this.audio && this.audio.duration && !isNaN(this.audio.duration)) {
@@ -112,32 +138,84 @@ export const AudioPlayer = {
       this.playSpeakingPhase();
     };
 
-    this.audio.onerror = () => {
-      // Smooth fallback animation if local MP3 is not yet created
-      this.cancelAnimation();
-      const fallbackDuration = this.listeningEstimatedDuration;
-      this.speechDuration = fallbackDuration;
-      const startMs = performance.now();
+    this.audio.onerror = handleFallback;
+    const playPromise = this.audio.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(handleFallback);
+    }
+    this.startListeningAnimation();
+  },
 
-      const step = (now) => {
-        if (!this.isPlaying || this.isPaused || this.currentPhase !== 'listening') return;
-        const elapsed = (now - startMs) / 1000;
-        const progress = Math.min(1.0, elapsed / fallbackDuration);
-        this.callbacks.onProgress('listening', progress, 0);
+  runSilentListeningFallback() {
+    this.cancelAnimation();
+    const fallbackDuration = this.listeningEstimatedDuration;
+    this.speechDuration = fallbackDuration;
+    const startMs = performance.now();
 
-        if (elapsed < fallbackDuration) {
-          this.rafId = requestAnimationFrame(step);
-        } else {
-          this.callbacks.onProgress('listening', 1.0, 0);
-          this.playSpeakingPhase();
-        }
-      };
-
-      this.rafId = requestAnimationFrame(step);
+    const step = (now) => {
+      if (!this.isPlaying || this.isPaused || this.currentPhase !== 'listening') return;
+      const elapsed = (now - startMs) / 1000;
+      this.callbacks.onProgress('listening', Math.min(1.0, elapsed / fallbackDuration), 0);
+      if (elapsed < fallbackDuration) {
+        this.rafId = requestAnimationFrame(step);
+      } else {
+        this.callbacks.onProgress('listening', 1.0, 0);
+        this.playSpeakingPhase();
+      }
     };
 
-    this.audio.play();
-    this.startListeningAnimation();
+    this.rafId = requestAnimationFrame(step);
+  },
+
+  fallbackToSpeechSynthesis(text) {
+    this.cancelAnimation();
+    const notifyOnce = () => {
+      if (!this.ttsNoticeShown) {
+        this.ttsNoticeShown = true;
+        this.callbacks.onTtsUnavailable?.();
+      }
+    };
+
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+      notifyOnce();
+      this.runSilentListeningFallback();
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    this.ttsActive = true;
+    const ttsLangMap = { ko: 'ko-KR', en: 'en-US', es: 'es-ES', ja: 'ja-JP' };
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = ttsLangMap[this.lang] || 'es-ES';
+    utter.rate = this.speed;
+
+    const startMs = performance.now();
+    const est = this.listeningEstimatedDuration;
+    const animateTts = (now) => {
+      if (!this.ttsActive || !this.isPlaying || this.isPaused || this.currentPhase !== 'listening') return;
+      const elapsed = (now - startMs) / 1000;
+      this.callbacks.onProgress('listening', Math.min(0.95, elapsed / est), 0);
+      this.rafId = requestAnimationFrame(animateTts);
+    };
+
+    utter.onend = () => {
+      if (!this.ttsActive || !this.isPlaying || this.currentPhase !== 'listening') return;
+      this.ttsActive = false;
+      this.cancelAnimation();
+      this.speechDuration = Math.max(0.8, (performance.now() - startMs) / 1000);
+      this.callbacks.onProgress('listening', 1.0, 0);
+      this.playSpeakingPhase();
+    };
+
+    utter.onerror = () => {
+      if (!this.ttsActive) return;
+      this.ttsActive = false;
+      notifyOnce();
+      this.runSilentListeningFallback();
+    };
+
+    this.rafId = requestAnimationFrame(animateTts);
+    window.speechSynthesis.speak(utter);
   },
 
   startListeningAnimation() {
@@ -250,8 +328,18 @@ export const AudioPlayer = {
     }
   },
 
+  revokeObjectUrl() {
+    if (this.activeObjectUrl) {
+      URL.revokeObjectURL(this.activeObjectUrl);
+      this.activeObjectUrl = null;
+    }
+  },
+
   stopAudio() {
     this.cancelAnimation();
+    this.revokeObjectUrl();
+    this.ttsActive = false;
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     if (this.audio) {
       this.audio.pause();
       this.audio.currentTime = 0;

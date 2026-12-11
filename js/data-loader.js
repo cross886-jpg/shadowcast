@@ -21,12 +21,21 @@ export const DataLoader = {
   async loadAll(lang = 'es') {
     currentLang = lang;
     const files = this.getDataFiles(lang);
-    const responses = await Promise.all(files.map((url) => fetch(url)));
-    const jsonLists = await Promise.all(responses.map((res) => res.json()));
+    const jsonLists = await Promise.all(
+      files.map((url) => fetch(url).then((res) => (res.ok ? res.json() : [])))
+    );
 
-    allSentences = jsonLists.flat();
+    allSentences = jsonLists.flat().sort((a, b) => (a.number || 0) - (b.number || 0));
     sentencesById = new Map(allSentences.map((s) => [s.id, s]));
     return allSentences;
+  },
+
+  getText(sentence, lang = currentLang) {
+    return sentence?.[lang] || sentence?.target || sentence?.es || '';
+  },
+
+  getMeaning(sentence, uiLang = 'ko') {
+    return sentence?.translations?.[uiLang] || sentence?.[uiLang] || sentence?.ko || '';
   },
 
   getAll() {
@@ -61,21 +70,5 @@ export const DataLoader = {
       const matchesBookmark = !bookmarkIds || bookmarkIds.includes(item.id);
       return matchesLevel && matchesCategory && matchesBookmark;
     });
-  },
-
-  getNextId(currentId, level = 'all', category = 'all', bookmarkIds = null) {
-    const filtered = this.filter(level, category, bookmarkIds);
-    if (filtered.length === 0) return null;
-    const index = filtered.findIndex((s) => s.id === currentId);
-    if (index === -1 || index === filtered.length - 1) return filtered[0].id;
-    return filtered[index + 1].id;
-  },
-
-  getPrevId(currentId, level = 'all', category = 'all', bookmarkIds = null) {
-    const filtered = this.filter(level, category, bookmarkIds);
-    if (filtered.length === 0) return null;
-    const index = filtered.findIndex((s) => s.id === currentId);
-    if (index <= 0) return filtered[filtered.length - 1].id;
-    return filtered[index - 1].id;
   }
 };

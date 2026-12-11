@@ -6,6 +6,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "¿A qué hora te acuestas normalmente?",
     "ko": "너는 보통 몇 시에 잠자리에 드니?",
+    "translations": {
+      "ko": "너는 보통 몇 시에 잠자리에 드니?",
+      "en": "What time do you usually go to bed?",
+      "es": "¿A qué hora te acuestas normalmente?",
+      "ja": "普段は何時に寝るの？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s066.mp3",
       "male": "audio/es/male/s066.mp3"
@@ -14,25 +20,55 @@
       {
         "word": "¿A qué hora...?",
         "pos": "의문구",
-        "meaning": "몇 시에",
+        "meaning": {
+          "ko": "몇 시에",
+          "en": "at what time",
+          "es": "a qué hora",
+          "ja": "何時に"
+        },
         "note": ""
       },
       {
         "word": "te",
         "pos": "대명사",
-        "meaning": "너 자신을",
-        "note": "2인칭 재귀대명사"
+        "meaning": {
+          "ko": "너 자신을",
+          "en": "yourself",
+          "es": "te (reflexivo)",
+          "ja": "君自身を"
+        },
+        "note": {
+          "ko": "2인칭 재귀대명사",
+          "en": "2nd person reflexive pronoun",
+          "es": "Pronombre reflexivo de 2.ª persona",
+          "ja": "2人称再帰代名詞"
+        }
       },
       {
         "word": "acuestas",
         "pos": "동사",
-        "meaning": "눕다/잠자리에 들다",
-        "note": "acostarse 2인칭 단수 현재 (o->ue 변형)"
+        "meaning": {
+          "ko": "눕다/잠자리에 들다",
+          "en": "to lie down / go to bed",
+          "es": "acostarse",
+          "ja": "横になる／寝床に入る"
+        },
+        "note": {
+          "ko": "acostarse 2인칭 단수 현재 (o->ue 변형)",
+          "en": "2nd person singular present of acostarse (o->ue stem change)",
+          "es": "2.ª persona del singular del presente de acostarse (cambio o->ue)",
+          "ja": "acostarseの2人称単数現在（o→ue変化）"
+        }
       },
       {
         "word": "normalmente",
         "pos": "부사",
-        "meaning": "보통, 평소에",
+        "meaning": {
+          "ko": "보통, 평소에",
+          "en": "usually, normally",
+          "es": "normalmente, habitualmente",
+          "ja": "普段、大抵"
+        },
         "note": ""
       }
     ],
@@ -61,6 +97,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "Me duermo muy rápido por la noche.",
     "ko": "나는 밤에 매우 빠르게 잠이 든다.",
+    "translations": {
+      "ko": "나는 밤에 매우 빠르게 잠이 든다.",
+      "en": "I fall asleep very quickly at night.",
+      "es": "Me duermo muy rápido por la noche.",
+      "ja": "夜はすぐに眠りにつく。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s067.mp3",
       "male": "audio/es/male/s067.mp3"
@@ -69,31 +111,66 @@
       {
         "word": "Me",
         "pos": "대명사",
-        "meaning": "나 자신을",
-        "note": "1인칭 재귀대명사"
+        "meaning": {
+          "ko": "나 자신을",
+          "en": "myself",
+          "es": "me (reflexivo)",
+          "ja": "私自身を"
+        },
+        "note": {
+          "ko": "1인칭 재귀대명사",
+          "en": "1st person reflexive pronoun",
+          "es": "Pronombre reflexivo de 1.ª persona",
+          "ja": "1人称再帰代名詞"
+        }
       },
       {
         "word": "duermo",
         "pos": "동사",
-        "meaning": "잠들다",
-        "note": "dormirse 1인칭 단수 현재 (o->ue 변형)"
+        "meaning": {
+          "ko": "잠들다",
+          "en": "to fall asleep",
+          "es": "dormirse",
+          "ja": "眠りにつく"
+        },
+        "note": {
+          "ko": "dormirse 1인칭 단수 현재 (o->ue 변형)",
+          "en": "1st person singular present of dormirse (o->ue stem change)",
+          "es": "1.ª persona del singular del presente de dormirse (cambio o->ue)",
+          "ja": "dormirseの1人称単数現在（o→ue変化）"
+        }
       },
       {
         "word": "muy",
         "pos": "부사",
-        "meaning": "매우",
+        "meaning": {
+          "ko": "매우",
+          "en": "very",
+          "es": "muy",
+          "ja": "とても"
+        },
         "note": ""
       },
       {
         "word": "rápido",
         "pos": "부사",
-        "meaning": "빠르게",
+        "meaning": {
+          "ko": "빠르게",
+          "en": "quickly",
+          "es": "rápidamente, rápido",
+          "ja": "速く、素早く"
+        },
         "note": ""
       },
       {
         "word": "por la noche",
         "pos": "전치사구",
-        "meaning": "밤에, 야간에",
+        "meaning": {
+          "ko": "밤에, 야간에",
+          "en": "at night",
+          "es": "por la noche, de noche",
+          "ja": "夜に、夜間に"
+        },
         "note": ""
       }
     ],
@@ -122,6 +199,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "Mi padre se afeita todas las mañanas.",
     "ko": "나의 아버지는 매일 아침 면도를 하신다.",
+    "translations": {
+      "ko": "나의 아버지는 매일 아침 면도를 하신다.",
+      "en": "My father shaves every morning.",
+      "es": "Mi padre se afeita todas las mañanas.",
+      "ja": "父は毎朝ひげを剃る。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s068.mp3",
       "male": "audio/es/male/s068.mp3"
@@ -130,31 +213,71 @@
       {
         "word": "Mi",
         "pos": "소유형용사",
-        "meaning": "나의",
+        "meaning": {
+          "ko": "나의",
+          "en": "my",
+          "es": "mi (posesivo)",
+          "ja": "私の"
+        },
         "note": ""
       },
       {
         "word": "padre",
         "pos": "명사",
-        "meaning": "아버지",
-        "note": "el padre"
+        "meaning": {
+          "ko": "아버지",
+          "en": "father",
+          "es": "padre",
+          "ja": "父"
+        },
+        "note": {
+          "ko": "el padre",
+          "en": "el padre",
+          "es": "el padre",
+          "ja": "el padre"
+        }
       },
       {
         "word": "se",
         "pos": "대명사",
-        "meaning": "자기 자신을",
-        "note": "3인칭 재귀대명사"
+        "meaning": {
+          "ko": "자기 자신을",
+          "en": "himself / herself / themselves",
+          "es": "se (reflexivo)",
+          "ja": "自分自身を"
+        },
+        "note": {
+          "ko": "3인칭 재귀대명사",
+          "en": "3rd person reflexive pronoun",
+          "es": "Pronombre reflexivo de 3.ª persona",
+          "ja": "3人称再帰代名詞"
+        }
       },
       {
         "word": "afeita",
         "pos": "동사",
-        "meaning": "면도하다",
-        "note": "afeitarse 3인칭 단수 현재"
+        "meaning": {
+          "ko": "면도하다",
+          "en": "to shave",
+          "es": "afeitarse",
+          "ja": "ひげを剃る"
+        },
+        "note": {
+          "ko": "afeitarse 3인칭 단수 현재",
+          "en": "3rd person singular present of afeitarse",
+          "es": "3.ª persona del singular del presente de afeitarse",
+          "ja": "afeitarseの3人称単数現在"
+        }
       },
       {
         "word": "todas las mañanas",
         "pos": "명사구",
-        "meaning": "매일 아침마다",
+        "meaning": {
+          "ko": "매일 아침마다",
+          "en": "every morning",
+          "es": "todas las mañanas",
+          "ja": "毎朝"
+        },
         "note": ""
       }
     ],
@@ -183,6 +306,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "Hago ejercicio por las tardes.",
     "ko": "나는 오후마다 운동을 한다.",
+    "translations": {
+      "ko": "나는 오후마다 운동을 한다.",
+      "en": "I exercise in the afternoons.",
+      "es": "Hago ejercicio por las tardes.",
+      "ja": "午後に運動をする。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s069.mp3",
       "male": "audio/es/male/s069.mp3"
@@ -191,19 +320,44 @@
       {
         "word": "Hago",
         "pos": "동사",
-        "meaning": "나는 한다",
-        "note": "hacer 1인칭 단수 현재 (불규칙)"
+        "meaning": {
+          "ko": "나는 한다",
+          "en": "I do / make",
+          "es": "hago",
+          "ja": "私はする"
+        },
+        "note": {
+          "ko": "hacer 1인칭 단수 현재 (불규칙)",
+          "en": "1st person singular present of hacer (irregular)",
+          "es": "1.ª persona del singular del presente de hacer (irregular)",
+          "ja": "hacerの1人称単数現在（不規則）"
+        }
       },
       {
         "word": "ejercicio",
         "pos": "명사",
-        "meaning": "운동, 연습",
-        "note": "el ejercicio"
+        "meaning": {
+          "ko": "운동, 연습",
+          "en": "exercise, practice",
+          "es": "ejercicio",
+          "ja": "運動、練習"
+        },
+        "note": {
+          "ko": "el ejercicio",
+          "en": "el ejercicio",
+          "es": "el ejercicio",
+          "ja": "el ejercicio"
+        }
       },
       {
         "word": "por las tardes",
         "pos": "전치사구",
-        "meaning": "오후마다",
+        "meaning": {
+          "ko": "오후마다",
+          "en": "every afternoon",
+          "es": "todas las tardes",
+          "ja": "毎日午後に"
+        },
         "note": ""
       }
     ],
@@ -232,6 +386,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "Nos lavamos los dientes después de comer.",
     "ko": "우리는 식사 후에 이빨을 닦는다.",
+    "translations": {
+      "ko": "우리는 식사 후에 이빨을 닦는다.",
+      "en": "We brush our teeth after eating.",
+      "es": "Nos lavamos los dientes después de comer.",
+      "ja": "私たちは食後に歯を磨く。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s070.mp3",
       "male": "audio/es/male/s070.mp3"
@@ -240,37 +400,82 @@
       {
         "word": "Nos",
         "pos": "대명사",
-        "meaning": "우리 자신에게",
-        "note": "1인칭 복수 재귀대명사"
+        "meaning": {
+          "ko": "우리 자신에게",
+          "en": "to/for ourselves",
+          "es": "nos (reflexivo)",
+          "ja": "私たち自身に"
+        },
+        "note": {
+          "ko": "1인칭 복수 재귀대명사",
+          "en": "1st person plural reflexive pronoun",
+          "es": "Pronombre reflexivo de 1.ª persona del plural",
+          "ja": "1人称複数再帰代名詞"
+        }
       },
       {
         "word": "lavamos",
         "pos": "동사",
-        "meaning": "씻다",
-        "note": "lavarse 1인칭 복수 현재"
+        "meaning": {
+          "ko": "씻다",
+          "en": "to wash",
+          "es": "lavar(se)",
+          "ja": "洗う"
+        },
+        "note": {
+          "ko": "lavarse 1인칭 복수 현재",
+          "en": "1st person plural present of lavarse",
+          "es": "1.ª persona del plural del presente de lavarse",
+          "ja": "lavarseの1人称複数現在"
+        }
       },
       {
         "word": "los",
         "pos": "정관사",
-        "meaning": "그",
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
         "note": ""
       },
       {
         "word": "dientes",
         "pos": "명사",
-        "meaning": "치아들",
-        "note": "el diente의 복수형"
+        "meaning": {
+          "ko": "치아들",
+          "en": "teeth",
+          "es": "dientes",
+          "ja": "歯（複数）"
+        },
+        "note": {
+          "ko": "el diente의 복수형",
+          "en": "Plural of el diente",
+          "es": "Plural de el diente",
+          "ja": "el dienteの複数形"
+        }
       },
       {
         "word": "después de",
         "pos": "전치사구",
-        "meaning": "~ 후에",
+        "meaning": {
+          "ko": "~ 후에",
+          "en": "after",
+          "es": "después de",
+          "ja": "〜の後に"
+        },
         "note": ""
       },
       {
         "word": "comer",
         "pos": "동사원형",
-        "meaning": "먹다, 식사하다",
+        "meaning": {
+          "ko": "먹다, 식사하다",
+          "en": "to eat",
+          "es": "comer",
+          "ja": "食べる、食事する"
+        },
         "note": ""
       }
     ],
@@ -313,6 +518,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "Siempre me maquillo antes de salir.",
     "ko": "나는 외출하기 전에 항상 화장을 한다.",
+    "translations": {
+      "ko": "나는 외출하기 전에 항상 화장을 한다.",
+      "en": "I always put on makeup before going out.",
+      "es": "Siempre me maquillo antes de salir.",
+      "ja": "出かける前にいつも化粧をする。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s071.mp3",
       "male": "audio/es/male/s071.mp3"
@@ -321,31 +532,66 @@
       {
         "word": "Siempre",
         "pos": "부사",
-        "meaning": "항상, 언제나",
+        "meaning": {
+          "ko": "항상, 언제나",
+          "en": "always",
+          "es": "siempre",
+          "ja": "いつも、常に"
+        },
         "note": ""
       },
       {
         "word": "me",
         "pos": "대명사",
-        "meaning": "나 자신을",
-        "note": "1인칭 재귀대명사"
+        "meaning": {
+          "ko": "나 자신을",
+          "en": "myself",
+          "es": "me (reflexivo)",
+          "ja": "私自身を"
+        },
+        "note": {
+          "ko": "1인칭 재귀대명사",
+          "en": "1st person reflexive pronoun",
+          "es": "Pronombre reflexivo de 1.ª persona",
+          "ja": "1人称再帰代名詞"
+        }
       },
       {
         "word": "maquillo",
         "pos": "동사",
-        "meaning": "화장하다",
-        "note": "maquillarse 1인칭 단수 현재"
+        "meaning": {
+          "ko": "화장하다",
+          "en": "to put on makeup",
+          "es": "maquillarse",
+          "ja": "化粧する"
+        },
+        "note": {
+          "ko": "maquillarse 1인칭 단수 현재",
+          "en": "1st person singular present of maquillarse",
+          "es": "1.ª persona del singular del presente de maquillarse",
+          "ja": "maquillarseの1人称単数現在"
+        }
       },
       {
         "word": "antes de",
         "pos": "전치사구",
-        "meaning": "~ 전에",
+        "meaning": {
+          "ko": "~ 전에",
+          "en": "before",
+          "es": "antes de",
+          "ja": "〜の前に"
+        },
         "note": ""
       },
       {
         "word": "salir",
         "pos": "동사원형",
-        "meaning": "나가다, 외출하다",
+        "meaning": {
+          "ko": "나가다, 외출하다",
+          "en": "to go out",
+          "es": "salir",
+          "ja": "出かける、外出する"
+        },
         "note": ""
       }
     ],
@@ -388,6 +634,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "¿Te bañas o te duchas?",
     "ko": "너는 욕조 목욕을 하니, 아니면 샤워를 하니?",
+    "translations": {
+      "ko": "너는 욕조 목욕을 하니, 아니면 샤워를 하니?",
+      "en": "Do you take a bath or a shower?",
+      "es": "¿Te bañas o te duchas?",
+      "ja": "お風呂に入る派？それともシャワー？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s072.mp3",
       "male": "audio/es/male/s072.mp3"
@@ -396,26 +648,61 @@
       {
         "word": "Te",
         "pos": "대명사",
-        "meaning": "너 자신을",
-        "note": "2인칭 재귀대명사"
+        "meaning": {
+          "ko": "너 자신을",
+          "en": "yourself",
+          "es": "te (reflexivo)",
+          "ja": "君自身を"
+        },
+        "note": {
+          "ko": "2인칭 재귀대명사",
+          "en": "2nd person reflexive pronoun",
+          "es": "Pronombre reflexivo de 2.ª persona",
+          "ja": "2人称再帰代名詞"
+        }
       },
       {
         "word": "bañas",
         "pos": "동사",
-        "meaning": "목욕하다",
-        "note": "bañarse 2인칭 단수 현재"
+        "meaning": {
+          "ko": "목욕하다",
+          "en": "to take a bath",
+          "es": "bañarse",
+          "ja": "入浴する"
+        },
+        "note": {
+          "ko": "bañarse 2인칭 단수 현재",
+          "en": "2nd person singular present of bañarse",
+          "es": "2.ª persona del singular del presente de bañarse",
+          "ja": "bañarseの2人称単数現在"
+        }
       },
       {
         "word": "o",
         "pos": "접속사",
-        "meaning": "또는",
+        "meaning": {
+          "ko": "또는",
+          "en": "or",
+          "es": "o",
+          "ja": "または"
+        },
         "note": ""
       },
       {
         "word": "duchas",
         "pos": "동사",
-        "meaning": "샤워하다",
-        "note": "ducharse 2인칭 단수 현재"
+        "meaning": {
+          "ko": "샤워하다",
+          "en": "to shower",
+          "es": "ducharse",
+          "ja": "シャワーを浴びる"
+        },
+        "note": {
+          "ko": "ducharse 2인칭 단수 현재",
+          "en": "2nd person singular present of ducharse",
+          "es": "2.ª persona del singular del presente de ducharse",
+          "ja": "ducharseの2人称単数現在"
+        }
       }
     ],
     "verbs": [
@@ -458,6 +745,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "Mis amigos se despiertan muy temprano.",
     "ko": "내 친구들은 매우 일찍 깨어난다(일어난다).",
+    "translations": {
+      "ko": "내 친구들은 매우 일찍 깨어난다(일어난다).",
+      "en": "My friends wake up very early.",
+      "es": "Mis amigos se despiertan muy temprano.",
+      "ja": "友達はとても早く目が覚める。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s073.mp3",
       "male": "audio/es/male/s073.mp3"
@@ -466,37 +759,87 @@
       {
         "word": "Mis",
         "pos": "소유형용사",
-        "meaning": "나의",
-        "note": "복수"
+        "meaning": {
+          "ko": "나의",
+          "en": "my",
+          "es": "mi (posesivo)",
+          "ja": "私の"
+        },
+        "note": {
+          "ko": "복수",
+          "en": "Plural",
+          "es": "Plural",
+          "ja": "複数"
+        }
       },
       {
         "word": "amigos",
         "pos": "명사",
-        "meaning": "친구들",
-        "note": "el amigo의 복수형"
+        "meaning": {
+          "ko": "친구들",
+          "en": "friends",
+          "es": "amigos",
+          "ja": "友達（複数）"
+        },
+        "note": {
+          "ko": "el amigo의 복수형",
+          "en": "Plural of el amigo",
+          "es": "Plural de el amigo",
+          "ja": "el amigoの複数形"
+        }
       },
       {
         "word": "se",
         "pos": "대명사",
-        "meaning": "자기 자신들을",
-        "note": "3인칭 복수 재귀대명사"
+        "meaning": {
+          "ko": "자기 자신들을",
+          "en": "themselves",
+          "es": "se (reflexivo plural)",
+          "ja": "自分たちを"
+        },
+        "note": {
+          "ko": "3인칭 복수 재귀대명사",
+          "en": "3rd person plural reflexive pronoun",
+          "es": "Pronombre reflexivo de 3.ª persona del plural",
+          "ja": "3人称複数再帰代名詞"
+        }
       },
       {
         "word": "despiertan",
         "pos": "동사",
-        "meaning": "깨어나다",
-        "note": "despertarse 3인칭 복수 현재 (e->ie 변형)"
+        "meaning": {
+          "ko": "깨어나다",
+          "en": "to wake up",
+          "es": "despertarse",
+          "ja": "目が覚める"
+        },
+        "note": {
+          "ko": "despertarse 3인칭 복수 현재 (e->ie 변형)",
+          "en": "3rd person plural present of despertarse (e->ie stem change)",
+          "es": "3.ª persona del plural del presente de despertarse (cambio e->ie)",
+          "ja": "despertarseの3人称複数現在（e→ie変化）"
+        }
       },
       {
         "word": "muy",
         "pos": "부사",
-        "meaning": "매우",
+        "meaning": {
+          "ko": "매우",
+          "en": "very",
+          "es": "muy",
+          "ja": "とても"
+        },
         "note": ""
       },
       {
         "word": "temprano",
         "pos": "부사",
-        "meaning": "일찍",
+        "meaning": {
+          "ko": "일찍",
+          "en": "early",
+          "es": "temprano",
+          "ja": "早く"
+        },
         "note": ""
       }
     ],
@@ -525,6 +868,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "¿A qué hora os acostáis los fines de semana?",
     "ko": "너희는 주말에 몇 시에 잠자리에 드니?",
+    "translations": {
+      "ko": "너희는 주말에 몇 시에 잠자리에 드니?",
+      "en": "What time do you all go to bed on weekends?",
+      "es": "¿A qué hora os acostáis los fines de semana?",
+      "ja": "君たちは週末は何時に寝るの？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s074.mp3",
       "male": "audio/es/male/s074.mp3"
@@ -533,25 +882,55 @@
       {
         "word": "¿A qué hora...?",
         "pos": "의문구",
-        "meaning": "몇 시에",
+        "meaning": {
+          "ko": "몇 시에",
+          "en": "at what time",
+          "es": "a qué hora",
+          "ja": "何時に"
+        },
         "note": ""
       },
       {
         "word": "os",
         "pos": "대명사",
-        "meaning": "너희 자신들을",
-        "note": "2인칭 복수 재귀대명사"
+        "meaning": {
+          "ko": "너희 자신들을",
+          "en": "yourselves",
+          "es": "os (reflexivo)",
+          "ja": "君たち自身を"
+        },
+        "note": {
+          "ko": "2인칭 복수 재귀대명사",
+          "en": "2nd person plural reflexive pronoun",
+          "es": "Pronombre reflexivo de 2.ª persona del plural",
+          "ja": "2人称複数再帰代名詞"
+        }
       },
       {
         "word": "acostáis",
         "pos": "동사",
-        "meaning": "잠자리에 들다",
-        "note": "acostarse 2인칭 복수 현재"
+        "meaning": {
+          "ko": "잠자리에 들다",
+          "en": "to go to bed",
+          "es": "acostarse",
+          "ja": "寝る、就寝する"
+        },
+        "note": {
+          "ko": "acostarse 2인칭 복수 현재",
+          "en": "2nd person plural present of acostarse",
+          "es": "2.ª persona del plural del presente de acostarse",
+          "ja": "acostarseの2人称複数現在"
+        }
       },
       {
         "word": "los fines de semana",
         "pos": "명사구",
-        "meaning": "주말마다",
+        "meaning": {
+          "ko": "주말마다",
+          "en": "every weekend",
+          "es": "todos los fines de semana",
+          "ja": "毎週末"
+        },
         "note": ""
       }
     ],
@@ -580,6 +959,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "Leo un libro antes de dormirme.",
     "ko": "나는 잠들기 전에 책을 한 권 읽는다.",
+    "translations": {
+      "ko": "나는 잠들기 전에 책을 한 권 읽는다.",
+      "en": "I read a book before falling asleep.",
+      "es": "Leo un libro antes de dormirme.",
+      "ja": "寝る前に本を読む。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s075.mp3",
       "male": "audio/es/male/s075.mp3"
@@ -588,32 +973,72 @@
       {
         "word": "Leo",
         "pos": "동사",
-        "meaning": "나는 읽는다",
-        "note": "leer 1인칭 단수 현재"
+        "meaning": {
+          "ko": "나는 읽는다",
+          "en": "I read",
+          "es": "leo",
+          "ja": "私は読む"
+        },
+        "note": {
+          "ko": "leer 1인칭 단수 현재",
+          "en": "1st person singular present of leer",
+          "es": "1.ª persona del singular del presente de leer",
+          "ja": "leerの1人称単数現在"
+        }
       },
       {
         "word": "un",
         "pos": "부정관사",
-        "meaning": "하나의",
+        "meaning": {
+          "ko": "하나의",
+          "en": "a, one",
+          "es": "un, uno (artículo o numeral)",
+          "ja": "ひとつの"
+        },
         "note": ""
       },
       {
         "word": "libro",
         "pos": "명사",
-        "meaning": "책",
-        "note": "el libro"
+        "meaning": {
+          "ko": "책",
+          "en": "book",
+          "es": "libro",
+          "ja": "本"
+        },
+        "note": {
+          "ko": "el libro",
+          "en": "el libro",
+          "es": "el libro",
+          "ja": "el libro"
+        }
       },
       {
         "word": "antes de",
         "pos": "전치사구",
-        "meaning": "~ 전에",
+        "meaning": {
+          "ko": "~ 전에",
+          "en": "before",
+          "es": "antes de",
+          "ja": "〜の前に"
+        },
         "note": ""
       },
       {
         "word": "dormirme",
         "pos": "동사원형+대명사",
-        "meaning": "내가 잠들다",
-        "note": "dormirse + me"
+        "meaning": {
+          "ko": "내가 잠들다",
+          "en": "I fall asleep",
+          "es": "me duermo",
+          "ja": "私が眠りにつく"
+        },
+        "note": {
+          "ko": "dormirse + me",
+          "en": "dormirse + me",
+          "es": "dormirse + me",
+          "ja": "dormirse + me"
+        }
       }
     ],
     "verbs": [
@@ -655,6 +1080,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "¿Qué desea tomar?",
     "ko": "무엇을 드시겠습니까? (주문 받기)",
+    "translations": {
+      "ko": "무엇을 드시겠습니까? (주문 받기)",
+      "en": "What would you like to have?",
+      "es": "¿Qué desea tomar?",
+      "ja": "何になさいますか？（ご注文はお決まりですか？）"
+    },
     "audioUrl": {
       "female": "audio/es/female/s076.mp3",
       "male": "audio/es/male/s076.mp3"
@@ -663,19 +1094,39 @@
       {
         "word": "¿Qué...?",
         "pos": "의문사",
-        "meaning": "무엇",
+        "meaning": {
+          "ko": "무엇",
+          "en": "what",
+          "es": "qué",
+          "ja": "何"
+        },
         "note": ""
       },
       {
         "word": "desea",
         "pos": "동사",
-        "meaning": "당신은 원하다/바라다",
-        "note": "desear 3인칭 단수 현재 (존칭)"
+        "meaning": {
+          "ko": "당신은 원하다/바라다",
+          "en": "you (formal) want",
+          "es": "quiere",
+          "ja": "あなたは望む／欲しい"
+        },
+        "note": {
+          "ko": "desear 3인칭 단수 현재 (존칭)",
+          "en": "3rd person singular present of desear (formal)",
+          "es": "3.ª persona del singular del presente de desear (trato formal)",
+          "ja": "desearの3人称単数現在（敬称）"
+        }
       },
       {
         "word": "tomar",
         "pos": "동사원형",
-        "meaning": "먹다, 마시다, 취하다",
+        "meaning": {
+          "ko": "먹다, 마시다, 취하다",
+          "en": "to eat, drink, take",
+          "es": "tomar",
+          "ja": "食べる、飲む、取る"
+        },
         "note": ""
       }
     ],
@@ -718,6 +1169,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "Para mí, un café con leche, por favor.",
     "ko": "저에게는 라떼(우유 넣은 커피) 한 잔 주세요.",
+    "translations": {
+      "ko": "저에게는 라떼(우유 넣은 커피) 한 잔 주세요.",
+      "en": "For me, a coffee with milk, please.",
+      "es": "Para mí, un café con leche, por favor.",
+      "ja": "私にはカフェオレ（ミルク入りコーヒー）を一つお願いします。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s077.mp3",
       "male": "audio/es/male/s077.mp3"
@@ -726,25 +1183,55 @@
       {
         "word": "Para mí",
         "pos": "전치사구",
-        "meaning": "나에게는, 내 몫으로는",
-        "note": "mí는 전치사 뒤 강세 부호 표기"
+        "meaning": {
+          "ko": "나에게는, 내 몫으로는",
+          "en": "for me",
+          "es": "para mí",
+          "ja": "私には、私の分としては"
+        },
+        "note": {
+          "ko": "mí는 전치사 뒤 강세 부호 표기",
+          "en": "mí takes an accent mark after prepositions",
+          "es": "mí lleva tilde después de preposición",
+          "ja": "míは前置詞の後ろでアクセント記号を付ける"
+        }
       },
       {
         "word": "un",
         "pos": "부정관사",
-        "meaning": "하나의",
+        "meaning": {
+          "ko": "하나의",
+          "en": "a, one",
+          "es": "un, uno (artículo o numeral)",
+          "ja": "ひとつの"
+        },
         "note": ""
       },
       {
         "word": "café con leche",
         "pos": "명사구",
-        "meaning": "우유가 들어간 커피 (카페라떼)",
-        "note": "el café, la leche"
+        "meaning": {
+          "ko": "우유가 들어간 커피 (카페라떼)",
+          "en": "coffee with milk (latte)",
+          "es": "café con leche",
+          "ja": "カフェラテ（ミルク入りコーヒー）"
+        },
+        "note": {
+          "ko": "el café, la leche",
+          "en": "el café, la leche",
+          "es": "el café, la leche",
+          "ja": "el café, la leche"
+        }
       },
       {
         "word": "por favor",
         "pos": "관용구",
-        "meaning": "부탁합니다, 제발",
+        "meaning": {
+          "ko": "부탁합니다, 제발",
+          "en": "please",
+          "es": "por favor",
+          "ja": "お願いします、どうぞ"
+        },
         "note": ""
       }
     ],
@@ -757,6 +1244,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "¿Cuánto cuesta este libro?",
     "ko": "이 책은 얼마인가요?",
+    "translations": {
+      "ko": "이 책은 얼마인가요?",
+      "en": "How much does this book cost?",
+      "es": "¿Cuánto cuesta este libro?",
+      "ja": "この本はいくらですか？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s078.mp3",
       "male": "audio/es/male/s078.mp3"
@@ -765,26 +1258,61 @@
       {
         "word": "¿Cuánto...?",
         "pos": "의문사",
-        "meaning": "얼마, 얼마나 많이",
+        "meaning": {
+          "ko": "얼마, 얼마나 많이",
+          "en": "how much",
+          "es": "cuánto",
+          "ja": "いくら、どれくらい"
+        },
         "note": ""
       },
       {
         "word": "cuesta",
         "pos": "동사",
-        "meaning": "(가격이) ~이다",
-        "note": "costar 3인칭 단수 현재 (o->ue 변형)"
+        "meaning": {
+          "ko": "(가격이) ~이다",
+          "en": "costs / is",
+          "es": "cuesta / es",
+          "ja": "（値段が）〜だ"
+        },
+        "note": {
+          "ko": "costar 3인칭 단수 현재 (o->ue 변형)",
+          "en": "3rd person singular present of costar (o->ue stem change)",
+          "es": "3.ª persona del singular del presente de costar (cambio o->ue)",
+          "ja": "costarの3人称単数現在（o→ue変化）"
+        }
       },
       {
         "word": "este",
         "pos": "지시형용사",
-        "meaning": "이",
-        "note": "남성 단수"
+        "meaning": {
+          "ko": "이",
+          "en": "this",
+          "es": "este, esta",
+          "ja": "この"
+        },
+        "note": {
+          "ko": "남성 단수",
+          "en": "Masculine singular",
+          "es": "Masculino singular",
+          "ja": "男性単数"
+        }
       },
       {
         "word": "libro",
         "pos": "명사",
-        "meaning": "책",
-        "note": "el libro"
+        "meaning": {
+          "ko": "책",
+          "en": "book",
+          "es": "libro",
+          "ja": "本"
+        },
+        "note": {
+          "ko": "el libro",
+          "en": "el libro",
+          "es": "el libro",
+          "ja": "el libro"
+        }
       }
     ],
     "verbs": [
@@ -812,6 +1340,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "Quisiera una mesa para dos personas.",
     "ko": "2명용 테이블 하나 부탁합니다 (예약/방문).",
+    "translations": {
+      "ko": "2명용 테이블 하나 부탁합니다 (예약/방문).",
+      "en": "I would like a table for two people.",
+      "es": "Quisiera una mesa para dos personas.",
+      "ja": "2人用のテーブルをお願いしたいのですが。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s079.mp3",
       "male": "audio/es/male/s079.mp3"
@@ -820,38 +1354,83 @@
       {
         "word": "Quisiera",
         "pos": "동사",
-        "meaning": "~하고 싶습니다",
-        "note": "querer 접속법 과거 (정중·공손한 요청)"
+        "meaning": {
+          "ko": "~하고 싶습니다",
+          "en": "I would like",
+          "es": "quisiera, me gustaría",
+          "ja": "〜したいです"
+        },
+        "note": {
+          "ko": "querer 접속법 과거 (정중·공손한 요청)",
+          "en": "Imperfect subjunctive of querer (polite request)",
+          "es": "Pretérito imperfecto de subjuntivo de querer (petición cortés)",
+          "ja": "quererの接続法過去（丁寧な依頼）"
+        }
       },
       {
         "word": "una",
         "pos": "부정관사",
-        "meaning": "하나의",
+        "meaning": {
+          "ko": "하나의",
+          "en": "a, one",
+          "es": "un, uno (artículo o numeral)",
+          "ja": "ひとつの"
+        },
         "note": ""
       },
       {
         "word": "mesa",
         "pos": "명사",
-        "meaning": "테이블, 식탁",
-        "note": "la mesa"
+        "meaning": {
+          "ko": "테이블, 식탁",
+          "en": "table",
+          "es": "mesa",
+          "ja": "テーブル、食卓"
+        },
+        "note": {
+          "ko": "la mesa",
+          "en": "la mesa",
+          "es": "la mesa",
+          "ja": "la mesa"
+        }
       },
       {
         "word": "para",
         "pos": "전치사",
-        "meaning": "~를 위한",
+        "meaning": {
+          "ko": "~를 위한",
+          "en": "for",
+          "es": "para",
+          "ja": "〜のための"
+        },
         "note": ""
       },
       {
         "word": "dos",
         "pos": "수사",
-        "meaning": "2 (둘)",
+        "meaning": {
+          "ko": "2 (둘)",
+          "en": "2 (two)",
+          "es": "dos (2)",
+          "ja": "2（二）"
+        },
         "note": ""
       },
       {
         "word": "personas",
         "pos": "명사",
-        "meaning": "사람들",
-        "note": "la persona의 복수형"
+        "meaning": {
+          "ko": "사람들",
+          "en": "people",
+          "es": "personas",
+          "ja": "人々"
+        },
+        "note": {
+          "ko": "la persona의 복수형",
+          "en": "Plural of la persona",
+          "es": "Plural de la persona",
+          "ja": "la personaの複数形"
+        }
       }
     ],
     "verbs": [
@@ -879,6 +1458,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "La cuenta, por favor.",
     "ko": "계산서 주세요.",
+    "translations": {
+      "ko": "계산서 주세요.",
+      "en": "The bill, please.",
+      "es": "La cuenta, por favor.",
+      "ja": "お会計をお願いします。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s080.mp3",
       "male": "audio/es/male/s080.mp3"
@@ -887,19 +1472,39 @@
       {
         "word": "La",
         "pos": "정관사",
-        "meaning": "그",
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
         "note": ""
       },
       {
         "word": "cuenta",
         "pos": "명사",
-        "meaning": "계산서, 계좌",
-        "note": "la cuenta"
+        "meaning": {
+          "ko": "계산서, 계좌",
+          "en": "bill, check, account",
+          "es": "cuenta",
+          "ja": "お会計、口座"
+        },
+        "note": {
+          "ko": "la cuenta",
+          "en": "la cuenta",
+          "es": "la cuenta",
+          "ja": "la cuenta"
+        }
       },
       {
         "word": "por favor",
         "pos": "관용구",
-        "meaning": "부탁합니다",
+        "meaning": {
+          "ko": "부탁합니다",
+          "en": "please",
+          "es": "por favor",
+          "ja": "お願いします"
+        },
         "note": ""
       }
     ],
@@ -912,6 +1517,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "¿Tiene este pantalón en talla M?",
     "ko": "이 바지 M 사이즈 있나요?",
+    "translations": {
+      "ko": "이 바지 M 사이즈 있나요?",
+      "en": "Do you have these pants in size M?",
+      "es": "¿Tiene este pantalón en talla M?",
+      "ja": "このズボンのMサイズはありますか？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s081.mp3",
       "male": "audio/es/male/s081.mp3"
@@ -920,37 +1531,82 @@
       {
         "word": "¿Tiene...?",
         "pos": "동사",
-        "meaning": "가지고 있습니까?",
-        "note": "tener 3인칭 단수 현재 (usted 존칭)"
+        "meaning": {
+          "ko": "가지고 있습니까?",
+          "en": "do you have?",
+          "es": "¿tiene? / ¿tienes?",
+          "ja": "持っていますか？"
+        },
+        "note": {
+          "ko": "tener 3인칭 단수 현재 (usted 존칭)",
+          "en": "3rd person singular present of tener (formal usted)",
+          "es": "3.ª persona del singular del presente de tener (trato de usted)",
+          "ja": "tenerの3人称単数現在（usted敬称）"
+        }
       },
       {
         "word": "este",
         "pos": "지시형용사",
-        "meaning": "이",
+        "meaning": {
+          "ko": "이",
+          "en": "this",
+          "es": "este, esta",
+          "ja": "この"
+        },
         "note": ""
       },
       {
         "word": "pantalón",
         "pos": "명사",
-        "meaning": "바지",
-        "note": "el pantalón"
+        "meaning": {
+          "ko": "바지",
+          "en": "pants, trousers",
+          "es": "pantalón, pantalones",
+          "ja": "ズボン、パンツ"
+        },
+        "note": {
+          "ko": "el pantalón",
+          "en": "el pantalón",
+          "es": "el pantalón",
+          "ja": "el pantalón"
+        }
       },
       {
         "word": "en",
         "pos": "전치사",
-        "meaning": "~로, ~의 상태로",
+        "meaning": {
+          "ko": "~로, ~의 상태로",
+          "en": "in, as",
+          "es": "en, de",
+          "ja": "〜で、〜の状態で"
+        },
         "note": ""
       },
       {
         "word": "talla",
         "pos": "명사",
-        "meaning": "의류 치수, 사이즈",
-        "note": "la talla"
+        "meaning": {
+          "ko": "의류 치수, 사이즈",
+          "en": "clothing size",
+          "es": "talla",
+          "ja": "服のサイズ"
+        },
+        "note": {
+          "ko": "la talla",
+          "en": "la talla",
+          "es": "la talla",
+          "ja": "la talla"
+        }
       },
       {
         "word": "M",
         "pos": "명사",
-        "meaning": "M (Medium)",
+        "meaning": {
+          "ko": "M (Medium)",
+          "en": "M (Medium)",
+          "es": "talla M (mediana)",
+          "ja": "Mサイズ"
+        },
         "note": ""
       }
     ],
@@ -979,6 +1635,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "¿Puedo pagar con tarjeta de crédito?",
     "ko": "신용카드로 결제할 수 있나요?",
+    "translations": {
+      "ko": "신용카드로 결제할 수 있나요?",
+      "en": "Can I pay by credit card?",
+      "es": "¿Puedo pagar con tarjeta de crédito?",
+      "ja": "クレジットカードで支払えますか？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s082.mp3",
       "male": "audio/es/male/s082.mp3"
@@ -987,26 +1649,61 @@
       {
         "word": "¿Puedo...?",
         "pos": "동사",
-        "meaning": "내가 ~할 수 있습니까?",
-        "note": "poder 1인칭 단수 현재 (o->ue 변형)"
+        "meaning": {
+          "ko": "내가 ~할 수 있습니까?",
+          "en": "can I / may I?",
+          "es": "¿puedo?",
+          "ja": "私が〜できますか？"
+        },
+        "note": {
+          "ko": "poder 1인칭 단수 현재 (o->ue 변형)",
+          "en": "1st person singular present of poder (o->ue stem change)",
+          "es": "1.ª persona del singular del presente de poder (cambio o->ue)",
+          "ja": "poderの1人称単数現在（o→ue変化）"
+        }
       },
       {
         "word": "pagar",
         "pos": "동사원형",
-        "meaning": "지불하다, 결제하다",
+        "meaning": {
+          "ko": "지불하다, 결제하다",
+          "en": "to pay",
+          "es": "pagar",
+          "ja": "支払う、決済する"
+        },
         "note": ""
       },
       {
         "word": "con",
         "pos": "전치사",
-        "meaning": "~로",
-        "note": "결제 수단"
+        "meaning": {
+          "ko": "~로",
+          "en": "to",
+          "es": "a",
+          "ja": "〜へ"
+        },
+        "note": {
+          "ko": "결제 수단",
+          "en": "Payment method",
+          "es": "Medio de pago",
+          "ja": "支払い手段"
+        }
       },
       {
         "word": "tarjeta de crédito",
         "pos": "명사구",
-        "meaning": "신용카드",
-        "note": "la tarjeta de crédito"
+        "meaning": {
+          "ko": "신용카드",
+          "en": "credit card",
+          "es": "tarjeta de crédito",
+          "ja": "クレジットカード"
+        },
+        "note": {
+          "ko": "la tarjeta de crédito",
+          "en": "la tarjeta de crédito",
+          "es": "la tarjeta de crédito",
+          "ja": "la tarjeta de crédito"
+        }
       }
     ],
     "verbs": [
@@ -1048,6 +1745,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "¿Cuánto valen estas manzanas?",
     "ko": "이 사과들은 얼마인가요?",
+    "translations": {
+      "ko": "이 사과들은 얼마인가요?",
+      "en": "How much are these apples?",
+      "es": "¿Cuánto valen estas manzanas?",
+      "ja": "このりんごはいくらですか？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s083.mp3",
       "male": "audio/es/male/s083.mp3"
@@ -1056,26 +1759,61 @@
       {
         "word": "¿Cuánto...?",
         "pos": "의문사",
-        "meaning": "얼마",
+        "meaning": {
+          "ko": "얼마",
+          "en": "how much",
+          "es": "cuánto",
+          "ja": "いくら"
+        },
         "note": ""
       },
       {
         "word": "valen",
         "pos": "동사",
-        "meaning": "가치가 나가다, 가격이 ~이다",
-        "note": "valer 3인칭 복수 현재"
+        "meaning": {
+          "ko": "가치가 나가다, 가격이 ~이다",
+          "en": "to cost",
+          "es": "costar, valer",
+          "ja": "価値がある、値段が〜する"
+        },
+        "note": {
+          "ko": "valer 3인칭 복수 현재",
+          "en": "3rd person plural present of valer",
+          "es": "3.ª persona del plural del presente de valer",
+          "ja": "valerの3人称複数現在"
+        }
       },
       {
         "word": "estas",
         "pos": "지시형용사",
-        "meaning": "이",
-        "note": "여성 복수형"
+        "meaning": {
+          "ko": "이",
+          "en": "this",
+          "es": "este, esta",
+          "ja": "この"
+        },
+        "note": {
+          "ko": "여성 복수형",
+          "en": "Feminine plural",
+          "es": "Femenino plural",
+          "ja": "女性複数形"
+        }
       },
       {
         "word": "manzanas",
         "pos": "명사",
-        "meaning": "사과들",
-        "note": "la manzana의 복수형"
+        "meaning": {
+          "ko": "사과들",
+          "en": "apples",
+          "es": "manzanas",
+          "ja": "りんご（複数）"
+        },
+        "note": {
+          "ko": "la manzana의 복수형",
+          "en": "Plural of la manzana",
+          "es": "Plural de la manzana",
+          "ja": "la manzanaの複数形"
+        }
       }
     ],
     "verbs": [
@@ -1103,6 +1841,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "De segundo plato quiero pescado.",
     "ko": "두 번째 요리(메인 요리)로는 생선을 원합니다.",
+    "translations": {
+      "ko": "두 번째 요리(메인 요리)로는 생선을 원합니다.",
+      "en": "For the main course I would like fish.",
+      "es": "De segundo plato quiero pescado.",
+      "ja": "メイン料理（2皿目）は魚をお願いします。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s084.mp3",
       "male": "audio/es/male/s084.mp3"
@@ -1111,20 +1855,50 @@
       {
         "word": "De segundo plato",
         "pos": "전치사구",
-        "meaning": "두 번째 요리(메인)로서",
-        "note": "el segundo plato"
+        "meaning": {
+          "ko": "두 번째 요리(메인)로서",
+          "en": "as a second course (main)",
+          "es": "de segundo plato",
+          "ja": "メイン料理として"
+        },
+        "note": {
+          "ko": "el segundo plato",
+          "en": "el segundo plato",
+          "es": "el segundo plato",
+          "ja": "el segundo plato"
+        }
       },
       {
         "word": "quiero",
         "pos": "동사",
-        "meaning": "나는 원한다",
-        "note": "querer 1인칭 단수 현재 (e->ie 변형)"
+        "meaning": {
+          "ko": "나는 원한다",
+          "en": "I want",
+          "es": "quiero",
+          "ja": "私は欲しい／望む"
+        },
+        "note": {
+          "ko": "querer 1인칭 단수 현재 (e->ie 변형)",
+          "en": "1st person singular present of querer (e->ie stem change)",
+          "es": "1.ª persona del singular del presente de querer (cambio e->ie)",
+          "ja": "quererの1人称単数現在（e→ie変化）"
+        }
       },
       {
         "word": "pescado",
         "pos": "명사",
-        "meaning": "생선 요리",
-        "note": "el pescado"
+        "meaning": {
+          "ko": "생선 요리",
+          "en": "fish dish",
+          "es": "pescado",
+          "ja": "魚料理"
+        },
+        "note": {
+          "ko": "el pescado",
+          "en": "el pescado",
+          "es": "el pescado",
+          "ja": "el pescado"
+        }
       }
     ],
     "verbs": [
@@ -1152,6 +1926,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "¿Tienen menú del día?",
     "ko": "오늘의 정식(오늘의 메뉴)이 있나요?",
+    "translations": {
+      "ko": "오늘의 정식(오늘의 메뉴)이 있나요?",
+      "en": "Do you have a daily menu?",
+      "es": "¿Tienen menú del día?",
+      "ja": "本日の定食（日替わりメニュー）はありますか？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s085.mp3",
       "male": "audio/es/male/s085.mp3"
@@ -1160,14 +1940,34 @@
       {
         "word": "¿Tienen...?",
         "pos": "동사",
-        "meaning": "가지고 계십니까?",
-        "note": "tener 3인칭 복수 현재"
+        "meaning": {
+          "ko": "가지고 계십니까?",
+          "en": "do you have?",
+          "es": "¿tienen? / ¿tiene?",
+          "ja": "お持ちですか？"
+        },
+        "note": {
+          "ko": "tener 3인칭 복수 현재",
+          "en": "3rd person plural present of tener",
+          "es": "3.ª persona del plural del presente de tener",
+          "ja": "tenerの3人称複数現在"
+        }
       },
       {
         "word": "menú del día",
         "pos": "명사구",
-        "meaning": "오늘의 정식/메뉴",
-        "note": "el menú del día (del = de + el)"
+        "meaning": {
+          "ko": "오늘의 정식/메뉴",
+          "en": "menu of the day",
+          "es": "menú del día",
+          "ja": "本日の定食／ランチメニュー"
+        },
+        "note": {
+          "ko": "el menú del día (del = de + el)",
+          "en": "el menú del día (del = de + el)",
+          "es": "el menú del día (del = de + el)",
+          "ja": "el menú del día（del = de + el）"
+        }
       }
     ],
     "verbs": [
@@ -1195,6 +1995,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "Esta camisa es muy cara.",
     "ko": "이 셔츠는 매우 비싸다.",
+    "translations": {
+      "ko": "이 셔츠는 매우 비싸다.",
+      "en": "This shirt is very expensive.",
+      "es": "Esta camisa es muy cara.",
+      "ja": "このシャツはとても高い。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s086.mp3",
       "male": "audio/es/male/s086.mp3"
@@ -1203,32 +2009,77 @@
       {
         "word": "Esta",
         "pos": "지시형용사",
-        "meaning": "이",
-        "note": "여성 단수"
+        "meaning": {
+          "ko": "이",
+          "en": "this",
+          "es": "este, esta",
+          "ja": "この"
+        },
+        "note": {
+          "ko": "여성 단수",
+          "en": "Feminine singular",
+          "es": "Femenino singular",
+          "ja": "女性単数"
+        }
       },
       {
         "word": "camisa",
         "pos": "명사",
-        "meaning": "셔츠",
-        "note": "la camisa"
+        "meaning": {
+          "ko": "셔츠",
+          "en": "shirt",
+          "es": "camisa",
+          "ja": "シャツ"
+        },
+        "note": {
+          "ko": "la camisa",
+          "en": "la camisa",
+          "es": "la camisa",
+          "ja": "la camisa"
+        }
       },
       {
         "word": "es",
         "pos": "동사",
-        "meaning": "~이다",
-        "note": "ser 3인칭 단수 현재"
+        "meaning": {
+          "ko": "~이다",
+          "en": "is / to be",
+          "es": "es / ser",
+          "ja": "〜だ、〜である"
+        },
+        "note": {
+          "ko": "ser 3인칭 단수 현재",
+          "en": "3rd person singular present of ser",
+          "es": "3.ª persona del singular del presente de ser",
+          "ja": "serの3人称単数現在"
+        }
       },
       {
         "word": "muy",
         "pos": "부사",
-        "meaning": "매우",
+        "meaning": {
+          "ko": "매우",
+          "en": "very",
+          "es": "muy",
+          "ja": "とても"
+        },
         "note": ""
       },
       {
         "word": "cara",
         "pos": "형용사",
-        "meaning": "비싼",
-        "note": "여성 단수형"
+        "meaning": {
+          "ko": "비싼",
+          "en": "expensive",
+          "es": "caro",
+          "ja": "高い、高価な"
+        },
+        "note": {
+          "ko": "여성 단수형",
+          "en": "Feminine singular",
+          "es": "Femenino singular",
+          "ja": "女性単数形"
+        }
       }
     ],
     "verbs": [
@@ -1256,6 +2107,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "Busco un regalo para mi amigo.",
     "ko": "내 친구를 위한 선물을 찾고 있습니다.",
+    "translations": {
+      "ko": "내 친구를 위한 선물을 찾고 있습니다.",
+      "en": "I'm looking for a gift for my friend.",
+      "es": "Busco un regalo para mi amigo.",
+      "ja": "友達へのプレゼントを探しています。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s087.mp3",
       "male": "audio/es/male/s087.mp3"
@@ -1264,38 +2121,83 @@
       {
         "word": "Busco",
         "pos": "동사",
-        "meaning": "나는 찾는다",
-        "note": "buscar 1인칭 단수 현재"
+        "meaning": {
+          "ko": "나는 찾는다",
+          "en": "I am looking for",
+          "es": "busco",
+          "ja": "私は探している"
+        },
+        "note": {
+          "ko": "buscar 1인칭 단수 현재",
+          "en": "1st person singular present of buscar",
+          "es": "1.ª persona del singular del presente de buscar",
+          "ja": "buscarの1人称単数現在"
+        }
       },
       {
         "word": "un",
         "pos": "부정관사",
-        "meaning": "하나의",
+        "meaning": {
+          "ko": "하나의",
+          "en": "a, one",
+          "es": "un, uno (artículo o numeral)",
+          "ja": "ひとつの"
+        },
         "note": ""
       },
       {
         "word": "regalo",
         "pos": "명사",
-        "meaning": "선물",
-        "note": "el regalo"
+        "meaning": {
+          "ko": "선물",
+          "en": "gift, present",
+          "es": "regalo",
+          "ja": "プレゼント、贈り物"
+        },
+        "note": {
+          "ko": "el regalo",
+          "en": "el regalo",
+          "es": "el regalo",
+          "ja": "el regalo"
+        }
       },
       {
         "word": "para",
         "pos": "전치사",
-        "meaning": "~를 위한",
+        "meaning": {
+          "ko": "~를 위한",
+          "en": "for",
+          "es": "para",
+          "ja": "〜のための"
+        },
         "note": ""
       },
       {
         "word": "mi",
         "pos": "소유형용사",
-        "meaning": "나의",
+        "meaning": {
+          "ko": "나의",
+          "en": "my",
+          "es": "mi (posesivo)",
+          "ja": "私の"
+        },
         "note": ""
       },
       {
         "word": "amigo",
         "pos": "명사",
-        "meaning": "친구 (남자)",
-        "note": "el amigo"
+        "meaning": {
+          "ko": "친구 (남자)",
+          "en": "friend (male)",
+          "es": "amigo",
+          "ja": "男友達"
+        },
+        "note": {
+          "ko": "el amigo",
+          "en": "el amigo",
+          "es": "el amigo",
+          "ja": "el amigo"
+        }
       }
     ],
     "verbs": [
@@ -1323,6 +2225,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "¿Me trae un poco más de agua, por favor?",
     "ko": "물 좀 더 가져다주시겠어요?",
+    "translations": {
+      "ko": "물 좀 더 가져다주시겠어요?",
+      "en": "Could you bring me a little more water, please?",
+      "es": "¿Me trae un poco más de agua, por favor?",
+      "ja": "お水をもう少し持ってきていただけますか？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s088.mp3",
       "male": "audio/es/male/s088.mp3"
@@ -1331,31 +2239,71 @@
       {
         "word": "Me",
         "pos": "대명사",
-        "meaning": "나에게",
-        "note": "1인칭 간접목적격"
+        "meaning": {
+          "ko": "나에게",
+          "en": "to me",
+          "es": "me (objeto indirecto)",
+          "ja": "私に"
+        },
+        "note": {
+          "ko": "1인칭 간접목적격",
+          "en": "1st person indirect object pronoun",
+          "es": "Pronombre de objeto indirecto de 1.ª persona",
+          "ja": "1人称間接目的格"
+        }
       },
       {
         "word": "trae",
         "pos": "동사",
-        "meaning": "가져오다",
-        "note": "traer 3인칭 단수 현재 (존칭)"
+        "meaning": {
+          "ko": "가져오다",
+          "en": "to bring",
+          "es": "traer",
+          "ja": "持ってくる"
+        },
+        "note": {
+          "ko": "traer 3인칭 단수 현재 (존칭)",
+          "en": "3rd person singular present of traer (formal)",
+          "es": "3.ª persona del singular del presente de traer (formal)",
+          "ja": "traerの3人称単数現在（敬称）"
+        }
       },
       {
         "word": "un poco más de",
         "pos": "수량구",
-        "meaning": "약간 더 많은",
+        "meaning": {
+          "ko": "약간 더 많은",
+          "en": "a little more",
+          "es": "un poco más",
+          "ja": "もう少し多くの"
+        },
         "note": ""
       },
       {
         "word": "agua",
         "pos": "명사",
-        "meaning": "물",
-        "note": "el agua"
+        "meaning": {
+          "ko": "물",
+          "en": "water",
+          "es": "agua",
+          "ja": "水"
+        },
+        "note": {
+          "ko": "el agua",
+          "en": "el agua",
+          "es": "el agua",
+          "ja": "el agua"
+        }
       },
       {
         "word": "por favor",
         "pos": "관용구",
-        "meaning": "부탁합니다",
+        "meaning": {
+          "ko": "부탁합니다",
+          "en": "please",
+          "es": "por favor",
+          "ja": "お願いします"
+        },
         "note": ""
       }
     ],
@@ -1384,6 +2332,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "¿Tienen descuentos para estudiantes?",
     "ko": "학생 할인이 있나요?",
+    "translations": {
+      "ko": "학생 할인이 있나요?",
+      "en": "Do you have student discounts?",
+      "es": "¿Tienen descuentos para estudiantes?",
+      "ja": "学生割引はありますか？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s089.mp3",
       "male": "audio/es/male/s089.mp3"
@@ -1392,25 +2346,55 @@
       {
         "word": "¿Tienen...?",
         "pos": "동사",
-        "meaning": "있습니까 / 가지고 계십니까",
-        "note": "tener 3인칭 복수 현재"
+        "meaning": {
+          "ko": "있습니까 / 가지고 계십니까",
+          "en": "is there / do you have",
+          "es": "¿hay? / ¿tiene?",
+          "ja": "ありますか／お持ちですか"
+        },
+        "note": {
+          "ko": "tener 3인칭 복수 현재",
+          "en": "3rd person plural present of tener",
+          "es": "3.ª persona del plural del presente de tener",
+          "ja": "tenerの3人称複数現在"
+        }
       },
       {
         "word": "descuentos",
         "pos": "명사",
-        "meaning": "할인들",
-        "note": "el descuento의 복수형"
+        "meaning": {
+          "ko": "할인들",
+          "en": "discounts",
+          "es": "descuentos",
+          "ja": "割引（複数）"
+        },
+        "note": {
+          "ko": "el descuento의 복수형",
+          "en": "Plural of el descuento",
+          "es": "Plural de el descuento",
+          "ja": "el descuentoの複数形"
+        }
       },
       {
         "word": "para",
         "pos": "전치사",
-        "meaning": "~를 위한",
+        "meaning": {
+          "ko": "~를 위한",
+          "en": "for",
+          "es": "para",
+          "ja": "〜のための"
+        },
         "note": ""
       },
       {
         "word": "estudiantes",
         "pos": "명사",
-        "meaning": "학생들",
+        "meaning": {
+          "ko": "학생들",
+          "en": "students",
+          "es": "estudiantes, alumnos",
+          "ja": "学生たち"
+        },
         "note": ""
       }
     ],
@@ -1439,6 +2423,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "Voy a comprar pan en la panadería.",
     "ko": "나는 빵집에서 빵을 살 것이다.",
+    "translations": {
+      "ko": "나는 빵집에서 빵을 살 것이다.",
+      "en": "I'm going to buy bread at the bakery.",
+      "es": "Voy a comprar pan en la panadería.",
+      "ja": "パン屋でパンを買うつもりだ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s090.mp3",
       "male": "audio/es/male/s090.mp3"
@@ -1447,32 +2437,72 @@
       {
         "word": "Voy a",
         "pos": "동사구",
-        "meaning": "~할 예정이다",
-        "note": "ir a + 동사원형 (1인칭 단수)"
+        "meaning": {
+          "ko": "~할 예정이다",
+          "en": "going to",
+          "es": "ir a (futuro próximo)",
+          "ja": "〜する予定だ"
+        },
+        "note": {
+          "ko": "ir a + 동사원형 (1인칭 단수)",
+          "en": "ir a + infinitive (1st person singular)",
+          "es": "ir a + infinitivo (1.ª persona del singular)",
+          "ja": "ir a + 不定詞（1人称単数）"
+        }
       },
       {
         "word": "comprar",
         "pos": "동사원형",
-        "meaning": "사다, 구매하다",
+        "meaning": {
+          "ko": "사다, 구매하다",
+          "en": "to buy",
+          "es": "comprar",
+          "ja": "買う、購入する"
+        },
         "note": ""
       },
       {
         "word": "pan",
         "pos": "명사",
-        "meaning": "빵",
-        "note": "el pan"
+        "meaning": {
+          "ko": "빵",
+          "en": "bread",
+          "es": "pan",
+          "ja": "パン"
+        },
+        "note": {
+          "ko": "el pan",
+          "en": "el pan",
+          "es": "el pan",
+          "ja": "el pan"
+        }
       },
       {
         "word": "en",
         "pos": "전치사",
-        "meaning": "~에서",
+        "meaning": {
+          "ko": "~에서",
+          "en": "at, in",
+          "es": "en",
+          "ja": "〜で"
+        },
         "note": ""
       },
       {
         "word": "la panadería",
         "pos": "명사구",
-        "meaning": "빵집, 제과점",
-        "note": "la panadería"
+        "meaning": {
+          "ko": "빵집, 제과점",
+          "en": "bakery",
+          "es": "panadería",
+          "ja": "パン屋、ベーカリー"
+        },
+        "note": {
+          "ko": "la panadería",
+          "en": "la panadería",
+          "es": "la panadería",
+          "ja": "la panadería"
+        }
       }
     ],
     "verbs": [
@@ -1514,6 +2544,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "¿Dónde están los probadores?",
     "ko": "피팅룸(탈의실)은 어디에 있나요?",
+    "translations": {
+      "ko": "피팅룸(탈의실)은 어디에 있나요?",
+      "en": "Where are the fitting rooms?",
+      "es": "¿Dónde están los probadores?",
+      "ja": "試着室はどこですか？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s091.mp3",
       "male": "audio/es/male/s091.mp3"
@@ -1522,20 +2558,45 @@
       {
         "word": "¿Dónde...?",
         "pos": "의문사",
-        "meaning": "어디에",
+        "meaning": {
+          "ko": "어디에",
+          "en": "where",
+          "es": "dónde",
+          "ja": "どこに"
+        },
         "note": ""
       },
       {
         "word": "están",
         "pos": "동사",
-        "meaning": "있다",
-        "note": "estar 3인칭 복수 현재"
+        "meaning": {
+          "ko": "있다",
+          "en": "to be (located) / exist",
+          "es": "estar / haber",
+          "ja": "ある、いる"
+        },
+        "note": {
+          "ko": "estar 3인칭 복수 현재",
+          "en": "3rd person plural present of estar",
+          "es": "3.ª persona del plural del presente de estar",
+          "ja": "estarの3人称複数現在"
+        }
       },
       {
         "word": "los probadores",
         "pos": "명사구",
-        "meaning": "피팅룸들, 탈의실들",
-        "note": "el probador의 복수형"
+        "meaning": {
+          "ko": "피팅룸들, 탈의실들",
+          "en": "fitting rooms",
+          "es": "probadores",
+          "ja": "試着室（複数）"
+        },
+        "note": {
+          "ko": "el probador의 복수형",
+          "en": "Plural of el probador",
+          "es": "Plural de el probador",
+          "ja": "el probadorの複数形"
+        }
       }
     ],
     "verbs": [
@@ -1563,6 +2624,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "Queremos pedir el postre.",
     "ko": "저희는 디저트를 주문하고 싶습니다.",
+    "translations": {
+      "ko": "저희는 디저트를 주문하고 싶습니다.",
+      "en": "We would like to order dessert.",
+      "es": "Queremos pedir el postre.",
+      "ja": "デザートを注文したいのですが。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s092.mp3",
       "male": "audio/es/male/s092.mp3"
@@ -1571,20 +2638,45 @@
       {
         "word": "Queremos",
         "pos": "동사",
-        "meaning": "우리는 원한다",
-        "note": "querer 1인칭 복수 현재"
+        "meaning": {
+          "ko": "우리는 원한다",
+          "en": "we want",
+          "es": "queremos",
+          "ja": "私たちは欲しい／望む"
+        },
+        "note": {
+          "ko": "querer 1인칭 복수 현재",
+          "en": "1st person plural present of querer",
+          "es": "1.ª persona del plural del presente de querer",
+          "ja": "quererの1人称複数現在"
+        }
       },
       {
         "word": "pedir",
         "pos": "동사원형",
-        "meaning": "주문하다, 요청하다",
+        "meaning": {
+          "ko": "주문하다, 요청하다",
+          "en": "to order, ask for",
+          "es": "pedir",
+          "ja": "注文する、頼む"
+        },
         "note": ""
       },
       {
         "word": "el postre",
         "pos": "명사구",
-        "meaning": "디저트, 후식",
-        "note": "el postre"
+        "meaning": {
+          "ko": "디저트, 후식",
+          "en": "dessert",
+          "es": "postre",
+          "ja": "デザート"
+        },
+        "note": {
+          "ko": "el postre",
+          "en": "el postre",
+          "es": "el postre",
+          "ja": "el postre"
+        }
       }
     ],
     "verbs": [
@@ -1626,6 +2718,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "Me queda bien este vestido.",
     "ko": "이 드레스(원피스)는 나에게 잘 맞는다.",
+    "translations": {
+      "ko": "이 드레스(원피스)는 나에게 잘 맞는다.",
+      "en": "This dress fits me well.",
+      "es": "Me queda bien este vestido.",
+      "ja": "このワンピースは私によく似合う（サイズが合う）。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s093.mp3",
       "male": "audio/es/male/s093.mp3"
@@ -1634,26 +2732,61 @@
       {
         "word": "Me",
         "pos": "대명사",
-        "meaning": "나에게",
-        "note": "1인칭 간접목적격"
+        "meaning": {
+          "ko": "나에게",
+          "en": "to me",
+          "es": "me (objeto indirecto)",
+          "ja": "私に"
+        },
+        "note": {
+          "ko": "1인칭 간접목적격",
+          "en": "1st person indirect object pronoun",
+          "es": "Pronombre de objeto indirecto de 1.ª persona",
+          "ja": "1人称間接目的格"
+        }
       },
       {
         "word": "queda bien",
         "pos": "동사구",
-        "meaning": "잘 맞다, 어울리다",
-        "note": "quedar 3인칭 단수 현재 + bien"
+        "meaning": {
+          "ko": "잘 맞다, 어울리다",
+          "en": "to fit well, suit",
+          "es": "quedar bien",
+          "ja": "よく合う、似合う"
+        },
+        "note": {
+          "ko": "quedar 3인칭 단수 현재 + bien",
+          "en": "3rd person singular present of quedar + bien",
+          "es": "3.ª persona del singular del presente de quedar + bien",
+          "ja": "quedarの3人称単数現在 + bien"
+        }
       },
       {
         "word": "este",
         "pos": "지시형용사",
-        "meaning": "이",
+        "meaning": {
+          "ko": "이",
+          "en": "this",
+          "es": "este, esta",
+          "ja": "この"
+        },
         "note": ""
       },
       {
         "word": "vestido",
         "pos": "명사",
-        "meaning": "원피스, 드레스",
-        "note": "el vestido"
+        "meaning": {
+          "ko": "원피스, 드레스",
+          "en": "dress",
+          "es": "vestido",
+          "ja": "ワンピース、ドレス"
+        },
+        "note": {
+          "ko": "el vestido",
+          "en": "el vestido",
+          "es": "el vestido",
+          "ja": "el vestido"
+        }
       }
     ],
     "verbs": [
@@ -1681,6 +2814,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "¿Puedo probarme esta chaqueta?",
     "ko": "이 재킷을 입어봐도 될까요?",
+    "translations": {
+      "ko": "이 재킷을 입어봐도 될까요?",
+      "en": "Can I try on this jacket?",
+      "es": "¿Puedo probarme esta chaqueta?",
+      "ja": "このジャケットを試着してもいいですか？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s094.mp3",
       "male": "audio/es/male/s094.mp3"
@@ -1689,26 +2828,66 @@
       {
         "word": "¿Puedo...?",
         "pos": "동사",
-        "meaning": "내가 ~할 수 있습니까?",
-        "note": "poder 1인칭 단수"
+        "meaning": {
+          "ko": "내가 ~할 수 있습니까?",
+          "en": "can I / may I?",
+          "es": "¿puedo?",
+          "ja": "私が〜できますか？"
+        },
+        "note": {
+          "ko": "poder 1인칭 단수",
+          "en": "1st person singular of poder",
+          "es": "1.ª persona del singular de poder",
+          "ja": "poderの1人称単数"
+        }
       },
       {
         "word": "probarme",
         "pos": "동사원형+대명사",
-        "meaning": "내가 입어보다",
-        "note": "probarse + me"
+        "meaning": {
+          "ko": "내가 입어보다",
+          "en": "I try on",
+          "es": "me pruebo",
+          "ja": "私が試着する"
+        },
+        "note": {
+          "ko": "probarse + me",
+          "en": "probarse + me",
+          "es": "probarse + me",
+          "ja": "probarse + me"
+        }
       },
       {
         "word": "esta",
         "pos": "지시형용사",
-        "meaning": "이",
-        "note": "여성 단수"
+        "meaning": {
+          "ko": "이",
+          "en": "this",
+          "es": "este, esta",
+          "ja": "この"
+        },
+        "note": {
+          "ko": "여성 단수",
+          "en": "Feminine singular",
+          "es": "Femenino singular",
+          "ja": "女性単数"
+        }
       },
       {
         "word": "chaqueta",
         "pos": "명사",
-        "meaning": "재킷, 상의",
-        "note": "la chaqueta"
+        "meaning": {
+          "ko": "재킷, 상의",
+          "en": "jacket",
+          "es": "chaqueta",
+          "ja": "ジャケット、上着"
+        },
+        "note": {
+          "ko": "la chaqueta",
+          "en": "la chaqueta",
+          "es": "la chaqueta",
+          "ja": "la chaqueta"
+        }
       }
     ],
     "verbs": [
@@ -1750,6 +2929,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "Pago en efectivo.",
     "ko": "현금으로 결제하겠습니다.",
+    "translations": {
+      "ko": "현금으로 결제하겠습니다.",
+      "en": "I'll pay in cash.",
+      "es": "Pago en efectivo.",
+      "ja": "現金で支払います。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s095.mp3",
       "male": "audio/es/male/s095.mp3"
@@ -1758,14 +2943,34 @@
       {
         "word": "Pago",
         "pos": "동사",
-        "meaning": "나는 지불한다",
-        "note": "pagar 1인칭 단수 현재"
+        "meaning": {
+          "ko": "나는 지불한다",
+          "en": "I pay",
+          "es": "pago",
+          "ja": "私は支払う"
+        },
+        "note": {
+          "ko": "pagar 1인칭 단수 현재",
+          "en": "1st person singular present of pagar",
+          "es": "1.ª persona del singular del presente de pagar",
+          "ja": "pagarの1人称単数現在"
+        }
       },
       {
         "word": "en efectivo",
         "pos": "전치사구",
-        "meaning": "현금으로",
-        "note": "el efectivo"
+        "meaning": {
+          "ko": "현금으로",
+          "en": "in cash",
+          "es": "en efectivo",
+          "ja": "現金で"
+        },
+        "note": {
+          "ko": "el efectivo",
+          "en": "el efectivo",
+          "es": "el efectivo",
+          "ja": "el efectivo"
+        }
       }
     ],
     "verbs": [
@@ -1793,6 +2998,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "¿Tiene alguna mesa libre?",
     "ko": "빈 테이블이 혹시 있나요?",
+    "translations": {
+      "ko": "빈 테이블이 혹시 있나요?",
+      "en": "Do you have any free tables?",
+      "es": "¿Tiene alguna mesa libre?",
+      "ja": "空いているテーブルはありますか？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s096.mp3",
       "male": "audio/es/male/s096.mp3"
@@ -1801,25 +3012,60 @@
       {
         "word": "¿Tiene...?",
         "pos": "동사",
-        "meaning": "있습니까 / 가지고 계십니까",
-        "note": "tener 3인칭 단수 현재 (존칭)"
+        "meaning": {
+          "ko": "있습니까 / 가지고 계십니까",
+          "en": "is there / do you have",
+          "es": "¿hay? / ¿tiene?",
+          "ja": "ありますか／お持ちですか"
+        },
+        "note": {
+          "ko": "tener 3인칭 단수 현재 (존칭)",
+          "en": "3rd person singular present of tener (formal)",
+          "es": "3.ª persona del singular del presente de tener (formal)",
+          "ja": "tenerの3人称単数現在（敬称）"
+        }
       },
       {
         "word": "alguna",
         "pos": "부정형용사",
-        "meaning": "어떤, 무슨",
-        "note": "여성 단수 명사 수식"
+        "meaning": {
+          "ko": "어떤, 무슨",
+          "en": "some, any, what",
+          "es": "algún, qué",
+          "ja": "ある、どの"
+        },
+        "note": {
+          "ko": "여성 단수 명사 수식",
+          "en": "Modifies feminine singular nouns",
+          "es": "Modifica a sustantivos femeninos singulares",
+          "ja": "女性単数名詞を修飾"
+        }
       },
       {
         "word": "mesa",
         "pos": "명사",
-        "meaning": "테이블",
-        "note": "la mesa"
+        "meaning": {
+          "ko": "테이블",
+          "en": "table",
+          "es": "mesa",
+          "ja": "テーブル"
+        },
+        "note": {
+          "ko": "la mesa",
+          "en": "la mesa",
+          "es": "la mesa",
+          "ja": "la mesa"
+        }
       },
       {
         "word": "libre",
         "pos": "형용사",
-        "meaning": "비어있는, 자유로운",
+        "meaning": {
+          "ko": "비어있는, 자유로운",
+          "en": "free, vacant",
+          "es": "libre",
+          "ja": "空いている、自由な"
+        },
         "note": ""
       }
     ],
@@ -1848,6 +3094,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "El servicio está incluido.",
     "ko": "봉사료(서비스 요금)가 포함되어 있습니다.",
+    "translations": {
+      "ko": "봉사료(서비스 요금)가 포함되어 있습니다.",
+      "en": "Service is included.",
+      "es": "El servicio está incluido.",
+      "ja": "サービス料は含まれています。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s097.mp3",
       "male": "audio/es/male/s097.mp3"
@@ -1856,20 +3108,50 @@
       {
         "word": "El servicio",
         "pos": "명사구",
-        "meaning": "서비스, 봉사료",
-        "note": "el servicio"
+        "meaning": {
+          "ko": "서비스, 봉사료",
+          "en": "service, tip/charge",
+          "es": "servicio",
+          "ja": "サービス、サービス料"
+        },
+        "note": {
+          "ko": "el servicio",
+          "en": "el servicio",
+          "es": "el servicio",
+          "ja": "el servicio"
+        }
       },
       {
         "word": "está",
         "pos": "동사",
-        "meaning": "~한 상태이다",
-        "note": "estar 3인칭 단수 현재"
+        "meaning": {
+          "ko": "~한 상태이다",
+          "en": "is (state/location)",
+          "es": "está (verbo estar)",
+          "ja": "〜の状態だ"
+        },
+        "note": {
+          "ko": "estar 3인칭 단수 현재",
+          "en": "3rd person singular present of estar",
+          "es": "3.ª persona del singular del presente de estar",
+          "ja": "estarの3人称単数現在"
+        }
       },
       {
         "word": "incluido",
         "pos": "형용사/과거분사",
-        "meaning": "포함된",
-        "note": "incluir의 과거분사형"
+        "meaning": {
+          "ko": "포함된",
+          "en": "included",
+          "es": "incluido",
+          "ja": "含まれた"
+        },
+        "note": {
+          "ko": "incluir의 과거분사형",
+          "en": "Past participle of incluir",
+          "es": "Participio de incluir",
+          "ja": "incluirの過去分詞形"
+        }
       }
     ],
     "verbs": [
@@ -1897,6 +3179,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "¿Aceptan tarjetas de débito?",
     "ko": "직불카드를 받으시나요?",
+    "translations": {
+      "ko": "직불카드를 받으시나요?",
+      "en": "Do you accept debit cards?",
+      "es": "¿Aceptan tarjetas de débito?",
+      "ja": "デビットカードは使えますか？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s098.mp3",
       "male": "audio/es/male/s098.mp3"
@@ -1905,14 +3193,34 @@
       {
         "word": "¿Aceptan...?",
         "pos": "동사",
-        "meaning": "수락합니까 / 받습니까?",
-        "note": "aceptar 3인칭 복수 현재"
+        "meaning": {
+          "ko": "수락합니까 / 받습니까?",
+          "en": "do you accept?",
+          "es": "¿aceptan? / ¿acepta?",
+          "ja": "受け付けますか？"
+        },
+        "note": {
+          "ko": "aceptar 3인칭 복수 현재",
+          "en": "3rd person plural present of aceptar",
+          "es": "3.ª persona del plural del presente de aceptar",
+          "ja": "aceptarの3人称複数現在"
+        }
       },
       {
         "word": "tarjetas de débito",
         "pos": "명사구",
-        "meaning": "직불카드, 체크카드",
-        "note": "la tarjeta de débito"
+        "meaning": {
+          "ko": "직불카드, 체크카드",
+          "en": "debit card",
+          "es": "tarjeta de débito",
+          "ja": "デビットカード"
+        },
+        "note": {
+          "ko": "la tarjeta de débito",
+          "en": "la tarjeta de débito",
+          "es": "la tarjeta de débito",
+          "ja": "la tarjeta de débito"
+        }
       }
     ],
     "verbs": [
@@ -1940,6 +3248,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "Necesito un ticket de compra.",
     "ko": "영수증이 필요합니다.",
+    "translations": {
+      "ko": "영수증이 필요합니다.",
+      "en": "I need a purchase receipt.",
+      "es": "Necesito un ticket de compra.",
+      "ja": "レシート（領収書）が必要です。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s099.mp3",
       "male": "audio/es/male/s099.mp3"
@@ -1948,14 +3262,34 @@
       {
         "word": "Necesito",
         "pos": "동사",
-        "meaning": "나는 필요로 한다",
-        "note": "necesitar 1인칭 단수 현재"
+        "meaning": {
+          "ko": "나는 필요로 한다",
+          "en": "I need",
+          "es": "necesito",
+          "ja": "私は必要としている"
+        },
+        "note": {
+          "ko": "necesitar 1인칭 단수 현재",
+          "en": "1st person singular present of necesitar",
+          "es": "1.ª persona del singular del presente de necesitar",
+          "ja": "necesitarの1人称単数現在"
+        }
       },
       {
         "word": "un ticket de compra",
         "pos": "명사구",
-        "meaning": "구매 영수증",
-        "note": "el ticket de compra"
+        "meaning": {
+          "ko": "구매 영수증",
+          "en": "purchase receipt",
+          "es": "ticket / recibo de compra",
+          "ja": "購入レシート"
+        },
+        "note": {
+          "ko": "el ticket de compra",
+          "en": "el ticket de compra",
+          "es": "el ticket de compra",
+          "ja": "el ticket de compra"
+        }
       }
     ],
     "verbs": [
@@ -1983,6 +3317,12 @@
     "category": "식당·음식 주문·쇼핑",
     "es": "Quiero cambiar este jersey por otra talla.",
     "ko": "이 니트(스웨터)를 다른 사이즈로 교환하고 싶습니다.",
+    "translations": {
+      "ko": "이 니트(스웨터)를 다른 사이즈로 교환하고 싶습니다.",
+      "en": "I want to exchange this sweater for another size.",
+      "es": "Quiero cambiar este jersey por otra talla.",
+      "ja": "このセーターを別のサイズに交換したいのですが。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s100.mp3",
       "male": "audio/es/male/s100.mp3"
@@ -1991,26 +3331,61 @@
       {
         "word": "Quiero",
         "pos": "동사",
-        "meaning": "나는 원한다",
-        "note": "querer 1인칭 단수 현재"
+        "meaning": {
+          "ko": "나는 원한다",
+          "en": "I want",
+          "es": "quiero",
+          "ja": "私は欲しい／望む"
+        },
+        "note": {
+          "ko": "querer 1인칭 단수 현재",
+          "en": "1st person singular present of querer",
+          "es": "1.ª persona del singular del presente de querer",
+          "ja": "quererの1人称単数現在"
+        }
       },
       {
         "word": "cambiar",
         "pos": "동사원형",
-        "meaning": "바꾸다, 교환하다",
+        "meaning": {
+          "ko": "바꾸다, 교환하다",
+          "en": "to change, exchange",
+          "es": "cambiar",
+          "ja": "替える、交換する"
+        },
         "note": ""
       },
       {
         "word": "este jersey",
         "pos": "명사구",
-        "meaning": "이 스웨터/니트",
-        "note": "el jersey"
+        "meaning": {
+          "ko": "이 스웨터/니트",
+          "en": "this sweater",
+          "es": "este suéter / jersey",
+          "ja": "このセーター／ニット"
+        },
+        "note": {
+          "ko": "el jersey",
+          "en": "el jersey",
+          "es": "el jersey",
+          "ja": "el jersey"
+        }
       },
       {
         "word": "por otra talla",
         "pos": "전치사구",
-        "meaning": "다른 사이즈로 (교환)",
-        "note": "la talla"
+        "meaning": {
+          "ko": "다른 사이즈로 (교환)",
+          "en": "for another size",
+          "es": "por otra talla",
+          "ja": "別のサイズに（交換）"
+        },
+        "note": {
+          "ko": "la talla",
+          "en": "la talla",
+          "es": "la talla",
+          "ja": "la talla"
+        }
       }
     ],
     "verbs": [
@@ -2052,6 +3427,12 @@
     "category": "길 찾기·근접미래",
     "es": "¿Cómo puedo llegar a la plaza del Sol?",
     "ko": "솔 광장으로 어떻게 가나요?",
+    "translations": {
+      "ko": "솔 광장으로 어떻게 가나요?",
+      "en": "How can I get to Plaza del Sol?",
+      "es": "¿Cómo puedo llegar a la plaza del Sol?",
+      "ja": "ソル広場へはどうやって行けばいいですか？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s101.mp3",
       "male": "audio/es/male/s101.mp3"
@@ -2060,26 +3441,56 @@
       {
         "word": "¿Cómo...?",
         "pos": "의문사",
-        "meaning": "어떻게",
+        "meaning": {
+          "ko": "어떻게",
+          "en": "how",
+          "es": "cómo",
+          "ja": "どうやって、どのように"
+        },
         "note": ""
       },
       {
         "word": "puedo",
         "pos": "동사",
-        "meaning": "내가 ~할 수 있다",
-        "note": "poder 1인칭 단수 현재"
+        "meaning": {
+          "ko": "내가 ~할 수 있다",
+          "en": "I can",
+          "es": "puedo",
+          "ja": "私は〜できる"
+        },
+        "note": {
+          "ko": "poder 1인칭 단수 현재",
+          "en": "1st person singular present of poder",
+          "es": "1.ª persona del singular del presente de poder",
+          "ja": "poderの1人称単数現在"
+        }
       },
       {
         "word": "llegar a",
         "pos": "동사구",
-        "meaning": "~에 도착하다/가다",
+        "meaning": {
+          "ko": "~에 도착하다/가다",
+          "en": "to arrive at / get to",
+          "es": "llegar a",
+          "ja": "〜に着く／行く"
+        },
         "note": ""
       },
       {
         "word": "la plaza del Sol",
         "pos": "고유명사",
-        "meaning": "솔 광장",
-        "note": "del = de + el"
+        "meaning": {
+          "ko": "솔 광장",
+          "en": "Puerta del Sol",
+          "es": "Puerta del Sol",
+          "ja": "ソル広場"
+        },
+        "note": {
+          "ko": "del = de + el",
+          "en": "del = de + el",
+          "es": "del = de + el",
+          "ja": "del = de + el"
+        }
       }
     ],
     "verbs": [
@@ -2121,6 +3532,12 @@
     "category": "길 찾기·근접미래",
     "es": "Sigue todo recto y gira a la derecha.",
     "ko": "계속 직진해서 오른쪽으로 도세요.",
+    "translations": {
+      "ko": "계속 직진해서 오른쪽으로 도세요.",
+      "en": "Go straight ahead and turn right.",
+      "es": "Sigue todo recto y gira a la derecha.",
+      "ja": "ずっとまっすぐ進んで、右に曲がってください。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s102.mp3",
       "male": "audio/es/male/s102.mp3"
@@ -2129,32 +3546,72 @@
       {
         "word": "Sigue",
         "pos": "동사",
-        "meaning": "계속 가라",
-        "note": "seguir 3인칭 단수 현재 / 2인칭 명령형 (e->i)"
+        "meaning": {
+          "ko": "계속 가라",
+          "en": "keep going (imperative)",
+          "es": "sigue",
+          "ja": "進み続けなさい"
+        },
+        "note": {
+          "ko": "seguir 3인칭 단수 현재 / 2인칭 명령형 (e->i)",
+          "en": "3rd person singular present / 2nd person imperative of seguir (e->i)",
+          "es": "3.ª persona del singular del presente / imperativo de 2.ª persona de seguir (e->i)",
+          "ja": "seguirの3人称単数現在／2人称命令形（e→i）"
+        }
       },
       {
         "word": "todo recto",
         "pos": "부사구",
-        "meaning": "쭉 직진해서",
+        "meaning": {
+          "ko": "쭉 직진해서",
+          "en": "straight ahead",
+          "es": "todo recto",
+          "ja": "まっすぐ直進して"
+        },
         "note": ""
       },
       {
         "word": "y",
         "pos": "접속사",
-        "meaning": "그리고",
+        "meaning": {
+          "ko": "그리고",
+          "en": "and",
+          "es": "y (conjunción)",
+          "ja": "そして、〜と"
+        },
         "note": ""
       },
       {
         "word": "gira",
         "pos": "동사",
-        "meaning": "돌아라",
-        "note": "girar 3인칭 단수 현재 / 2인칭 명령형"
+        "meaning": {
+          "ko": "돌아라",
+          "en": "turn (imperative)",
+          "es": "gira",
+          "ja": "曲がりなさい"
+        },
+        "note": {
+          "ko": "girar 3인칭 단수 현재 / 2인칭 명령형",
+          "en": "3rd person singular present / 2nd person imperative of girar",
+          "es": "3.ª persona del singular del presente / imperativo de 2.ª persona de girar",
+          "ja": "girarの3人称単数現在／2人称命令形"
+        }
       },
       {
         "word": "a la derecha",
         "pos": "전치사구",
-        "meaning": "오른쪽으로",
-        "note": "la derecha"
+        "meaning": {
+          "ko": "오른쪽으로",
+          "en": "to the right",
+          "es": "a la derecha",
+          "ja": "右へ"
+        },
+        "note": {
+          "ko": "la derecha",
+          "en": "la derecha",
+          "es": "la derecha",
+          "ja": "la derecha"
+        }
       }
     ],
     "verbs": [
@@ -2197,6 +3654,12 @@
     "category": "길 찾기·근접미래",
     "es": "Mañana voy a estudiar en la biblioteca.",
     "ko": "내일 나는 도서관에서 공부할 예정이다.",
+    "translations": {
+      "ko": "내일 나는 도서관에서 공부할 예정이다.",
+      "en": "Tomorrow I am going to study at the library.",
+      "es": "Mañana voy a estudiar en la biblioteca.",
+      "ja": "明日、図書館で勉強するつもりだ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s103.mp3",
       "male": "audio/es/male/s103.mp3"
@@ -2205,26 +3668,56 @@
       {
         "word": "Mañana",
         "pos": "부사/명사",
-        "meaning": "내일",
+        "meaning": {
+          "ko": "내일",
+          "en": "tomorrow",
+          "es": "mañana",
+          "ja": "明日"
+        },
         "note": ""
       },
       {
         "word": "voy a",
         "pos": "동사구",
-        "meaning": "~할 예정이다",
-        "note": "ir a + 동사원형 (1인칭 단수)"
+        "meaning": {
+          "ko": "~할 예정이다",
+          "en": "going to",
+          "es": "ir a (futuro próximo)",
+          "ja": "〜する予定だ"
+        },
+        "note": {
+          "ko": "ir a + 동사원형 (1인칭 단수)",
+          "en": "ir a + infinitive (1st person singular)",
+          "es": "ir a + infinitivo (1.ª persona del singular)",
+          "ja": "ir a + 不定詞（1人称単数）"
+        }
       },
       {
         "word": "estudiar",
         "pos": "동사원형",
-        "meaning": "공부하다",
+        "meaning": {
+          "ko": "공부하다",
+          "en": "to study",
+          "es": "estudiar",
+          "ja": "勉強する"
+        },
         "note": ""
       },
       {
         "word": "en la biblioteca",
         "pos": "전치사구",
-        "meaning": "도서관에서",
-        "note": "la biblioteca"
+        "meaning": {
+          "ko": "도서관에서",
+          "en": "at the library",
+          "es": "en la biblioteca",
+          "ja": "図書館で"
+        },
+        "note": {
+          "ko": "la biblioteca",
+          "en": "la biblioteca",
+          "es": "la biblioteca",
+          "ja": "la biblioteca"
+        }
       }
     ],
     "verbs": [
@@ -2266,6 +3759,12 @@
     "category": "길 찾기·근접미래",
     "es": "¿Vas a salir esta noche?",
     "ko": "너 오늘 밤에 외출할 거니?",
+    "translations": {
+      "ko": "너 오늘 밤에 외출할 거니?",
+      "en": "Are you going to go out tonight?",
+      "es": "¿Vas a salir esta noche?",
+      "ja": "今夜、出かける予定？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s104.mp3",
       "male": "audio/es/male/s104.mp3"
@@ -2274,20 +3773,45 @@
       {
         "word": "¿Vas a...?",
         "pos": "동사구",
-        "meaning": "너는 ~할 예정이니?",
-        "note": "ir a + 동사원형 (2인칭 단수)"
+        "meaning": {
+          "ko": "너는 ~할 예정이니?",
+          "en": "are you going to?",
+          "es": "¿vas a?",
+          "ja": "君は〜する予定？"
+        },
+        "note": {
+          "ko": "ir a + 동사원형 (2인칭 단수)",
+          "en": "ir a + infinitive (2nd person singular)",
+          "es": "ir a + infinitivo (2.ª persona del singular)",
+          "ja": "ir a + 不定詞（2人称単数）"
+        }
       },
       {
         "word": "salir",
         "pos": "동사원형",
-        "meaning": "외출하다, 나가다",
+        "meaning": {
+          "ko": "외출하다, 나가다",
+          "en": "to go out",
+          "es": "salir",
+          "ja": "外出する、出かける"
+        },
         "note": ""
       },
       {
         "word": "esta noche",
         "pos": "명사구",
-        "meaning": "오늘 밤",
-        "note": "la noche"
+        "meaning": {
+          "ko": "오늘 밤",
+          "en": "tonight",
+          "es": "esta noche",
+          "ja": "今夜"
+        },
+        "note": {
+          "ko": "la noche",
+          "en": "la noche",
+          "es": "la noche",
+          "ja": "la noche"
+        }
       }
     ],
     "verbs": [
@@ -2329,6 +3853,12 @@
     "category": "길 찾기·근접미래",
     "es": "La parada de autobús está a la izquierda.",
     "ko": "버스 정류장은 왼쪽에 있다.",
+    "translations": {
+      "ko": "버스 정류장은 왼쪽에 있다.",
+      "en": "The bus stop is on the left.",
+      "es": "La parada de autobús está a la izquierda.",
+      "ja": "バス停は左側にある。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s105.mp3",
       "male": "audio/es/male/s105.mp3"
@@ -2337,19 +3867,44 @@
       {
         "word": "La parada de autobús",
         "pos": "명사구",
-        "meaning": "버스 정류장",
-        "note": "la parada, el autobús"
+        "meaning": {
+          "ko": "버스 정류장",
+          "en": "bus stop",
+          "es": "parada de autobús",
+          "ja": "バス停"
+        },
+        "note": {
+          "ko": "la parada, el autobús",
+          "en": "la parada, el autobús",
+          "es": "la parada, el autobús",
+          "ja": "la parada, el autobús"
+        }
       },
       {
         "word": "está",
         "pos": "동사",
-        "meaning": "있다",
-        "note": "estar 3인칭 단수 현재"
+        "meaning": {
+          "ko": "있다",
+          "en": "to be (located) / exist",
+          "es": "estar / haber",
+          "ja": "ある、いる"
+        },
+        "note": {
+          "ko": "estar 3인칭 단수 현재",
+          "en": "3rd person singular present of estar",
+          "es": "3.ª persona del singular del presente de estar",
+          "ja": "estarの3人称単数現在"
+        }
       },
       {
         "word": "a la izquierda",
         "pos": "전치사구",
-        "meaning": "왼쪽에",
+        "meaning": {
+          "ko": "왼쪽에",
+          "en": "on the left",
+          "es": "a la izquierda",
+          "ja": "左側に"
+        },
         "note": ""
       }
     ],
@@ -2378,6 +3933,12 @@
     "category": "길 찾기·근접미래",
     "es": "Vamos a viajar a España este verano.",
     "ko": "우리는 이번 여름에 스페인으로 여행을 갈 예정이다.",
+    "translations": {
+      "ko": "우리는 이번 여름에 스페인으로 여행을 갈 예정이다.",
+      "en": "We are going to travel to Spain this summer.",
+      "es": "Vamos a viajar a España este verano.",
+      "ja": "私たちは今年の夏にスペインへ旅行する予定だ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s106.mp3",
       "male": "audio/es/male/s106.mp3"
@@ -2386,26 +3947,56 @@
       {
         "word": "Vamos a",
         "pos": "동사구",
-        "meaning": "우리는 ~할 예정이다",
-        "note": "ir a + 동사원형 (1인칭 복수)"
+        "meaning": {
+          "ko": "우리는 ~할 예정이다",
+          "en": "we are going to",
+          "es": "vamos a",
+          "ja": "私たちは〜する予定だ"
+        },
+        "note": {
+          "ko": "ir a + 동사원형 (1인칭 복수)",
+          "en": "ir a + infinitive (1st person plural)",
+          "es": "ir a + infinitivo (1.ª persona del plural)",
+          "ja": "ir a + 不定詞（1人称複数）"
+        }
       },
       {
         "word": "viajar",
         "pos": "동사원형",
-        "meaning": "여행하다",
+        "meaning": {
+          "ko": "여행하다",
+          "en": "to travel",
+          "es": "viajar",
+          "ja": "旅行する"
+        },
         "note": ""
       },
       {
         "word": "a España",
         "pos": "전치사구",
-        "meaning": "스페인으로",
+        "meaning": {
+          "ko": "스페인으로",
+          "en": "to Spain",
+          "es": "a España",
+          "ja": "スペインへ"
+        },
         "note": ""
       },
       {
         "word": "este verano",
         "pos": "명사구",
-        "meaning": "이번 여름",
-        "note": "el verano"
+        "meaning": {
+          "ko": "이번 여름",
+          "en": "this summer",
+          "es": "este verano",
+          "ja": "今年の夏"
+        },
+        "note": {
+          "ko": "el verano",
+          "en": "el verano",
+          "es": "el verano",
+          "ja": "el verano"
+        }
       }
     ],
     "verbs": [
@@ -2447,6 +4038,12 @@
     "category": "길 찾기·근접미래",
     "es": "Cruzar la calle y tomar la primera a la derecha.",
     "ko": "길을 건너서 첫 번째 골목(길)에서 오른쪽으로 도세요.",
+    "translations": {
+      "ko": "길을 건너서 첫 번째 골목(길)에서 오른쪽으로 도세요.",
+      "en": "Cross the street and take the first right.",
+      "es": "Cruzar la calle y tomar la primera a la derecha.",
+      "ja": "通りを渡って、最初の角を右に曲がってください。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s107.mp3",
       "male": "audio/es/male/s107.mp3"
@@ -2455,37 +4052,77 @@
       {
         "word": "Cruzar",
         "pos": "동사원형",
-        "meaning": "건너다",
+        "meaning": {
+          "ko": "건너다",
+          "en": "to cross",
+          "es": "cruzar",
+          "ja": "渡る"
+        },
         "note": ""
       },
       {
         "word": "la calle",
         "pos": "명사구",
-        "meaning": "거리, 길",
-        "note": "la calle"
+        "meaning": {
+          "ko": "거리, 길",
+          "en": "street, road",
+          "es": "calle",
+          "ja": "通り、道"
+        },
+        "note": {
+          "ko": "la calle",
+          "en": "la calle",
+          "es": "la calle",
+          "ja": "la calle"
+        }
       },
       {
         "word": "y",
         "pos": "접속사",
-        "meaning": "그리고",
+        "meaning": {
+          "ko": "그리고",
+          "en": "and",
+          "es": "y (conjunción)",
+          "ja": "そして、〜と"
+        },
         "note": ""
       },
       {
         "word": "tomar",
         "pos": "동사원형",
-        "meaning": "잡다, (길을) 들어서다",
+        "meaning": {
+          "ko": "잡다, (길을) 들어서다",
+          "en": "to take (a street/transport)",
+          "es": "coger, tomar",
+          "ja": "取る、（道に）入る"
+        },
         "note": ""
       },
       {
         "word": "la primera",
         "pos": "형용사/대명사",
-        "meaning": "첫 번째 (길)",
-        "note": "calle 생략"
+        "meaning": {
+          "ko": "첫 번째 (길)",
+          "en": "the first (street)",
+          "es": "la primera (calle)",
+          "ja": "最初の（道）"
+        },
+        "note": {
+          "ko": "calle 생략",
+          "en": "calle omitted",
+          "es": "Se omite calle",
+          "ja": "calleを省略"
+        }
       },
       {
         "word": "a la derecha",
         "pos": "전치사구",
-        "meaning": "오른쪽으로",
+        "meaning": {
+          "ko": "오른쪽으로",
+          "en": "to the right",
+          "es": "a la derecha",
+          "ja": "右へ"
+        },
         "note": ""
       }
     ],
@@ -2527,6 +4164,12 @@
     "category": "길 찾기·근접미래",
     "es": "Ellos van a ver una película el fin de semana.",
     "ko": "그들은 주말에 영화를 한 편 볼 예정이다.",
+    "translations": {
+      "ko": "그들은 주말에 영화를 한 편 볼 예정이다.",
+      "en": "They are going to watch a movie on the weekend.",
+      "es": "Ellos van a ver una película el fin de semana.",
+      "ja": "彼らは週末に映画を見る予定だ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s108.mp3",
       "male": "audio/es/male/s108.mp3"
@@ -2535,32 +4178,72 @@
       {
         "word": "Ellos",
         "pos": "인칭대명사",
-        "meaning": "그들은",
+        "meaning": {
+          "ko": "그들은",
+          "en": "they",
+          "es": "ellos, ellas",
+          "ja": "彼らは"
+        },
         "note": ""
       },
       {
         "word": "van a",
         "pos": "동사구",
-        "meaning": "~할 예정이다",
-        "note": "ir a + 동사원형 (3인칭 복수)"
+        "meaning": {
+          "ko": "~할 예정이다",
+          "en": "going to",
+          "es": "ir a (futuro próximo)",
+          "ja": "〜する予定だ"
+        },
+        "note": {
+          "ko": "ir a + 동사원형 (3인칭 복수)",
+          "en": "ir a + infinitive (3rd person plural)",
+          "es": "ir a + infinitivo (3.ª persona del plural)",
+          "ja": "ir a + 不定詞（3人称複数）"
+        }
       },
       {
         "word": "ver",
         "pos": "동사원형",
-        "meaning": "보다",
+        "meaning": {
+          "ko": "보다",
+          "en": "to see, watch",
+          "es": "ver",
+          "ja": "見る"
+        },
         "note": ""
       },
       {
         "word": "una película",
         "pos": "명사구",
-        "meaning": "영화 한 편",
-        "note": "la película"
+        "meaning": {
+          "ko": "영화 한 편",
+          "en": "a movie",
+          "es": "una película",
+          "ja": "映画1本"
+        },
+        "note": {
+          "ko": "la película",
+          "en": "la película",
+          "es": "la película",
+          "ja": "la película"
+        }
       },
       {
         "word": "el fin de semana",
         "pos": "명사구",
-        "meaning": "주말",
-        "note": "el fin de semana"
+        "meaning": {
+          "ko": "주말",
+          "en": "weekend",
+          "es": "fin de semana",
+          "ja": "週末"
+        },
+        "note": {
+          "ko": "el fin de semana",
+          "en": "el fin de semana",
+          "es": "el fin de semana",
+          "ja": "el fin de semana"
+        }
       }
     ],
     "verbs": [
@@ -2602,6 +4285,12 @@
     "category": "길 찾기·근접미래",
     "es": "¿Está lejos el museo de arte?",
     "ko": "미술관은 멀리 있나요?",
+    "translations": {
+      "ko": "미술관은 멀리 있나요?",
+      "en": "Is the art museum far away?",
+      "es": "¿Está lejos el museo de arte?",
+      "ja": "美術館は遠いですか？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s109.mp3",
       "male": "audio/es/male/s109.mp3"
@@ -2610,20 +4299,45 @@
       {
         "word": "¿Está...?",
         "pos": "동사",
-        "meaning": "있습니까?",
-        "note": "estar 3인칭 단수 현재"
+        "meaning": {
+          "ko": "있습니까?",
+          "en": "is there? / are there?",
+          "es": "¿hay? / ¿está?",
+          "ja": "ありますか／いますか？"
+        },
+        "note": {
+          "ko": "estar 3인칭 단수 현재",
+          "en": "3rd person singular present of estar",
+          "es": "3.ª persona del singular del presente de estar",
+          "ja": "estarの3人称単数現在"
+        }
       },
       {
         "word": "lejos",
         "pos": "부사",
-        "meaning": "멀리",
+        "meaning": {
+          "ko": "멀리",
+          "en": "far",
+          "es": "lejos",
+          "ja": "遠くに"
+        },
         "note": ""
       },
       {
         "word": "el museo de arte",
         "pos": "명사구",
-        "meaning": "미술관",
-        "note": "el museo, el arte"
+        "meaning": {
+          "ko": "미술관",
+          "en": "art museum",
+          "es": "museo (de arte)",
+          "ja": "美術館"
+        },
+        "note": {
+          "ko": "el museo, el arte",
+          "en": "el museo, el arte",
+          "es": "el museo, el arte",
+          "ja": "el museo, el arte"
+        }
       }
     ],
     "verbs": [
@@ -2651,6 +4365,12 @@
     "category": "길 찾기·근접미래",
     "es": "Voy a cocinar la cena para mis amigos.",
     "ko": "나는 친구들을 위해 저녁을 요리할 예정이다.",
+    "translations": {
+      "ko": "나는 친구들을 위해 저녁을 요리할 예정이다.",
+      "en": "I am going to cook dinner for my friends.",
+      "es": "Voy a cocinar la cena para mis amigos.",
+      "ja": "友達のために夕食を作るつもりだ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s110.mp3",
       "male": "audio/es/male/s110.mp3"
@@ -2659,26 +4379,61 @@
       {
         "word": "Voy a",
         "pos": "동사구",
-        "meaning": "~할 예정이다",
-        "note": "ir a + 동사원형 (1인칭 단수)"
+        "meaning": {
+          "ko": "~할 예정이다",
+          "en": "going to",
+          "es": "ir a (futuro próximo)",
+          "ja": "〜する予定だ"
+        },
+        "note": {
+          "ko": "ir a + 동사원형 (1인칭 단수)",
+          "en": "ir a + infinitive (1st person singular)",
+          "es": "ir a + infinitivo (1.ª persona del singular)",
+          "ja": "ir a + 不定詞（1人称単数）"
+        }
       },
       {
         "word": "cocinar",
         "pos": "동사원형",
-        "meaning": "요리하다",
+        "meaning": {
+          "ko": "요리하다",
+          "en": "to cook",
+          "es": "cocinar",
+          "ja": "料理する"
+        },
         "note": ""
       },
       {
         "word": "la cena",
         "pos": "명사구",
-        "meaning": "저녁 식사",
-        "note": "la cena"
+        "meaning": {
+          "ko": "저녁 식사",
+          "en": "dinner",
+          "es": "cena",
+          "ja": "夕食"
+        },
+        "note": {
+          "ko": "la cena",
+          "en": "la cena",
+          "es": "la cena",
+          "ja": "la cena"
+        }
       },
       {
         "word": "para mis amigos",
         "pos": "전치사구",
-        "meaning": "내 친구들을 위해",
-        "note": "mis = 나의 (복수)"
+        "meaning": {
+          "ko": "내 친구들을 위해",
+          "en": "for my friends",
+          "es": "para mis amigos",
+          "ja": "私の友達のために"
+        },
+        "note": {
+          "ko": "mis = 나의 (복수)",
+          "en": "mis = my (plural)",
+          "es": "mis = posesivo de 1.ª persona plural",
+          "ja": "mis＝私の（複数）"
+        }
       }
     ],
     "verbs": [
@@ -2720,6 +4475,12 @@
     "category": "길 찾기·근접미래",
     "es": "¿A qué hora vas a llegar a casa?",
     "ko": "너는 몇 시에 집에 도착할 예정이니?",
+    "translations": {
+      "ko": "너는 몇 시에 집에 도착할 예정이니?",
+      "en": "What time are you going to get home?",
+      "es": "¿A qué hora vas a llegar a casa?",
+      "ja": "何時に家に着く予定？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s111.mp3",
       "male": "audio/es/male/s111.mp3"
@@ -2728,20 +4489,45 @@
       {
         "word": "¿A qué hora...?",
         "pos": "의문구",
-        "meaning": "몇 시에",
+        "meaning": {
+          "ko": "몇 시에",
+          "en": "at what time",
+          "es": "a qué hora",
+          "ja": "何時に"
+        },
         "note": ""
       },
       {
         "word": "vas a",
         "pos": "동사구",
-        "meaning": "너는 ~할 예정이니?",
-        "note": "ir a + 동사원형 (2인칭 단수)"
+        "meaning": {
+          "ko": "너는 ~할 예정이니?",
+          "en": "are you going to?",
+          "es": "¿vas a?",
+          "ja": "君は〜する予定？"
+        },
+        "note": {
+          "ko": "ir a + 동사원형 (2인칭 단수)",
+          "en": "ir a + infinitive (2nd person singular)",
+          "es": "ir a + infinitivo (2.ª persona del singular)",
+          "ja": "ir a + 不定詞（2人称単数）"
+        }
       },
       {
         "word": "llegar a casa",
         "pos": "동사구",
-        "meaning": "집에 도착하다",
-        "note": "la casa"
+        "meaning": {
+          "ko": "집에 도착하다",
+          "en": "to arrive home",
+          "es": "llegar a casa",
+          "ja": "家に着く"
+        },
+        "note": {
+          "ko": "la casa",
+          "en": "la casa",
+          "es": "la casa",
+          "ja": "la casa"
+        }
       }
     ],
     "verbs": [
@@ -2783,6 +4569,12 @@
     "category": "길 찾기·근접미래",
     "es": "Tienes que girar a la izquierda en la esquina.",
     "ko": "너는 모퉁이에서 왼쪽으로 돌아야 해.",
+    "translations": {
+      "ko": "너는 모퉁이에서 왼쪽으로 돌아야 해.",
+      "en": "You have to turn left at the corner.",
+      "es": "Tienes que girar a la izquierda en la esquina.",
+      "ja": "角を左に曲がらないといけないよ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s112.mp3",
       "male": "audio/es/male/s112.mp3"
@@ -2791,26 +4583,56 @@
       {
         "word": "Tienes que",
         "pos": "동사구",
-        "meaning": "너는 ~해야만 한다",
-        "note": "tener que + 동사원형 (의무 표현)"
+        "meaning": {
+          "ko": "너는 ~해야만 한다",
+          "en": "you have to / must",
+          "es": "tienes que",
+          "ja": "君は〜しなければならない"
+        },
+        "note": {
+          "ko": "tener que + 동사원형 (의무 표현)",
+          "en": "tener que + infinitive (obligation)",
+          "es": "tener que + infinitivo (obligación)",
+          "ja": "tener que + 不定詞（義務表現）"
+        }
       },
       {
         "word": "girar",
         "pos": "동사원형",
-        "meaning": "회전하다, 돌다",
+        "meaning": {
+          "ko": "회전하다, 돌다",
+          "en": "to turn",
+          "es": "girar, doblar",
+          "ja": "回る、曲がる"
+        },
         "note": ""
       },
       {
         "word": "a la izquierda",
         "pos": "전치사구",
-        "meaning": "왼쪽으로",
+        "meaning": {
+          "ko": "왼쪽으로",
+          "en": "to the left",
+          "es": "a la izquierda",
+          "ja": "左へ"
+        },
         "note": ""
       },
       {
         "word": "en la esquina",
         "pos": "전치사구",
-        "meaning": "길모퉁이에서",
-        "note": "la esquina"
+        "meaning": {
+          "ko": "길모퉁이에서",
+          "en": "at the corner",
+          "es": "en la esquina",
+          "ja": "街角で"
+        },
+        "note": {
+          "ko": "la esquina",
+          "en": "la esquina",
+          "es": "la esquina",
+          "ja": "la esquina"
+        }
       }
     ],
     "verbs": [
@@ -2852,6 +4674,12 @@
     "category": "길 찾기·근접미래",
     "es": "¿Qué vas a hacer el próximo domingo?",
     "ko": "너는 다음 주 일요일에 무엇을 할 예정이니?",
+    "translations": {
+      "ko": "너는 다음 주 일요일에 무엇을 할 예정이니?",
+      "en": "What are you going to do next Sunday?",
+      "es": "¿Qué vas a hacer el próximo domingo?",
+      "ja": "次の日曜日には何をする予定？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s113.mp3",
       "male": "audio/es/male/s113.mp3"
@@ -2860,26 +4688,56 @@
       {
         "word": "¿Qué...?",
         "pos": "의문사",
-        "meaning": "무엇",
+        "meaning": {
+          "ko": "무엇",
+          "en": "what",
+          "es": "qué",
+          "ja": "何"
+        },
         "note": ""
       },
       {
         "word": "vas a",
         "pos": "동사구",
-        "meaning": "너는 ~할 예정이니?",
-        "note": "ir a + 동사원형 (2인칭 단수)"
+        "meaning": {
+          "ko": "너는 ~할 예정이니?",
+          "en": "are you going to?",
+          "es": "¿vas a?",
+          "ja": "君は〜する予定？"
+        },
+        "note": {
+          "ko": "ir a + 동사원형 (2인칭 단수)",
+          "en": "ir a + infinitive (2nd person singular)",
+          "es": "ir a + infinitivo (2.ª persona del singular)",
+          "ja": "ir a + 不定詞（2人称単数）"
+        }
       },
       {
         "word": "hacer",
         "pos": "동사원형",
-        "meaning": "하다",
+        "meaning": {
+          "ko": "하다",
+          "en": "to do, make",
+          "es": "hacer",
+          "ja": "する、作る"
+        },
         "note": ""
       },
       {
         "word": "el próximo domingo",
         "pos": "명사구",
-        "meaning": "다음 주 일요일",
-        "note": "el domingo"
+        "meaning": {
+          "ko": "다음 주 일요일",
+          "en": "next Sunday",
+          "es": "el próximo domingo",
+          "ja": "来週の日曜日"
+        },
+        "note": {
+          "ko": "el domingo",
+          "en": "el domingo",
+          "es": "el domingo",
+          "ja": "el domingo"
+        }
       }
     ],
     "verbs": [
@@ -2921,6 +4779,12 @@
     "category": "길 찾기·근접미래",
     "es": "La farmacia está justo al lado del banco.",
     "ko": "약국은 은행 바로 옆에 있다.",
+    "translations": {
+      "ko": "약국은 은행 바로 옆에 있다.",
+      "en": "The pharmacy is right next to the bank.",
+      "es": "La farmacia está justo al lado del banco.",
+      "ja": "薬局は銀行のすぐ隣にある。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s114.mp3",
       "male": "audio/es/male/s114.mp3"
@@ -2929,26 +4793,61 @@
       {
         "word": "La farmacia",
         "pos": "명사구",
-        "meaning": "약국",
-        "note": "la farmacia"
+        "meaning": {
+          "ko": "약국",
+          "en": "pharmacy",
+          "es": "farmacia",
+          "ja": "薬局"
+        },
+        "note": {
+          "ko": "la farmacia",
+          "en": "la farmacia",
+          "es": "la farmacia",
+          "ja": "la farmacia"
+        }
       },
       {
         "word": "está",
         "pos": "동사",
-        "meaning": "있다",
-        "note": "estar 3인칭 단수 현재"
+        "meaning": {
+          "ko": "있다",
+          "en": "to be (located) / exist",
+          "es": "estar / haber",
+          "ja": "ある、いる"
+        },
+        "note": {
+          "ko": "estar 3인칭 단수 현재",
+          "en": "3rd person singular present of estar",
+          "es": "3.ª persona del singular del presente de estar",
+          "ja": "estarの3人称単数現在"
+        }
       },
       {
         "word": "justo",
         "pos": "부사",
-        "meaning": "바로, 딱",
+        "meaning": {
+          "ko": "바로, 딱",
+          "en": "right, just",
+          "es": "justo",
+          "ja": "ちょうど、すぐ"
+        },
         "note": ""
       },
       {
         "word": "al lado del banco",
         "pos": "전치사구",
-        "meaning": "은행 옆에",
-        "note": "al lado de + el = del"
+        "meaning": {
+          "ko": "은행 옆에",
+          "en": "next to the bank",
+          "es": "al lado del banco",
+          "ja": "銀行の隣に"
+        },
+        "note": {
+          "ko": "al lado de + el = del",
+          "en": "al lado de + el = del",
+          "es": "al lado de + el = del",
+          "ja": "al lado de + el = del"
+        }
       }
     ],
     "verbs": [
@@ -2976,6 +4875,12 @@
     "category": "길 찾기·근접미래",
     "es": "Voy a tomar el metro para ir al centro.",
     "ko": "나는 시내에 가기 위해 지하철을 탈 예정이다.",
+    "translations": {
+      "ko": "나는 시내에 가기 위해 지하철을 탈 예정이다.",
+      "en": "I am going to take the subway to go downtown.",
+      "es": "Voy a tomar el metro para ir al centro.",
+      "ja": "街の中心部へ行くのに地下鉄に乗るつもりだ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s115.mp3",
       "male": "audio/es/male/s115.mp3"
@@ -2984,26 +4889,66 @@
       {
         "word": "Voy a",
         "pos": "동사구",
-        "meaning": "나는 ~할 예정이다",
-        "note": "ir a + 동사원형 (1인칭 단수)"
+        "meaning": {
+          "ko": "나는 ~할 예정이다",
+          "en": "I am going to",
+          "es": "voy a",
+          "ja": "私は〜する予定だ"
+        },
+        "note": {
+          "ko": "ir a + 동사원형 (1인칭 단수)",
+          "en": "ir a + infinitive (1st person singular)",
+          "es": "ir a + infinitivo (1.ª persona del singular)",
+          "ja": "ir a + 不定詞（1人称単数）"
+        }
       },
       {
         "word": "tomar el metro",
         "pos": "동사구",
-        "meaning": "지하철을 타다",
-        "note": "el metro"
+        "meaning": {
+          "ko": "지하철을 타다",
+          "en": "to take the subway",
+          "es": "tomar / coger el metro",
+          "ja": "地下鉄に乗る"
+        },
+        "note": {
+          "ko": "el metro",
+          "en": "el metro",
+          "es": "el metro",
+          "ja": "el metro"
+        }
       },
       {
         "word": "para",
         "pos": "전치사",
-        "meaning": "~하기 위해",
-        "note": "목적"
+        "meaning": {
+          "ko": "~하기 위해",
+          "en": "in order to",
+          "es": "para",
+          "ja": "〜するために"
+        },
+        "note": {
+          "ko": "목적",
+          "en": "Purpose",
+          "es": "Finalidad",
+          "ja": "目的"
+        }
       },
       {
         "word": "ir al centro",
         "pos": "동사구",
-        "meaning": "시내에 가다",
-        "note": "al = a + el, el centro"
+        "meaning": {
+          "ko": "시내에 가다",
+          "en": "to go downtown",
+          "es": "ir al centro",
+          "ja": "市内に行く"
+        },
+        "note": {
+          "ko": "al = a + el, el centro",
+          "en": "al = a + el, el centro",
+          "es": "al = a + el, el centro",
+          "ja": "al = a + el、el centro"
+        }
       }
     ],
     "verbs": [
@@ -3045,6 +4990,12 @@
     "category": "길 찾기·근접미래",
     "es": "Mi madre va a preparar un pastel de chocolate.",
     "ko": "나의 어머니는 초콜릿 케이크를 만드실(준비하실) 예정이다.",
+    "translations": {
+      "ko": "나의 어머니는 초콜릿 케이크를 만드실(준비하실) 예정이다.",
+      "en": "My mother is going to make a chocolate cake.",
+      "es": "Mi madre va a preparar un pastel de chocolate.",
+      "ja": "母がチョコレートケーキを作る予定だ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s116.mp3",
       "male": "audio/es/male/s116.mp3"
@@ -3053,26 +5004,61 @@
       {
         "word": "Mi madre",
         "pos": "명사구",
-        "meaning": "나의 어머니",
-        "note": "la madre"
+        "meaning": {
+          "ko": "나의 어머니",
+          "en": "my mother",
+          "es": "mi madre",
+          "ja": "私の母"
+        },
+        "note": {
+          "ko": "la madre",
+          "en": "la madre",
+          "es": "la madre",
+          "ja": "la madre"
+        }
       },
       {
         "word": "va a",
         "pos": "동사구",
-        "meaning": "~할 예정이다",
-        "note": "ir a + 동사원형 (3인칭 단수)"
+        "meaning": {
+          "ko": "~할 예정이다",
+          "en": "going to",
+          "es": "ir a (futuro próximo)",
+          "ja": "〜する予定だ"
+        },
+        "note": {
+          "ko": "ir a + 동사원형 (3인칭 단수)",
+          "en": "ir a + infinitive (3rd person singular)",
+          "es": "ir a + infinitivo (3.ª persona del singular)",
+          "ja": "ir a + 不定詞（3人称単数）"
+        }
       },
       {
         "word": "preparar",
         "pos": "동사원형",
-        "meaning": "준비하다, 요리하다",
+        "meaning": {
+          "ko": "준비하다, 요리하다",
+          "en": "to prepare, cook",
+          "es": "preparar",
+          "ja": "準備する、料理する"
+        },
         "note": ""
       },
       {
         "word": "un pastel de chocolate",
         "pos": "명사구",
-        "meaning": "초콜릿 케이크",
-        "note": "el pastel, el chocolate"
+        "meaning": {
+          "ko": "초콜릿 케이크",
+          "en": "chocolate cake",
+          "es": "tarta / pastel de chocolate",
+          "ja": "チョコレートケーキ"
+        },
+        "note": {
+          "ko": "el pastel, el chocolate",
+          "en": "el pastel, el chocolate",
+          "es": "el pastel, el chocolate",
+          "ja": "el pastel, el chocolate"
+        }
       }
     ],
     "verbs": [
@@ -3114,6 +5100,12 @@
     "category": "길 찾기·근접미래",
     "es": "¿Dónde vas a pasar las vacaciones?",
     "ko": "너는 휴가를 어디에서 보낼 예정이니?",
+    "translations": {
+      "ko": "너는 휴가를 어디에서 보낼 예정이니?",
+      "en": "Where are you going to spend your vacation?",
+      "es": "¿Dónde vas a pasar las vacaciones?",
+      "ja": "休暇はどこで過ごす予定？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s117.mp3",
       "male": "audio/es/male/s117.mp3"
@@ -3122,26 +5114,56 @@
       {
         "word": "¿Dónde...?",
         "pos": "의문사",
-        "meaning": "어디에서",
+        "meaning": {
+          "ko": "어디에서",
+          "en": "where",
+          "es": "dónde, en qué lugar",
+          "ja": "どこで"
+        },
         "note": ""
       },
       {
         "word": "vas a",
         "pos": "동사구",
-        "meaning": "너는 ~할 예정이니?",
-        "note": "ir a + 동사원형 (2인칭 단수)"
+        "meaning": {
+          "ko": "너는 ~할 예정이니?",
+          "en": "are you going to?",
+          "es": "¿vas a?",
+          "ja": "君は〜する予定？"
+        },
+        "note": {
+          "ko": "ir a + 동사원형 (2인칭 단수)",
+          "en": "ir a + infinitive (2nd person singular)",
+          "es": "ir a + infinitivo (2.ª persona del singular)",
+          "ja": "ir a + 不定詞（2人称単数）"
+        }
       },
       {
         "word": "pasar",
         "pos": "동사원형",
-        "meaning": "보내다, 지내다",
+        "meaning": {
+          "ko": "보내다, 지내다",
+          "en": "to spend (time)",
+          "es": "pasar",
+          "ja": "過ごす"
+        },
         "note": ""
       },
       {
         "word": "las vacaciones",
         "pos": "명사구",
-        "meaning": "휴가",
-        "note": "항상 복수 형태로 쓰임"
+        "meaning": {
+          "ko": "휴가",
+          "en": "vacation, holidays",
+          "es": "vacaciones",
+          "ja": "休暇、休み"
+        },
+        "note": {
+          "ko": "항상 복수 형태로 쓰임",
+          "en": "Always used in the plural form",
+          "es": "Se usa siempre en plural",
+          "ja": "常に複数形で使われる"
+        }
       }
     ],
     "verbs": [
@@ -3183,6 +5205,12 @@
     "category": "길 찾기·근접미래",
     "es": "Para ir al aeropuerto, es mejor coger un taxi.",
     "ko": "공항에 가려면 택시를 타는 것이 더 좋다.",
+    "translations": {
+      "ko": "공항에 가려면 택시를 타는 것이 더 좋다.",
+      "en": "To go to the airport, it is better to take a taxi.",
+      "es": "Para ir al aeropuerto, es mejor coger un taxi.",
+      "ja": "空港に行くには、タクシーに乗るほうがいい。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s118.mp3",
       "male": "audio/es/male/s118.mp3"
@@ -3191,20 +5219,50 @@
       {
         "word": "Para ir al aeropuerto",
         "pos": "전치사구",
-        "meaning": "공항에 가기 위해",
-        "note": "al = a + el, el aeropuerto"
+        "meaning": {
+          "ko": "공항에 가기 위해",
+          "en": "to go to the airport",
+          "es": "para ir al aeropuerto",
+          "ja": "空港へ行くために"
+        },
+        "note": {
+          "ko": "al = a + el, el aeropuerto",
+          "en": "al = a + el, el aeropuerto",
+          "es": "al = a + el, el aeropuerto",
+          "ja": "al = a + el、el aeropuerto"
+        }
       },
       {
         "word": "es mejor",
         "pos": "동사구",
-        "meaning": "더 좋다",
-        "note": "ser 3인칭 단수 현재 + mejor"
+        "meaning": {
+          "ko": "더 좋다",
+          "en": "is better",
+          "es": "es mejor",
+          "ja": "より良い"
+        },
+        "note": {
+          "ko": "ser 3인칭 단수 현재 + mejor",
+          "en": "3rd person singular present of ser + mejor",
+          "es": "3.ª persona del singular del presente de ser + mejor",
+          "ja": "serの3人称単数現在 + mejor"
+        }
       },
       {
         "word": "coger un taxi",
         "pos": "동사구",
-        "meaning": "택시를 타다",
-        "note": "el taxi"
+        "meaning": {
+          "ko": "택시를 타다",
+          "en": "to take a taxi",
+          "es": "tomar / coger un taxi",
+          "ja": "タクシーに乗る"
+        },
+        "note": {
+          "ko": "el taxi",
+          "en": "el taxi",
+          "es": "el taxi",
+          "ja": "el taxi"
+        }
       }
     ],
     "verbs": [
@@ -3260,6 +5318,12 @@
     "category": "길 찾기·근접미래",
     "es": "Vamos a comprar las entradas por internet.",
     "ko": "우리는 인터넷으로 티켓을 구매할 예정이다.",
+    "translations": {
+      "ko": "우리는 인터넷으로 티켓을 구매할 예정이다.",
+      "en": "We are going to buy the tickets online.",
+      "es": "Vamos a comprar las entradas por internet.",
+      "ja": "私たちはインターネットでチケットを買う予定だ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s119.mp3",
       "male": "audio/es/male/s119.mp3"
@@ -3268,25 +5332,55 @@
       {
         "word": "Vamos a",
         "pos": "동사구",
-        "meaning": "우리는 ~할 예정이다",
-        "note": "ir a + 동사원형 (1인칭 복수)"
+        "meaning": {
+          "ko": "우리는 ~할 예정이다",
+          "en": "we are going to",
+          "es": "vamos a",
+          "ja": "私たちは〜する予定だ"
+        },
+        "note": {
+          "ko": "ir a + 동사원형 (1인칭 복수)",
+          "en": "ir a + infinitive (1st person plural)",
+          "es": "ir a + infinitivo (1.ª persona del plural)",
+          "ja": "ir a + 不定詞（1人称複数）"
+        }
       },
       {
         "word": "comprar",
         "pos": "동사원형",
-        "meaning": "사다, 구매하다",
+        "meaning": {
+          "ko": "사다, 구매하다",
+          "en": "to buy",
+          "es": "comprar",
+          "ja": "買う、購入する"
+        },
         "note": ""
       },
       {
         "word": "las entradas",
         "pos": "명사구",
-        "meaning": "입장권들, 티켓들",
-        "note": "la entrada의 복수형"
+        "meaning": {
+          "ko": "입장권들, 티켓들",
+          "en": "tickets",
+          "es": "entradas, boletos",
+          "ja": "入場券、チケット（複数）"
+        },
+        "note": {
+          "ko": "la entrada의 복수형",
+          "en": "Plural of la entrada",
+          "es": "Plural de la entrada",
+          "ja": "la entradaの複数形"
+        }
       },
       {
         "word": "por internet",
         "pos": "전치사구",
-        "meaning": "인터넷으로",
+        "meaning": {
+          "ko": "인터넷으로",
+          "en": "online, via internet",
+          "es": "por internet",
+          "ja": "インターネットで"
+        },
         "note": ""
       }
     ],
@@ -3329,6 +5423,12 @@
     "category": "길 찾기·근접미래",
     "es": "¿La cafetería está cerca o lejos?",
     "ko": "카페는 가깝나요, 아니면 먼가요?",
+    "translations": {
+      "ko": "카페는 가깝나요, 아니면 먼가요?",
+      "en": "Is the café near or far?",
+      "es": "¿La cafetería está cerca o lejos?",
+      "ja": "カフェは近いですか、それとも遠いですか？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s120.mp3",
       "male": "audio/es/male/s120.mp3"
@@ -3337,31 +5437,66 @@
       {
         "word": "La cafetería",
         "pos": "명사구",
-        "meaning": "카페, 찻집",
-        "note": "la cafetería"
+        "meaning": {
+          "ko": "카페, 찻집",
+          "en": "café, coffee shop",
+          "es": "cafetería",
+          "ja": "カフェ、喫茶店"
+        },
+        "note": {
+          "ko": "la cafetería",
+          "en": "la cafetería",
+          "es": "la cafetería",
+          "ja": "la cafetería"
+        }
       },
       {
         "word": "está",
         "pos": "동사",
-        "meaning": "있다/상태이다",
-        "note": "estar 3인칭 단수 현재"
+        "meaning": {
+          "ko": "있다/상태이다",
+          "en": "to be (state/location)",
+          "es": "estar",
+          "ja": "いる／ある／〜の状態だ"
+        },
+        "note": {
+          "ko": "estar 3인칭 단수 현재",
+          "en": "3rd person singular present of estar",
+          "es": "3.ª persona del singular del presente de estar",
+          "ja": "estarの3人称単数現在"
+        }
       },
       {
         "word": "cerca",
         "pos": "부사",
-        "meaning": "가까이",
+        "meaning": {
+          "ko": "가까이",
+          "en": "near, close",
+          "es": "cerca",
+          "ja": "近くに"
+        },
         "note": ""
       },
       {
         "word": "o",
         "pos": "접속사",
-        "meaning": "또는, 아니면",
+        "meaning": {
+          "ko": "또는, 아니면",
+          "en": "or",
+          "es": "o",
+          "ja": "または、あるいは"
+        },
         "note": ""
       },
       {
         "word": "lejos",
         "pos": "부사",
-        "meaning": "멀리",
+        "meaning": {
+          "ko": "멀리",
+          "en": "far",
+          "es": "lejos",
+          "ja": "遠くに"
+        },
         "note": ""
       }
     ],
@@ -3390,6 +5525,12 @@
     "category": "길 찾기·근접미래",
     "es": "Voy a llamar a mi madre esta tarde.",
     "ko": "나는 오늘 오후에 어머니께 전화할 예정이다.",
+    "translations": {
+      "ko": "나는 오늘 오후에 어머니께 전화할 예정이다.",
+      "en": "I am going to call my mother this afternoon.",
+      "es": "Voy a llamar a mi madre esta tarde.",
+      "ja": "今日の午後、母に電話するつもりだ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s121.mp3",
       "male": "audio/es/male/s121.mp3"
@@ -3398,20 +5539,50 @@
       {
         "word": "Voy a",
         "pos": "동사구",
-        "meaning": "나는 ~할 예정이다",
-        "note": "ir a + 동사원형 (1인칭 단수)"
+        "meaning": {
+          "ko": "나는 ~할 예정이다",
+          "en": "I am going to",
+          "es": "voy a",
+          "ja": "私は〜する予定だ"
+        },
+        "note": {
+          "ko": "ir a + 동사원형 (1인칭 단수)",
+          "en": "ir a + infinitive (1st person singular)",
+          "es": "ir a + infinitivo (1.ª persona del singular)",
+          "ja": "ir a + 不定詞（1人称単数）"
+        }
       },
       {
         "word": "llamar a mi madre",
         "pos": "동사구",
-        "meaning": "어머니께 전화하다",
-        "note": "사람 목적어 앞 전치사 a"
+        "meaning": {
+          "ko": "어머니께 전화하다",
+          "en": "to call one's mother",
+          "es": "llamar a mamá / madre",
+          "ja": "母に電話する"
+        },
+        "note": {
+          "ko": "사람 목적어 앞 전치사 a",
+          "en": "Personal a before a human direct object",
+          "es": "Preposición a delante de objeto directo de persona",
+          "ja": "人を表す目的語の前の前置詞a"
+        }
       },
       {
         "word": "esta tarde",
         "pos": "명사구",
-        "meaning": "오늘 오후",
-        "note": "la tarde"
+        "meaning": {
+          "ko": "오늘 오후",
+          "en": "this afternoon",
+          "es": "esta tarde",
+          "ja": "今日の午後"
+        },
+        "note": {
+          "ko": "la tarde",
+          "en": "la tarde",
+          "es": "la tarde",
+          "ja": "la tarde"
+        }
       }
     ],
     "verbs": [
@@ -3453,6 +5624,12 @@
     "category": "길 찾기·근접미래",
     "es": "El autobús va a llegar en cinco minutos.",
     "ko": "버스가 5분 뒤에 도착할 예정이다.",
+    "translations": {
+      "ko": "버스가 5분 뒤에 도착할 예정이다.",
+      "en": "The bus is going to arrive in five minutes.",
+      "es": "El autobús va a llegar en cinco minutos.",
+      "ja": "バスは5分後に到着する予定だ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s122.mp3",
       "male": "audio/es/male/s122.mp3"
@@ -3461,26 +5638,61 @@
       {
         "word": "El autobús",
         "pos": "명사구",
-        "meaning": "버스",
-        "note": "el autobús"
+        "meaning": {
+          "ko": "버스",
+          "en": "bus",
+          "es": "autobús",
+          "ja": "バス"
+        },
+        "note": {
+          "ko": "el autobús",
+          "en": "el autobús",
+          "es": "el autobús",
+          "ja": "el autobús"
+        }
       },
       {
         "word": "va a",
         "pos": "동사구",
-        "meaning": "~할 예정이다",
-        "note": "ir a + 동사원형 (3인칭 단수)"
+        "meaning": {
+          "ko": "~할 예정이다",
+          "en": "going to",
+          "es": "ir a (futuro próximo)",
+          "ja": "〜する予定だ"
+        },
+        "note": {
+          "ko": "ir a + 동사원형 (3인칭 단수)",
+          "en": "ir a + infinitive (3rd person singular)",
+          "es": "ir a + infinitivo (3.ª persona del singular)",
+          "ja": "ir a + 不定詞（3人称単数）"
+        }
       },
       {
         "word": "llegar",
         "pos": "동사원형",
-        "meaning": "도착하다",
+        "meaning": {
+          "ko": "도착하다",
+          "en": "to arrive",
+          "es": "llegar",
+          "ja": "到着する"
+        },
         "note": ""
       },
       {
         "word": "en cinco minutos",
         "pos": "전치사구",
-        "meaning": "5분 뒤에",
-        "note": "el minuto의 복수형"
+        "meaning": {
+          "ko": "5분 뒤에",
+          "en": "in 5 minutes",
+          "es": "en cinco minutos",
+          "ja": "5分後に"
+        },
+        "note": {
+          "ko": "el minuto의 복수형",
+          "en": "Plural of el minuto",
+          "es": "Plural de el minuto",
+          "ja": "el minutoの複数形"
+        }
       }
     ],
     "verbs": [
@@ -3522,6 +5734,12 @@
     "category": "길 찾기·근접미래",
     "es": "¿Vais a jugar al fútbol el sábado?",
     "ko": "너희는 토요일에 축구를 할 예정이니?",
+    "translations": {
+      "ko": "너희는 토요일에 축구를 할 예정이니?",
+      "en": "Are you all going to play soccer on Saturday?",
+      "es": "¿Vais a jugar al fútbol el sábado?",
+      "ja": "君たちは土曜日にサッカーをする予定？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s123.mp3",
       "male": "audio/es/male/s123.mp3"
@@ -3530,20 +5748,50 @@
       {
         "word": "¿Vais a...?",
         "pos": "동사구",
-        "meaning": "너희는 ~할 예정이니?",
-        "note": "ir a + 동사원형 (2인칭 복수)"
+        "meaning": {
+          "ko": "너희는 ~할 예정이니?",
+          "en": "are you (pl.) going to?",
+          "es": "¿vais a?",
+          "ja": "君たちは〜する予定？"
+        },
+        "note": {
+          "ko": "ir a + 동사원형 (2인칭 복수)",
+          "en": "ir a + infinitive (2nd person plural)",
+          "es": "ir a + infinitivo (2.ª persona del plural)",
+          "ja": "ir a + 不定詞（2人称複数）"
+        }
       },
       {
         "word": "jugar al fútbol",
         "pos": "동사구",
-        "meaning": "축구를 하다",
-        "note": "jugar a + el = al, el fútbol"
+        "meaning": {
+          "ko": "축구를 하다",
+          "en": "to play soccer",
+          "es": "jugar al fútbol",
+          "ja": "サッカーをする"
+        },
+        "note": {
+          "ko": "jugar a + el = al, el fútbol",
+          "en": "jugar a + el = al, el fútbol",
+          "es": "jugar a + el = al, el fútbol",
+          "ja": "jugar a + el = al、el fútbol"
+        }
       },
       {
         "word": "el sábado",
         "pos": "명사구",
-        "meaning": "토요일에",
-        "note": "el sábado"
+        "meaning": {
+          "ko": "토요일에",
+          "en": "on Saturday",
+          "es": "el sábado",
+          "ja": "土曜日に"
+        },
+        "note": {
+          "ko": "el sábado",
+          "en": "el sábado",
+          "es": "el sábado",
+          "ja": "el sábado"
+        }
       }
     ],
     "verbs": [
@@ -3585,6 +5833,12 @@
     "category": "길 찾기·근접미래",
     "es": "Mi hermano va a empezar la universidad este año.",
     "ko": "내 남동생(형)은 올해 대학 생활을 시작할 예정이다.",
+    "translations": {
+      "ko": "내 남동생(형)은 올해 대학 생활을 시작할 예정이다.",
+      "en": "My brother is going to start university this year.",
+      "es": "Mi hermano va a empezar la universidad este año.",
+      "ja": "弟（兄）は今年大学に通い始める予定だ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s124.mp3",
       "male": "audio/es/male/s124.mp3"
@@ -3593,32 +5847,77 @@
       {
         "word": "Mi hermano",
         "pos": "명사구",
-        "meaning": "내 형제",
-        "note": "el hermano"
+        "meaning": {
+          "ko": "내 형제",
+          "en": "my brother/sibling",
+          "es": "mi hermano",
+          "ja": "私の兄弟"
+        },
+        "note": {
+          "ko": "el hermano",
+          "en": "el hermano",
+          "es": "el hermano",
+          "ja": "el hermano"
+        }
       },
       {
         "word": "va a",
         "pos": "동사구",
-        "meaning": "~할 예정이다",
-        "note": "ir a + 동사원형 (3인칭 단수)"
+        "meaning": {
+          "ko": "~할 예정이다",
+          "en": "going to",
+          "es": "ir a (futuro próximo)",
+          "ja": "〜する予定だ"
+        },
+        "note": {
+          "ko": "ir a + 동사원형 (3인칭 단수)",
+          "en": "ir a + infinitive (3rd person singular)",
+          "es": "ir a + infinitivo (3.ª persona del singular)",
+          "ja": "ir a + 不定詞（3人称単数）"
+        }
       },
       {
         "word": "empezar",
         "pos": "동사원형",
-        "meaning": "시작하다",
+        "meaning": {
+          "ko": "시작하다",
+          "en": "to start, begin",
+          "es": "empezar, comenzar",
+          "ja": "始める"
+        },
         "note": ""
       },
       {
         "word": "la universidad",
         "pos": "명사구",
-        "meaning": "대학교",
-        "note": "la universidad"
+        "meaning": {
+          "ko": "대학교",
+          "en": "university",
+          "es": "universidad",
+          "ja": "大学"
+        },
+        "note": {
+          "ko": "la universidad",
+          "en": "la universidad",
+          "es": "la universidad",
+          "ja": "la universidad"
+        }
       },
       {
         "word": "este año",
         "pos": "명사구",
-        "meaning": "올해",
-        "note": "el año"
+        "meaning": {
+          "ko": "올해",
+          "en": "this year",
+          "es": "este año",
+          "ja": "今年"
+        },
+        "note": {
+          "ko": "el año",
+          "en": "el año",
+          "es": "el año",
+          "ja": "el año"
+        }
       }
     ],
     "verbs": [
@@ -3660,6 +5959,12 @@
     "category": "길 찾기·근접미래",
     "es": "¿Vas a ir a la fiesta de cumpleaños de María?",
     "ko": "너는 마리아의 생일 파티에 갈 예정이니?",
+    "translations": {
+      "ko": "너는 마리아의 생일 파티에 갈 예정이니?",
+      "en": "Are you going to go to María's birthday party?",
+      "es": "¿Vas a ir a la fiesta de cumpleaños de María?",
+      "ja": "マリアの誕生日パーティーに行く予定？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s125.mp3",
       "male": "audio/es/male/s125.mp3"
@@ -3668,25 +5973,55 @@
       {
         "word": "¿Vas a...?",
         "pos": "동사구",
-        "meaning": "너는 ~할 예정이니?",
-        "note": "ir a + 동사원형 (2인칭 단수)"
+        "meaning": {
+          "ko": "너는 ~할 예정이니?",
+          "en": "are you going to?",
+          "es": "¿vas a?",
+          "ja": "君は〜する予定？"
+        },
+        "note": {
+          "ko": "ir a + 동사원형 (2인칭 단수)",
+          "en": "ir a + infinitive (2nd person singular)",
+          "es": "ir a + infinitivo (2.ª persona del singular)",
+          "ja": "ir a + 不定詞（2人称単数）"
+        }
       },
       {
         "word": "ir a",
         "pos": "동사구",
-        "meaning": "~에 가다",
+        "meaning": {
+          "ko": "~에 가다",
+          "en": "to go to",
+          "es": "ir a",
+          "ja": "〜へ行く"
+        },
         "note": ""
       },
       {
         "word": "la fiesta de cumpleaños",
         "pos": "명사구",
-        "meaning": "생일 파티",
-        "note": "la fiesta, el cumpleaños"
+        "meaning": {
+          "ko": "생일 파티",
+          "en": "birthday party",
+          "es": "fiesta de cumpleaños",
+          "ja": "誕生日パーティー"
+        },
+        "note": {
+          "ko": "la fiesta, el cumpleaños",
+          "en": "la fiesta, el cumpleaños",
+          "es": "la fiesta, el cumpleaños",
+          "ja": "la fiesta, el cumpleaños"
+        }
       },
       {
         "word": "de María",
         "pos": "전치사구",
-        "meaning": "마리아의",
+        "meaning": {
+          "ko": "마리아의",
+          "en": "Maria's",
+          "es": "de María",
+          "ja": "マリアの"
+        },
         "note": ""
       }
     ],

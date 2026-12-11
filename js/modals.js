@@ -1,5 +1,6 @@
-// Modal and secondary view helper module for Shadow Cast
+// Modal and secondary view helper module for Mimiloop
 import { Storage } from './storage.js';
+import { I18n } from './i18n.js';
 
 export const ModalHelper = {
   bindTutorialModal() {
@@ -45,7 +46,7 @@ export const ModalHelper = {
     document.getElementById('toggleGrammarBody')?.addEventListener('click', () => {
       const isHidden = document.getElementById('grammarContent').classList.toggle('hidden');
       document.getElementById('grammarChevron').textContent = isHidden ? 'expand_more' : 'expand_less';
-      document.getElementById('grammarToggleLabel').textContent = isHidden ? '해설 펼치기' : '해설 가리기';
+      document.getElementById('grammarToggleLabel').textContent = isHidden ? I18n.t('grammarToggleOpen', '해설 펼치기') : I18n.t('grammarToggleClose', '해설 가리기');
     });
 
     document.getElementById('togglePlaylistHeader')?.addEventListener('click', () => {

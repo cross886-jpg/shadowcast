@@ -6,6 +6,12 @@
     "category": "인사·자기소개·가족",
     "es": "Hola, ¿cómo te llamas?",
     "ko": "안녕, 네 이름은 뭐니?",
+    "translations": {
+      "ko": "안녕, 네 이름은 뭐니?",
+      "en": "Hi, what is your name?",
+      "es": "Hola, ¿cómo te llamas?",
+      "ja": "やあ、君の名前は何？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s001.mp3",
       "male": "audio/es/male/s001.mp3"
@@ -14,26 +20,66 @@
       {
         "word": "Hola",
         "pos": "감탄사",
-        "meaning": "안녕",
-        "note": "스페인어의 가장 기본적인 인사말 (h는 묵음)"
+        "meaning": {
+          "ko": "안녕",
+          "en": "hello / hi",
+          "es": "hola (saludo)",
+          "ja": "こんにちは"
+        },
+        "note": {
+          "ko": "스페인어의 가장 기본적인 인사말 (h는 묵음)",
+          "en": "Most basic Spanish greeting (h is silent)",
+          "es": "Saludo más básico del español (la h es muda)",
+          "ja": "スペイン語の最も基本的な挨拶（hは無音）"
+        }
       },
       {
         "word": "¿cómo...?",
         "pos": "의문사",
-        "meaning": "어떻게, 뭐라고",
-        "note": "이름을 물을 때 사용"
+        "meaning": {
+          "ko": "어떻게, 뭐라고",
+          "en": "how, what",
+          "es": "cómo, de qué manera",
+          "ja": "どのように、何て"
+        },
+        "note": {
+          "ko": "이름을 물을 때 사용",
+          "en": "Used when asking someone's name",
+          "es": "Se usa para preguntar el nombre",
+          "ja": "名前を尋ねるときに使用"
+        }
       },
       {
         "word": "te",
         "pos": "대명사",
-        "meaning": "너를, 너에게",
-        "note": "2인칭 단수 재귀대명사 목적격"
+        "meaning": {
+          "ko": "너를, 너에게",
+          "en": "you (object)",
+          "es": "a ti (pronombre objeto)",
+          "ja": "君を、君に"
+        },
+        "note": {
+          "ko": "2인칭 단수 재귀대명사 목적격",
+          "en": "2nd person singular reflexive object pronoun",
+          "es": "Pronombre reflexivo átono de 2.ª persona del singular",
+          "ja": "2人称単数再帰代名詞（目的格）"
+        }
       },
       {
         "word": "llamas",
         "pos": "동사",
-        "meaning": "너는 ~라고 불린다",
-        "note": "llamarse의 2인칭 단수 현재형"
+        "meaning": {
+          "ko": "너는 ~라고 불린다",
+          "en": "you are called",
+          "es": "te llamas",
+          "ja": "君は〜と呼ばれる"
+        },
+        "note": {
+          "ko": "llamarse의 2인칭 단수 현재형",
+          "en": "2nd person singular present of llamarse",
+          "es": "2.ª persona del singular del presente de llamarse",
+          "ja": "llamarseの2人称単数現在形"
+        }
       }
     ],
     "verbs": [
@@ -61,6 +107,12 @@
     "category": "인사·자기소개·가족",
     "es": "Me llamo Carlos y soy de España.",
     "ko": "내 이름은 카를로스이고 스페인 출신이야.",
+    "translations": {
+      "ko": "내 이름은 카를로스이고 스페인 출신이야.",
+      "en": "My name is Carlos and I am from Spain.",
+      "es": "Me llamo Carlos y soy de España.",
+      "ja": "僕の名前はカルロスで、スペイン出身だよ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s002.mp3",
       "male": "audio/es/male/s002.mp3"
@@ -69,44 +121,114 @@
       {
         "word": "Me",
         "pos": "대명사",
-        "meaning": "나를",
-        "note": "1인칭 단수 재귀대명사"
+        "meaning": {
+          "ko": "나를",
+          "en": "me (object)",
+          "es": "a mí (pronombre objeto)",
+          "ja": "私を"
+        },
+        "note": {
+          "ko": "1인칭 단수 재귀대명사",
+          "en": "1st person singular reflexive pronoun",
+          "es": "Pronombre reflexivo de 1.ª persona del singular",
+          "ja": "1人称単数再帰代名詞"
+        }
       },
       {
         "word": "llamo",
         "pos": "동사",
-        "meaning": "(내가) ~라고 부르다",
-        "note": "llamarse 1인칭 단수 현재"
+        "meaning": {
+          "ko": "(내가) ~라고 부르다",
+          "en": "(I) call / am called",
+          "es": "me llamo / llamo",
+          "ja": "（私が）〜と呼ぶ"
+        },
+        "note": {
+          "ko": "llamarse 1인칭 단수 현재",
+          "en": "1st person singular present of llamarse",
+          "es": "1.ª persona del singular del presente de llamarse",
+          "ja": "llamarseの1人称単数現在"
+        }
       },
       {
         "word": "Carlos",
         "pos": "고유명사",
-        "meaning": "카를로스",
-        "note": "남자 이름"
+        "meaning": {
+          "ko": "카를로스",
+          "en": "Carlos",
+          "es": "Carlos (nombre propio)",
+          "ja": "カルロス"
+        },
+        "note": {
+          "ko": "남자 이름",
+          "en": "Male given name",
+          "es": "Nombre masculino",
+          "ja": "男性名"
+        }
       },
       {
         "word": "y",
         "pos": "접속사",
-        "meaning": "그리고",
-        "note": "영어의 and"
+        "meaning": {
+          "ko": "그리고",
+          "en": "and",
+          "es": "y (conjunción)",
+          "ja": "そして、〜と"
+        },
+        "note": {
+          "ko": "영어의 and",
+          "en": "Means \"and\"",
+          "es": "Conjunción copulativa (\"and\" en inglés)",
+          "ja": "英語のandに相当（「〜と」）"
+        }
       },
       {
         "word": "soy",
         "pos": "동사",
-        "meaning": "나는 ~이다",
-        "note": "ser 1인칭 단수 현재"
+        "meaning": {
+          "ko": "나는 ~이다",
+          "en": "I am",
+          "es": "soy / estoy",
+          "ja": "私は〜だ"
+        },
+        "note": {
+          "ko": "ser 1인칭 단수 현재",
+          "en": "1st person singular present of ser",
+          "es": "1.ª persona del singular del presente de ser",
+          "ja": "serの1人称単数現在"
+        }
       },
       {
         "word": "de",
         "pos": "전치사",
-        "meaning": "~의, ~로부터",
-        "note": "출신/소유/재료 표현"
+        "meaning": {
+          "ko": "~의, ~로부터",
+          "en": "of, from",
+          "es": "de (posesión u origen)",
+          "ja": "〜の、〜から"
+        },
+        "note": {
+          "ko": "출신/소유/재료 표현",
+          "en": "Expresses origin, possession, or material",
+          "es": "Expresa origen, posesión o material",
+          "ja": "出身・所有・材料を表す"
+        }
       },
       {
         "word": "España",
         "pos": "고유명사",
-        "meaning": "스페인",
-        "note": "국가명"
+        "meaning": {
+          "ko": "스페인",
+          "en": "Spain",
+          "es": "España",
+          "ja": "スペイン"
+        },
+        "note": {
+          "ko": "국가명",
+          "en": "Country name",
+          "es": "Nombre de país",
+          "ja": "国名"
+        }
       }
     ],
     "verbs": [
@@ -149,6 +271,12 @@
     "category": "인사·자기소개·가족",
     "es": "Mucho gusto, yo soy María.",
     "ko": "만나서 반가워, 나는 마리아야.",
+    "translations": {
+      "ko": "만나서 반가워, 나는 마리아야.",
+      "en": "Nice to meet you, I am María.",
+      "es": "Mucho gusto, yo soy María.",
+      "ja": "はじめまして、私はマリアだよ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s003.mp3",
       "male": "audio/es/male/s003.mp3"
@@ -157,32 +285,77 @@
       {
         "word": "Mucho",
         "pos": "형용사/부사",
-        "meaning": "많은, 매우",
+        "meaning": {
+          "ko": "많은, 매우",
+          "en": "many, much, very",
+          "es": "mucho, en gran cantidad",
+          "ja": "多くの、とても"
+        },
         "note": ""
       },
       {
         "word": "gusto",
         "pos": "명사",
-        "meaning": "기쁨, 즐거움",
-        "note": "Mucho gusto는 처음 만났을 때 인사말"
+        "meaning": {
+          "ko": "기쁨, 즐거움",
+          "en": "joy, pleasure",
+          "es": "alegría, gusto",
+          "ja": "喜び、楽しみ"
+        },
+        "note": {
+          "ko": "Mucho gusto는 처음 만났을 때 인사말",
+          "en": "\"Mucho gusto\" is a greeting when meeting for the first time",
+          "es": "\"Mucho gusto\" es un saludo al conocerse por primera vez",
+          "ja": "Mucho gustoは初対面のときの挨拶"
+        }
       },
       {
         "word": "yo",
         "pos": "인칭대명사",
-        "meaning": "나, 나는",
-        "note": "1인칭 단수 주격"
+        "meaning": {
+          "ko": "나, 나는",
+          "en": "I, me",
+          "es": "yo",
+          "ja": "私、私は"
+        },
+        "note": {
+          "ko": "1인칭 단수 주격",
+          "en": "1st person singular subject pronoun",
+          "es": "Pronombre sujeto de 1.ª persona del singular",
+          "ja": "1人称単数主格"
+        }
       },
       {
         "word": "soy",
         "pos": "동사",
-        "meaning": "(내가) ~이다",
-        "note": "ser 1인칭 단수 현재"
+        "meaning": {
+          "ko": "(내가) ~이다",
+          "en": "(I) am",
+          "es": "soy / estoy",
+          "ja": "（私が）〜である"
+        },
+        "note": {
+          "ko": "ser 1인칭 단수 현재",
+          "en": "1st person singular present of ser",
+          "es": "1.ª persona del singular del presente de ser",
+          "ja": "serの1人称単数現在"
+        }
       },
       {
         "word": "María",
         "pos": "고유명사",
-        "meaning": "마리아",
-        "note": "여자 이름"
+        "meaning": {
+          "ko": "마리아",
+          "en": "Maria",
+          "es": "María (nombre propio)",
+          "ja": "マリア"
+        },
+        "note": {
+          "ko": "여자 이름",
+          "en": "Female given name",
+          "es": "Nombre femenino",
+          "ja": "女性名"
+        }
       }
     ],
     "verbs": [
@@ -210,6 +383,12 @@
     "category": "인사·자기소개·가족",
     "es": "¿De dónde eres tú?",
     "ko": "너는 어느 나라(지역) 출신이니?",
+    "translations": {
+      "ko": "너는 어느 나라(지역) 출신이니?",
+      "en": "Where are you from?",
+      "es": "¿De dónde eres tú?",
+      "ja": "君はどこの出身なの？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s004.mp3",
       "male": "audio/es/male/s004.mp3"
@@ -218,26 +397,66 @@
       {
         "word": "De",
         "pos": "전치사",
-        "meaning": "~로부터",
-        "note": "출신을 물을 때 사용"
+        "meaning": {
+          "ko": "~로부터",
+          "en": "from",
+          "es": "desde, de (procedencia)",
+          "ja": "〜から"
+        },
+        "note": {
+          "ko": "출신을 물을 때 사용",
+          "en": "Used when asking where someone is from",
+          "es": "Se usa para preguntar el origen",
+          "ja": "出身を尋ねるときに使用"
+        }
       },
       {
         "word": "dónde",
         "pos": "의문사",
-        "meaning": "어디",
-        "note": "장소를 물음"
+        "meaning": {
+          "ko": "어디",
+          "en": "where",
+          "es": "dónde",
+          "ja": "どこ"
+        },
+        "note": {
+          "ko": "장소를 물음",
+          "en": "Asks about a place",
+          "es": "Pregunta por un lugar",
+          "ja": "場所を尋ねる"
+        }
       },
       {
         "word": "eres",
         "pos": "동사",
-        "meaning": "너는 ~이다",
-        "note": "ser 2인칭 단수 현재"
+        "meaning": {
+          "ko": "너는 ~이다",
+          "en": "you are",
+          "es": "eres / estás",
+          "ja": "君は〜だ"
+        },
+        "note": {
+          "ko": "ser 2인칭 단수 현재",
+          "en": "2nd person singular present of ser",
+          "es": "2.ª persona del singular del presente de ser",
+          "ja": "serの2人称単数現在"
+        }
       },
       {
         "word": "tú",
         "pos": "인칭대명사",
-        "meaning": "너",
-        "note": "2인칭 단수 주격 (강세 부호 필수)"
+        "meaning": {
+          "ko": "너",
+          "en": "you",
+          "es": "tú",
+          "ja": "君、あなた"
+        },
+        "note": {
+          "ko": "2인칭 단수 주격 (강세 부호 필수)",
+          "en": "2nd person singular subject pronoun (accent mark required)",
+          "es": "Pronombre sujeto de 2.ª persona del singular (tilde obligatoria)",
+          "ja": "2人称単数主格（アクセント記号必須）"
+        }
       }
     ],
     "verbs": [
@@ -265,6 +484,12 @@
     "category": "인사·자기소개·가족",
     "es": "Tengo veinticinco años.",
     "ko": "나는 25살이야.",
+    "translations": {
+      "ko": "나는 25살이야.",
+      "en": "I am twenty-five years old.",
+      "es": "Tengo veinticinco años.",
+      "ja": "私は25歳だよ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s005.mp3",
       "male": "audio/es/male/s005.mp3"
@@ -273,20 +498,45 @@
       {
         "word": "Tengo",
         "pos": "동사",
-        "meaning": "나는 가지고 있다",
-        "note": "tener 1인칭 단수 현재, 나이를 말할 때 사용"
+        "meaning": {
+          "ko": "나는 가지고 있다",
+          "en": "I have",
+          "es": "tengo",
+          "ja": "私は持っている"
+        },
+        "note": {
+          "ko": "tener 1인칭 단수 현재, 나이를 말할 때 사용",
+          "en": "1st person singular present of tener; used to state age",
+          "es": "1.ª persona del singular del presente de tener; se usa para decir la edad",
+          "ja": "tenerの1人称単数現在、年齢を言うときに使用"
+        }
       },
       {
         "word": "veinticinco",
         "pos": "수사",
-        "meaning": "25 (스물다섯)",
+        "meaning": {
+          "ko": "25 (스물다섯)",
+          "en": "25 (twenty-five)",
+          "es": "veinticinco (25)",
+          "ja": "25（二十五）"
+        },
         "note": ""
       },
       {
         "word": "años",
         "pos": "명사",
-        "meaning": "나이, 해, 년",
-        "note": "el año의 복수형"
+        "meaning": {
+          "ko": "나이, 해, 년",
+          "en": "age, year",
+          "es": "edad, año",
+          "ja": "年齢、年"
+        },
+        "note": {
+          "ko": "el año의 복수형",
+          "en": "Plural of el año",
+          "es": "Plural de el año",
+          "ja": "el añoの複数形"
+        }
       }
     ],
     "verbs": [
@@ -314,6 +564,12 @@
     "category": "인사·자기소개·가족",
     "es": "¿Cuántos años tienes?",
     "ko": "너는 몇 살이니?",
+    "translations": {
+      "ko": "너는 몇 살이니?",
+      "en": "How old are you?",
+      "es": "¿Cuántos años tienes?",
+      "ja": "君は何歳なの？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s006.mp3",
       "male": "audio/es/male/s006.mp3"
@@ -322,20 +578,50 @@
       {
         "word": "¿Cuántos...?",
         "pos": "의문형용사",
-        "meaning": "몇 개의, 얼마나 많은",
-        "note": "복수 남성형 명사 수식"
+        "meaning": {
+          "ko": "몇 개의, 얼마나 많은",
+          "en": "how many",
+          "es": "cuántos, qué cantidad",
+          "ja": "いくつ、どれくらい多くの"
+        },
+        "note": {
+          "ko": "복수 남성형 명사 수식",
+          "en": "Modifies plural masculine nouns",
+          "es": "Modifica a sustantivos masculinos plurales",
+          "ja": "男性複数名詞を修飾"
+        }
       },
       {
         "word": "años",
         "pos": "명사",
-        "meaning": "나이, 년",
-        "note": "el año의 복수형"
+        "meaning": {
+          "ko": "나이, 년",
+          "en": "age, year",
+          "es": "edad, años",
+          "ja": "年齢、年"
+        },
+        "note": {
+          "ko": "el año의 복수형",
+          "en": "Plural of el año",
+          "es": "Plural de el año",
+          "ja": "el añoの複数形"
+        }
       },
       {
         "word": "tienes",
         "pos": "동사",
-        "meaning": "너는 가지고 있다",
-        "note": "tener 2인칭 단수 현재"
+        "meaning": {
+          "ko": "너는 가지고 있다",
+          "en": "you have",
+          "es": "tienes",
+          "ja": "君は持っている"
+        },
+        "note": {
+          "ko": "tener 2인칭 단수 현재",
+          "en": "2nd person singular present of tener",
+          "es": "2.ª persona del singular del presente de tener",
+          "ja": "tenerの2人称単数現在"
+        }
       }
     ],
     "verbs": [
@@ -363,6 +649,12 @@
     "category": "인사·자기소개·가족",
     "es": "Mi hermano es muy simpático.",
     "ko": "내 남동생(형/오빠)은 매우 친절해.",
+    "translations": {
+      "ko": "내 남동생(형/오빠)은 매우 친절해.",
+      "en": "My brother is very nice.",
+      "es": "Mi hermano es muy simpático.",
+      "ja": "私の兄（弟）はとても感じがいいよ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s007.mp3",
       "male": "audio/es/male/s007.mp3"
@@ -371,32 +663,77 @@
       {
         "word": "Mi",
         "pos": "소유형용사",
-        "meaning": "나의",
-        "note": "단수 명사 앞"
+        "meaning": {
+          "ko": "나의",
+          "en": "my",
+          "es": "mi (posesivo)",
+          "ja": "私の"
+        },
+        "note": {
+          "ko": "단수 명사 앞",
+          "en": "Placed before a singular noun",
+          "es": "Delante de un sustantivo singular",
+          "ja": "単数名詞の前"
+        }
       },
       {
         "word": "hermano",
         "pos": "명사",
-        "meaning": "남자 형제 (형, 오빠, 남동생)",
-        "note": "el hermano"
+        "meaning": {
+          "ko": "남자 형제 (형, 오빠, 남동생)",
+          "en": "brother (older or younger)",
+          "es": "hermano varón",
+          "ja": "男兄弟（兄・弟）"
+        },
+        "note": {
+          "ko": "el hermano",
+          "en": "el hermano",
+          "es": "el hermano",
+          "ja": "el hermano"
+        }
       },
       {
         "word": "es",
         "pos": "동사",
-        "meaning": "~이다",
-        "note": "ser 3인칭 단수 현재"
+        "meaning": {
+          "ko": "~이다",
+          "en": "is / to be",
+          "es": "es / ser",
+          "ja": "〜だ、〜である"
+        },
+        "note": {
+          "ko": "ser 3인칭 단수 현재",
+          "en": "3rd person singular present of ser",
+          "es": "3.ª persona del singular del presente de ser",
+          "ja": "serの3人称単数現在"
+        }
       },
       {
         "word": "muy",
         "pos": "부사",
-        "meaning": "매우, 아주",
+        "meaning": {
+          "ko": "매우, 아주",
+          "en": "very",
+          "es": "muy, sumamente",
+          "ja": "とても、非常に"
+        },
         "note": ""
       },
       {
         "word": "simpático",
         "pos": "형용사",
-        "meaning": "친절한, 다정한",
-        "note": "남성 단수"
+        "meaning": {
+          "ko": "친절한, 다정한",
+          "en": "kind, affectionate",
+          "es": "amable, simpático, cariñoso",
+          "ja": "親切な、優しい"
+        },
+        "note": {
+          "ko": "남성 단수",
+          "en": "Masculine singular",
+          "es": "Masculino singular",
+          "ja": "男性単数"
+        }
       }
     ],
     "verbs": [
@@ -424,6 +761,12 @@
     "category": "인사·자기소개·가족",
     "es": "Esta es mi madre.",
     "ko": "이쪽은 내 어머니셔.",
+    "translations": {
+      "ko": "이쪽은 내 어머니셔.",
+      "en": "This is my mother.",
+      "es": "Esta es mi madre.",
+      "ja": "こちらは私の母だよ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s008.mp3",
       "male": "audio/es/male/s008.mp3"
@@ -432,26 +775,61 @@
       {
         "word": "Esta",
         "pos": "지시대명사",
-        "meaning": "이 사람, 이것",
-        "note": "여성 단수"
+        "meaning": {
+          "ko": "이 사람, 이것",
+          "en": "this person, this",
+          "es": "este, esto",
+          "ja": "この人、これ"
+        },
+        "note": {
+          "ko": "여성 단수",
+          "en": "Feminine singular",
+          "es": "Femenino singular",
+          "ja": "女性単数"
+        }
       },
       {
         "word": "es",
         "pos": "동사",
-        "meaning": "~이다",
-        "note": "ser 3인칭 단수 현재"
+        "meaning": {
+          "ko": "~이다",
+          "en": "is / to be",
+          "es": "es / ser",
+          "ja": "〜だ、〜である"
+        },
+        "note": {
+          "ko": "ser 3인칭 단수 현재",
+          "en": "3rd person singular present of ser",
+          "es": "3.ª persona del singular del presente de ser",
+          "ja": "serの3人称単数現在"
+        }
       },
       {
         "word": "mi",
         "pos": "소유형용사",
-        "meaning": "나의",
+        "meaning": {
+          "ko": "나의",
+          "en": "my",
+          "es": "mi (posesivo)",
+          "ja": "私の"
+        },
         "note": ""
       },
       {
         "word": "madre",
         "pos": "명사",
-        "meaning": "어머니, 엄마",
-        "note": "la madre"
+        "meaning": {
+          "ko": "어머니, 엄마",
+          "en": "mother, mom",
+          "es": "madre, mamá",
+          "ja": "母、お母さん"
+        },
+        "note": {
+          "ko": "la madre",
+          "en": "la madre",
+          "es": "la madre",
+          "ja": "la madre"
+        }
       }
     ],
     "verbs": [
@@ -479,6 +857,12 @@
     "category": "인사·자기소개·가족",
     "es": "Mi padre trabaja en un banco.",
     "ko": "나의 아버지는 은행에서 일하신다.",
+    "translations": {
+      "ko": "나의 아버지는 은행에서 일하신다.",
+      "en": "My father works at a bank.",
+      "es": "Mi padre trabaja en un banco.",
+      "ja": "私の父は銀行で働いている。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s009.mp3",
       "male": "audio/es/male/s009.mp3"
@@ -487,38 +871,88 @@
       {
         "word": "Mi",
         "pos": "소유형용사",
-        "meaning": "나의",
+        "meaning": {
+          "ko": "나의",
+          "en": "my",
+          "es": "mi (posesivo)",
+          "ja": "私の"
+        },
         "note": ""
       },
       {
         "word": "padre",
         "pos": "명사",
-        "meaning": "아버지, 아빠",
-        "note": "el padre"
+        "meaning": {
+          "ko": "아버지, 아빠",
+          "en": "father, dad",
+          "es": "padre, papá",
+          "ja": "父、お父さん"
+        },
+        "note": {
+          "ko": "el padre",
+          "en": "el padre",
+          "es": "el padre",
+          "ja": "el padre"
+        }
       },
       {
         "word": "trabaja",
         "pos": "동사",
-        "meaning": "일한다",
-        "note": "trabajar 3인칭 단수 현재"
+        "meaning": {
+          "ko": "일한다",
+          "en": "works",
+          "es": "trabaja",
+          "ja": "働く"
+        },
+        "note": {
+          "ko": "trabajar 3인칭 단수 현재",
+          "en": "3rd person singular present of trabajar",
+          "es": "3.ª persona del singular del presente de trabajar",
+          "ja": "trabajarの3人称単数現在"
+        }
       },
       {
         "word": "en",
         "pos": "전치사",
-        "meaning": "~에서, ~안에",
+        "meaning": {
+          "ko": "~에서, ~안에",
+          "en": "at, in",
+          "es": "en (lugar)",
+          "ja": "〜で、〜の中に"
+        },
         "note": ""
       },
       {
         "word": "un",
         "pos": "부정관사",
-        "meaning": "하나의",
-        "note": "남성 단수"
+        "meaning": {
+          "ko": "하나의",
+          "en": "a, one",
+          "es": "un, uno (artículo o numeral)",
+          "ja": "ひとつの"
+        },
+        "note": {
+          "ko": "남성 단수",
+          "en": "Masculine singular",
+          "es": "Masculino singular",
+          "ja": "男性単数"
+        }
       },
       {
         "word": "banco",
         "pos": "명사",
-        "meaning": "은행",
-        "note": "el banco"
+        "meaning": {
+          "ko": "은행",
+          "en": "bank",
+          "es": "banco (entidad financiera)",
+          "ja": "銀行"
+        },
+        "note": {
+          "ko": "el banco",
+          "en": "el banco",
+          "es": "el banco",
+          "ja": "el banco"
+        }
       }
     ],
     "verbs": [
@@ -546,6 +980,12 @@
     "category": "인사·자기소개·가족",
     "es": "¿Tienes hermanos o hermanas?",
     "ko": "너는 형제나 자매가 있니?",
+    "translations": {
+      "ko": "너는 형제나 자매가 있니?",
+      "en": "Do you have any brothers or sisters?",
+      "es": "¿Tienes hermanos o hermanas?",
+      "ja": "君には兄弟や姉妹がいる？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s010.mp3",
       "male": "audio/es/male/s010.mp3"
@@ -554,26 +994,61 @@
       {
         "word": "Tienes",
         "pos": "동사",
-        "meaning": "너는 가지고 있다",
-        "note": "tener 2인칭 단수 현재"
+        "meaning": {
+          "ko": "너는 가지고 있다",
+          "en": "you have",
+          "es": "tienes",
+          "ja": "君は持っている"
+        },
+        "note": {
+          "ko": "tener 2인칭 단수 현재",
+          "en": "2nd person singular present of tener",
+          "es": "2.ª persona del singular del presente de tener",
+          "ja": "tenerの2人称単数現在"
+        }
       },
       {
         "word": "hermanos",
         "pos": "명사",
-        "meaning": "남자 형제들, (남녀 포함) 형제들",
-        "note": "el hermano의 복수형"
+        "meaning": {
+          "ko": "남자 형제들, (남녀 포함) 형제들",
+          "en": "brothers, siblings",
+          "es": "hermanos (varones o mixto)",
+          "ja": "男兄弟、兄弟姉妹"
+        },
+        "note": {
+          "ko": "el hermano의 복수형",
+          "en": "Plural of el hermano",
+          "es": "Plural de el hermano",
+          "ja": "el hermanoの複数形"
+        }
       },
       {
         "word": "o",
         "pos": "접속사",
-        "meaning": "또는, 혹은",
+        "meaning": {
+          "ko": "또는, 혹은",
+          "en": "or",
+          "es": "o (conjunción disyuntiva)",
+          "ja": "または、あるいは"
+        },
         "note": ""
       },
       {
         "word": "hermanas",
         "pos": "명사",
-        "meaning": "자매들",
-        "note": "la hermana의 복수형"
+        "meaning": {
+          "ko": "자매들",
+          "en": "sisters",
+          "es": "hermanas",
+          "ja": "姉妹たち"
+        },
+        "note": {
+          "ko": "la hermana의 복수형",
+          "en": "Plural of la hermana",
+          "es": "Plural de la hermana",
+          "ja": "la hermanaの複数形"
+        }
       }
     ],
     "verbs": [
@@ -601,6 +1076,12 @@
     "category": "인사·자기소개·가족",
     "es": "Vivimos en Madrid con nuestros padres.",
     "ko": "우리는 부모님과 함께 마드리드에 산다.",
+    "translations": {
+      "ko": "우리는 부모님과 함께 마드리드에 산다.",
+      "en": "We live in Madrid with our parents.",
+      "es": "Vivimos en Madrid con nuestros padres.",
+      "ja": "私たちは両親と一緒にマドリードに住んでいる。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s011.mp3",
       "male": "audio/es/male/s011.mp3"
@@ -609,38 +1090,88 @@
       {
         "word": "Vivimos",
         "pos": "동사",
-        "meaning": "우리는 산다",
-        "note": "vivir 1인칭 복수 현재"
+        "meaning": {
+          "ko": "우리는 산다",
+          "en": "we live",
+          "es": "vivimos",
+          "ja": "私たちは住んでいる"
+        },
+        "note": {
+          "ko": "vivir 1인칭 복수 현재",
+          "en": "1st person plural present of vivir",
+          "es": "1.ª persona del plural del presente de vivir",
+          "ja": "vivirの1人称複数現在"
+        }
       },
       {
         "word": "en",
         "pos": "전치사",
-        "meaning": "~에, ~에서",
+        "meaning": {
+          "ko": "~에, ~에서",
+          "en": "in, at",
+          "es": "en (ubicación)",
+          "ja": "〜に、〜で"
+        },
         "note": ""
       },
       {
         "word": "Madrid",
         "pos": "고유명사",
-        "meaning": "마드리드",
-        "note": "스페인의 수도"
+        "meaning": {
+          "ko": "마드리드",
+          "en": "Madrid",
+          "es": "Madrid (ciudad)",
+          "ja": "マドリード"
+        },
+        "note": {
+          "ko": "스페인의 수도",
+          "en": "Capital of Spain",
+          "es": "Capital de España",
+          "ja": "スペインの首都"
+        }
       },
       {
         "word": "con",
         "pos": "전치사",
-        "meaning": "~와 함께",
+        "meaning": {
+          "ko": "~와 함께",
+          "en": "with",
+          "es": "con (compañía)",
+          "ja": "〜と一緒に"
+        },
         "note": ""
       },
       {
         "word": "nuestros",
         "pos": "소유형용사",
-        "meaning": "우리의",
-        "note": "남성 복수 명사 수식"
+        "meaning": {
+          "ko": "우리의",
+          "en": "our",
+          "es": "nuestro, nuestra",
+          "ja": "私たちの"
+        },
+        "note": {
+          "ko": "남성 복수 명사 수식",
+          "en": "Modifies masculine plural nouns",
+          "es": "Modifica a sustantivos masculinos plurales",
+          "ja": "男性複数名詞を修飾"
+        }
       },
       {
         "word": "padres",
         "pos": "명사",
-        "meaning": "부모님, 아버지들",
-        "note": "los padres"
+        "meaning": {
+          "ko": "부모님, 아버지들",
+          "en": "parents, fathers",
+          "es": "padres",
+          "ja": "両親、父親たち"
+        },
+        "note": {
+          "ko": "los padres",
+          "en": "los padres",
+          "es": "los padres",
+          "ja": "los padres"
+        }
       }
     ],
     "verbs": [
@@ -668,6 +1199,12 @@
     "category": "인사·자기소개·가족",
     "es": "Mi abuela es muy amable.",
     "ko": "나의 할머니는 매우 친절하시다.",
+    "translations": {
+      "ko": "나의 할머니는 매우 친절하시다.",
+      "en": "My grandmother is very kind.",
+      "es": "Mi abuela es muy amable.",
+      "ja": "私の祖母はとても親切だ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s012.mp3",
       "male": "audio/es/male/s012.mp3"
@@ -676,32 +1213,72 @@
       {
         "word": "Mi",
         "pos": "소유형용사",
-        "meaning": "나의",
+        "meaning": {
+          "ko": "나의",
+          "en": "my",
+          "es": "mi (posesivo)",
+          "ja": "私の"
+        },
         "note": ""
       },
       {
         "word": "abuela",
         "pos": "명사",
-        "meaning": "할머니",
-        "note": "la abuela"
+        "meaning": {
+          "ko": "할머니",
+          "en": "grandmother",
+          "es": "abuela",
+          "ja": "祖母、おばあさん"
+        },
+        "note": {
+          "ko": "la abuela",
+          "en": "la abuela",
+          "es": "la abuela",
+          "ja": "la abuela"
+        }
       },
       {
         "word": "es",
         "pos": "동사",
-        "meaning": "~이다",
-        "note": "ser 3인칭 단수 현재"
+        "meaning": {
+          "ko": "~이다",
+          "en": "is / to be",
+          "es": "es / ser",
+          "ja": "〜だ、〜である"
+        },
+        "note": {
+          "ko": "ser 3인칭 단수 현재",
+          "en": "3rd person singular present of ser",
+          "es": "3.ª persona del singular del presente de ser",
+          "ja": "serの3人称単数現在"
+        }
       },
       {
         "word": "muy",
         "pos": "부사",
-        "meaning": "매우",
+        "meaning": {
+          "ko": "매우",
+          "en": "very",
+          "es": "muy",
+          "ja": "とても"
+        },
         "note": ""
       },
       {
         "word": "amable",
         "pos": "형용사",
-        "meaning": "상냥한, 친절한",
-        "note": "남성/여성 동일형"
+        "meaning": {
+          "ko": "상냥한, 친절한",
+          "en": "gentle, kind",
+          "es": "amable, dulce, simpático",
+          "ja": "優しい、親切な"
+        },
+        "note": {
+          "ko": "남성/여성 동일형",
+          "en": "Same form for masculine and feminine",
+          "es": "Misma forma para masculino y femenino",
+          "ja": "男性形・女性形が同形"
+        }
       }
     ],
     "verbs": [
@@ -729,6 +1306,12 @@
     "category": "인사·자기소개·가족",
     "es": "¿Cómo se llama tu perro?",
     "ko": "너의 개 이름은 뭐니?",
+    "translations": {
+      "ko": "너의 개 이름은 뭐니?",
+      "en": "What is your dog's name?",
+      "es": "¿Cómo se llama tu perro?",
+      "ja": "君の犬の名前は何？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s013.mp3",
       "male": "audio/es/male/s013.mp3"
@@ -737,32 +1320,77 @@
       {
         "word": "¿Cómo...?",
         "pos": "의문사",
-        "meaning": "어떻게, 뭐라고",
+        "meaning": {
+          "ko": "어떻게, 뭐라고",
+          "en": "how, what",
+          "es": "cómo, de qué manera",
+          "ja": "どのように、何て"
+        },
         "note": ""
       },
       {
         "word": "se",
         "pos": "대명사",
-        "meaning": "그/그녀/그것을",
-        "note": "3인칭 재귀대명사"
+        "meaning": {
+          "ko": "그/그녀/그것을",
+          "en": "him / her / it (object)",
+          "es": "lo, la, le (pronombre)",
+          "ja": "彼／彼女／それを"
+        },
+        "note": {
+          "ko": "3인칭 재귀대명사",
+          "en": "3rd person reflexive pronoun",
+          "es": "Pronombre reflexivo de 3.ª persona",
+          "ja": "3人称再帰代名詞"
+        }
       },
       {
         "word": "llama",
         "pos": "동사",
-        "meaning": "불리다",
-        "note": "llamarse 3인칭 단수 현재"
+        "meaning": {
+          "ko": "불리다",
+          "en": "to be called",
+          "es": "llamarse",
+          "ja": "呼ばれる"
+        },
+        "note": {
+          "ko": "llamarse 3인칭 단수 현재",
+          "en": "3rd person singular present of llamarse",
+          "es": "3.ª persona del singular del presente de llamarse",
+          "ja": "llamarseの3人称単数現在"
+        }
       },
       {
         "word": "tu",
         "pos": "소유형용사",
-        "meaning": "너의",
-        "note": "단수 명사 앞 (강세 부호 없음)"
+        "meaning": {
+          "ko": "너의",
+          "en": "your",
+          "es": "tu (posesivo)",
+          "ja": "君の"
+        },
+        "note": {
+          "ko": "단수 명사 앞 (강세 부호 없음)",
+          "en": "Before a singular noun (no accent mark)",
+          "es": "Delante de un sustantivo singular (sin tilde)",
+          "ja": "単数名詞の前（アクセント記号なし）"
+        }
       },
       {
         "word": "perro",
         "pos": "명사",
-        "meaning": "개",
-        "note": "el perro"
+        "meaning": {
+          "ko": "개",
+          "en": "dog",
+          "es": "perro",
+          "ja": "犬"
+        },
+        "note": {
+          "ko": "el perro",
+          "en": "el perro",
+          "es": "el perro",
+          "ja": "el perro"
+        }
       }
     ],
     "verbs": [
@@ -790,6 +1418,12 @@
     "category": "인사·자기소개·가족",
     "es": "Soy estudiante de español.",
     "ko": "나는 스페인어 학생(공부하는 사람)이다.",
+    "translations": {
+      "ko": "나는 스페인어 학생(공부하는 사람)이다.",
+      "en": "I am a Spanish student.",
+      "es": "Soy estudiante de español.",
+      "ja": "私はスペイン語を学んでいる学生だ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s014.mp3",
       "male": "audio/es/male/s014.mp3"
@@ -798,26 +1432,61 @@
       {
         "word": "Soy",
         "pos": "동사",
-        "meaning": "나는 ~이다",
-        "note": "ser 1인칭 단수 현재, 신분/직업 표현 시 관사 생략"
+        "meaning": {
+          "ko": "나는 ~이다",
+          "en": "I am",
+          "es": "soy / estoy",
+          "ja": "私は〜だ"
+        },
+        "note": {
+          "ko": "ser 1인칭 단수 현재, 신분/직업 표현 시 관사 생략",
+          "en": "1st person singular present of ser; article omitted for status/profession",
+          "es": "1.ª persona del singular del presente de ser; sin artículo para profesión o estado",
+          "ja": "serの1人称単数現在、身分・職業を表すときは冠詞を省略"
+        }
       },
       {
         "word": "estudiante",
         "pos": "명사",
-        "meaning": "학생",
-        "note": "el/la estudiante (남녀 동일)"
+        "meaning": {
+          "ko": "학생",
+          "en": "student",
+          "es": "estudiante, alumno",
+          "ja": "学生"
+        },
+        "note": {
+          "ko": "el/la estudiante (남녀 동일)",
+          "en": "el/la estudiante (same form for m./f.)",
+          "es": "el/la estudiante (forma común)",
+          "ja": "el/la estudiante（男女同形）"
+        }
       },
       {
         "word": "de",
         "pos": "전치사",
-        "meaning": "~의, ~에 관한",
+        "meaning": {
+          "ko": "~의, ~에 관한",
+          "en": "of, about",
+          "es": "de, sobre",
+          "ja": "〜の、〜に関する"
+        },
         "note": ""
       },
       {
         "word": "español",
         "pos": "명사/형용사",
-        "meaning": "스페인어, 스페인의",
-        "note": "el español"
+        "meaning": {
+          "ko": "스페인어, 스페인의",
+          "en": "Spanish (language/adj.)",
+          "es": "español, de España",
+          "ja": "スペイン語、スペインの"
+        },
+        "note": {
+          "ko": "el español",
+          "en": "el español",
+          "es": "el español",
+          "ja": "el español"
+        }
       }
     ],
     "verbs": [
@@ -845,6 +1514,12 @@
     "category": "인사·자기소개·가족",
     "es": "Mi nombre es Ana y él es Pedro.",
     "ko": "내 이름은 아나이고, 이 쪽은 페드로야.",
+    "translations": {
+      "ko": "내 이름은 아나이고, 이 쪽은 페드로야.",
+      "en": "My name is Ana and he is Pedro.",
+      "es": "Mi nombre es Ana y él es Pedro.",
+      "ja": "私の名前はアナで、彼はペドロだよ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s015.mp3",
       "male": "audio/es/male/s015.mp3"
@@ -853,44 +1528,104 @@
       {
         "word": "Mi",
         "pos": "소유형용사",
-        "meaning": "나의",
+        "meaning": {
+          "ko": "나의",
+          "en": "my",
+          "es": "mi (posesivo)",
+          "ja": "私の"
+        },
         "note": ""
       },
       {
         "word": "nombre",
         "pos": "명사",
-        "meaning": "이름",
-        "note": "el nombre"
+        "meaning": {
+          "ko": "이름",
+          "en": "name",
+          "es": "nombre",
+          "ja": "名前"
+        },
+        "note": {
+          "ko": "el nombre",
+          "en": "el nombre",
+          "es": "el nombre",
+          "ja": "el nombre"
+        }
       },
       {
         "word": "es",
         "pos": "동사",
-        "meaning": "~이다",
-        "note": "ser 3인칭 단수 현재"
+        "meaning": {
+          "ko": "~이다",
+          "en": "is / to be",
+          "es": "es / ser",
+          "ja": "〜だ、〜である"
+        },
+        "note": {
+          "ko": "ser 3인칭 단수 현재",
+          "en": "3rd person singular present of ser",
+          "es": "3.ª persona del singular del presente de ser",
+          "ja": "serの3人称単数現在"
+        }
       },
       {
         "word": "Ana",
         "pos": "고유명사",
-        "meaning": "아나",
-        "note": "여자 이름"
+        "meaning": {
+          "ko": "아나",
+          "en": "Ana",
+          "es": "Ana (nombre propio)",
+          "ja": "アナ"
+        },
+        "note": {
+          "ko": "여자 이름",
+          "en": "Female given name",
+          "es": "Nombre femenino",
+          "ja": "女性名"
+        }
       },
       {
         "word": "y",
         "pos": "접속사",
-        "meaning": "그리고",
+        "meaning": {
+          "ko": "그리고",
+          "en": "and",
+          "es": "y (conjunción)",
+          "ja": "そして、〜と"
+        },
         "note": ""
       },
       {
         "word": "él",
         "pos": "인칭대명사",
-        "meaning": "그, 그는",
-        "note": "3인칭 남성 단수 (강세 부호 필수)"
+        "meaning": {
+          "ko": "그, 그는",
+          "en": "he, him",
+          "es": "él",
+          "ja": "彼、彼は"
+        },
+        "note": {
+          "ko": "3인칭 남성 단수 (강세 부호 필수)",
+          "en": "3rd person masculine singular (accent mark required)",
+          "es": "3.ª persona del masculino singular (tilde obligatoria)",
+          "ja": "3人称男性単数（アクセント記号必須）"
+        }
       },
       {
         "word": "Pedro",
         "pos": "고유명사",
-        "meaning": "페드로",
-        "note": "남자 이름"
+        "meaning": {
+          "ko": "페드로",
+          "en": "Pedro",
+          "es": "Pedro (nombre propio)",
+          "ja": "ペドロ"
+        },
+        "note": {
+          "ko": "남자 이름",
+          "en": "Male given name",
+          "es": "Nombre masculino",
+          "ja": "男性名"
+        }
       }
     ],
     "verbs": [
@@ -918,6 +1653,12 @@
     "category": "인사·자기소개·가족",
     "es": "Mis tíos viven en Barcelona.",
     "ko": "나의 삼촌(이모/고모) 부부는 바르셀로나에 사신다.",
+    "translations": {
+      "ko": "나의 삼촌(이모/고모) 부부는 바르셀로나에 사신다.",
+      "en": "My aunt and uncle live in Barcelona.",
+      "es": "Mis tíos viven en Barcelona.",
+      "ja": "私の叔父（伯父）夫婦はバルセロナに住んでいる。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s016.mp3",
       "male": "audio/es/male/s016.mp3"
@@ -926,32 +1667,77 @@
       {
         "word": "Mis",
         "pos": "소유형용사",
-        "meaning": "나의",
-        "note": "복수 명사 앞"
+        "meaning": {
+          "ko": "나의",
+          "en": "my",
+          "es": "mi (posesivo)",
+          "ja": "私の"
+        },
+        "note": {
+          "ko": "복수 명사 앞",
+          "en": "Before a plural noun",
+          "es": "Delante de un sustantivo plural",
+          "ja": "複数名詞の前"
+        }
       },
       {
         "word": "tíos",
         "pos": "명사",
-        "meaning": "삼촌들, 삼촌과 숙모",
-        "note": "el tío의 복수형"
+        "meaning": {
+          "ko": "삼촌들, 삼촌과 숙모",
+          "en": "uncles, uncle and aunt",
+          "es": "tíos (varones o mixto)",
+          "ja": "おじたち、おじとおば"
+        },
+        "note": {
+          "ko": "el tío의 복수형",
+          "en": "Plural of el tío",
+          "es": "Plural de el tío",
+          "ja": "el tíoの複数形"
+        }
       },
       {
         "word": "viven",
         "pos": "동사",
-        "meaning": "그들은 산다",
-        "note": "vivir 3인칭 복수 현재"
+        "meaning": {
+          "ko": "그들은 산다",
+          "en": "they live",
+          "es": "viven",
+          "ja": "彼らは住んでいる"
+        },
+        "note": {
+          "ko": "vivir 3인칭 복수 현재",
+          "en": "3rd person plural present of vivir",
+          "es": "3.ª persona del plural del presente de vivir",
+          "ja": "vivirの3人称複数現在"
+        }
       },
       {
         "word": "en",
         "pos": "전치사",
-        "meaning": "~에, ~에서",
+        "meaning": {
+          "ko": "~에, ~에서",
+          "en": "in, at",
+          "es": "en (ubicación)",
+          "ja": "〜に、〜で"
+        },
         "note": ""
       },
       {
         "word": "Barcelona",
         "pos": "고유명사",
-        "meaning": "바르셀로나",
-        "note": "스페인 도시"
+        "meaning": {
+          "ko": "바르셀로나",
+          "en": "Barcelona",
+          "es": "Barcelona (ciudad)",
+          "ja": "バルセロナ"
+        },
+        "note": {
+          "ko": "스페인 도시",
+          "en": "Spanish city",
+          "es": "Ciudad española",
+          "ja": "スペインの都市"
+        }
       }
     ],
     "verbs": [
@@ -979,6 +1765,12 @@
     "category": "인사·자기소개·가족",
     "es": "Ella es mi prima preferida.",
     "ko": "그녀는 내가 가장 좋아하는 사촌이다.",
+    "translations": {
+      "ko": "그녀는 내가 가장 좋아하는 사촌이다.",
+      "en": "She is my favorite cousin.",
+      "es": "Ella es mi prima preferida.",
+      "ja": "彼女は私の一番好きな（女性の）いとこだ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s017.mp3",
       "male": "audio/es/male/s017.mp3"
@@ -987,32 +1779,77 @@
       {
         "word": "Ella",
         "pos": "인칭대명사",
-        "meaning": "그녀는",
-        "note": "3인칭 여성 단수 주격"
+        "meaning": {
+          "ko": "그녀는",
+          "en": "she",
+          "es": "ella",
+          "ja": "彼女は"
+        },
+        "note": {
+          "ko": "3인칭 여성 단수 주격",
+          "en": "3rd person feminine singular subject pronoun",
+          "es": "Pronombre sujeto de 3.ª persona del femenino singular",
+          "ja": "3人称女性単数主格"
+        }
       },
       {
         "word": "es",
         "pos": "동사",
-        "meaning": "~이다",
-        "note": "ser 3인칭 단수 현재"
+        "meaning": {
+          "ko": "~이다",
+          "en": "is / to be",
+          "es": "es / ser",
+          "ja": "〜だ、〜である"
+        },
+        "note": {
+          "ko": "ser 3인칭 단수 현재",
+          "en": "3rd person singular present of ser",
+          "es": "3.ª persona del singular del presente de ser",
+          "ja": "serの3人称単数現在"
+        }
       },
       {
         "word": "mi",
         "pos": "소유형용사",
-        "meaning": "나의",
+        "meaning": {
+          "ko": "나의",
+          "en": "my",
+          "es": "mi (posesivo)",
+          "ja": "私の"
+        },
         "note": ""
       },
       {
         "word": "prima",
         "pos": "명사",
-        "meaning": "사촌 (여성)",
-        "note": "la prima"
+        "meaning": {
+          "ko": "사촌 (여성)",
+          "en": "cousin (female)",
+          "es": "prima (mujer)",
+          "ja": "いとこ（女性）"
+        },
+        "note": {
+          "ko": "la prima",
+          "en": "la prima",
+          "es": "la prima",
+          "ja": "la prima"
+        }
       },
       {
         "word": "preferida",
         "pos": "형용사",
-        "meaning": "가장 좋아하는, 선호하는",
-        "note": "여성 단수"
+        "meaning": {
+          "ko": "가장 좋아하는, 선호하는",
+          "en": "favorite, preferred",
+          "es": "favorito, preferido",
+          "ja": "一番好きな、お気に入りの"
+        },
+        "note": {
+          "ko": "여성 단수",
+          "en": "Feminine singular",
+          "es": "Femenino singular",
+          "ja": "女性単数"
+        }
       }
     ],
     "verbs": [
@@ -1040,6 +1877,12 @@
     "category": "인사·자기소개·가족",
     "es": "¿A qué te dedicas?",
     "ko": "너는 무슨 일을 하니? (직업이 뭐니?)",
+    "translations": {
+      "ko": "너는 무슨 일을 하니? (직업이 뭐니?)",
+      "en": "What do you do for a living?",
+      "es": "¿A qué te dedicas?",
+      "ja": "君は何の仕事をしているの？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s018.mp3",
       "male": "audio/es/male/s018.mp3"
@@ -1048,26 +1891,61 @@
       {
         "word": "A",
         "pos": "전치사",
-        "meaning": "~에",
-        "note": "dedicarse a 구문에서 전치사 a 사용"
+        "meaning": {
+          "ko": "~에",
+          "en": "to, in, at",
+          "es": "a, en",
+          "ja": "〜に"
+        },
+        "note": {
+          "ko": "dedicarse a 구문에서 전치사 a 사용",
+          "en": "Preposition a used in the construction dedicarse a",
+          "es": "Preposición a usada en la construcción dedicarse a",
+          "ja": "dedicarse a構文で使われる前置詞a"
+        }
       },
       {
         "word": "qué",
         "pos": "의문사",
-        "meaning": "무엇",
+        "meaning": {
+          "ko": "무엇",
+          "en": "what",
+          "es": "qué",
+          "ja": "何"
+        },
         "note": ""
       },
       {
         "word": "te",
         "pos": "대명사",
-        "meaning": "너 자신을",
-        "note": "2인칭 단수 재귀대명사"
+        "meaning": {
+          "ko": "너 자신을",
+          "en": "yourself",
+          "es": "te (reflexivo)",
+          "ja": "君自身を"
+        },
+        "note": {
+          "ko": "2인칭 단수 재귀대명사",
+          "en": "2nd person singular reflexive pronoun",
+          "es": "Pronombre reflexivo de 2.ª persona del singular",
+          "ja": "2人称単数再帰代名詞"
+        }
       },
       {
         "word": "dedicas",
         "pos": "동사",
-        "meaning": "종사하다, 헌신하다",
-        "note": "dedicarse 2인칭 단수 현재"
+        "meaning": {
+          "ko": "종사하다, 헌신하다",
+          "en": "to work in, dedicate oneself to",
+          "es": "dedicarse a",
+          "ja": "従事する、専念する"
+        },
+        "note": {
+          "ko": "dedicarse 2인칭 단수 현재",
+          "en": "2nd person singular present of dedicarse",
+          "es": "2.ª persona del singular del presente de dedicarse",
+          "ja": "dedicarseの2人称単数現在"
+        }
       }
     ],
     "verbs": [
@@ -1095,6 +1973,12 @@
     "category": "인사·자기소개·가족",
     "es": "Somos una familia grande.",
     "ko": "우리는 대가족이다.",
+    "translations": {
+      "ko": "우리는 대가족이다.",
+      "en": "We are a big family.",
+      "es": "Somos una familia grande.",
+      "ja": "私たちは大家族だ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s019.mp3",
       "male": "audio/es/male/s019.mp3"
@@ -1103,26 +1987,66 @@
       {
         "word": "Somos",
         "pos": "동사",
-        "meaning": "우리는 ~이다",
-        "note": "ser 1인칭 복수 현재"
+        "meaning": {
+          "ko": "우리는 ~이다",
+          "en": "we are",
+          "es": "somos / estamos",
+          "ja": "私たちは〜だ"
+        },
+        "note": {
+          "ko": "ser 1인칭 복수 현재",
+          "en": "1st person plural present of ser",
+          "es": "1.ª persona del plural del presente de ser",
+          "ja": "serの1人称複数現在"
+        }
       },
       {
         "word": "una",
         "pos": "부정관사",
-        "meaning": "하나의",
-        "note": "여성 단수"
+        "meaning": {
+          "ko": "하나의",
+          "en": "a, one",
+          "es": "un, uno (artículo o numeral)",
+          "ja": "ひとつの"
+        },
+        "note": {
+          "ko": "여성 단수",
+          "en": "Feminine singular",
+          "es": "Femenino singular",
+          "ja": "女性単数"
+        }
       },
       {
         "word": "familia",
         "pos": "명사",
-        "meaning": "가족",
-        "note": "la familia"
+        "meaning": {
+          "ko": "가족",
+          "en": "family",
+          "es": "familia",
+          "ja": "家族"
+        },
+        "note": {
+          "ko": "la familia",
+          "en": "la familia",
+          "es": "la familia",
+          "ja": "la familia"
+        }
       },
       {
         "word": "grande",
         "pos": "형용사",
-        "meaning": "큰, 규모가 큰",
-        "note": "남녀 동형"
+        "meaning": {
+          "ko": "큰, 규모가 큰",
+          "en": "big, large",
+          "es": "grande, numeroso",
+          "ja": "大きい、大規模な"
+        },
+        "note": {
+          "ko": "남녀 동형",
+          "en": "Same form for masculine and feminine",
+          "es": "Misma forma para masculino y femenino",
+          "ja": "男女同形"
+        }
       }
     ],
     "verbs": [
@@ -1150,6 +2074,12 @@
     "category": "인사·자기소개·가족",
     "es": "Encantado de conocerte.",
     "ko": "너를 알게 되어 기뻐 (만나서 반가워).",
+    "translations": {
+      "ko": "너를 알게 되어 기뻐 (만나서 반가워).",
+      "en": "Pleased to meet you.",
+      "es": "Encantado de conocerte.",
+      "ja": "会えてうれしいよ（はじめまして）。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s020.mp3",
       "male": "audio/es/male/s020.mp3"
@@ -1158,20 +2088,45 @@
       {
         "word": "Encantado",
         "pos": "형용사/과거분사",
-        "meaning": "기쁜, 반가운",
-        "note": "남성 화자 기준 (여성 화자는 Encantada)"
+        "meaning": {
+          "ko": "기쁜, 반가운",
+          "en": "glad, happy, pleased",
+          "es": "encantado, contento",
+          "ja": "嬉しい、喜ばしい"
+        },
+        "note": {
+          "ko": "남성 화자 기준 (여성 화자는 Encantada)",
+          "en": "For a male speaker (female speaker says Encantada)",
+          "es": "Para hablante masculino (hablante femenina dice Encantada)",
+          "ja": "男性話者の場合（女性話者はEncantada）"
+        }
       },
       {
         "word": "de",
         "pos": "전치사",
-        "meaning": "~하게 되어",
+        "meaning": {
+          "ko": "~하게 되어",
+          "en": "to be / becoming",
+          "es": "de (infinitivo causativo)",
+          "ja": "〜して、〜になって"
+        },
         "note": ""
       },
       {
         "word": "conocerte",
         "pos": "동사원형+대명사",
-        "meaning": "너를 알다",
-        "note": "conocer + te"
+        "meaning": {
+          "ko": "너를 알다",
+          "en": "to know/meet you",
+          "es": "conocerte",
+          "ja": "君を知る"
+        },
+        "note": {
+          "ko": "conocer + te",
+          "en": "conocer + te",
+          "es": "conocer + te",
+          "ja": "conocer + te"
+        }
       }
     ],
     "verbs": [
@@ -1198,6 +2153,12 @@
     "category": "인사·자기소개·가족",
     "es": "Mi gato es blanco y negro.",
     "ko": "내 고양이는 흰색과 검은색이다.",
+    "translations": {
+      "ko": "내 고양이는 흰색과 검은색이다.",
+      "en": "My cat is black and white.",
+      "es": "Mi gato es blanco y negro.",
+      "ja": "私の猫は白と黒だ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s021.mp3",
       "male": "audio/es/male/s021.mp3"
@@ -1206,38 +2167,88 @@
       {
         "word": "Mi",
         "pos": "소유형용사",
-        "meaning": "나의",
+        "meaning": {
+          "ko": "나의",
+          "en": "my",
+          "es": "mi (posesivo)",
+          "ja": "私の"
+        },
         "note": ""
       },
       {
         "word": "gato",
         "pos": "명사",
-        "meaning": "고양이",
-        "note": "el gato"
+        "meaning": {
+          "ko": "고양이",
+          "en": "cat",
+          "es": "gato",
+          "ja": "猫"
+        },
+        "note": {
+          "ko": "el gato",
+          "en": "el gato",
+          "es": "el gato",
+          "ja": "el gato"
+        }
       },
       {
         "word": "es",
         "pos": "동사",
-        "meaning": "~이다",
-        "note": "ser 3인칭 단수 현재"
+        "meaning": {
+          "ko": "~이다",
+          "en": "is / to be",
+          "es": "es / ser",
+          "ja": "〜だ、〜である"
+        },
+        "note": {
+          "ko": "ser 3인칭 단수 현재",
+          "en": "3rd person singular present of ser",
+          "es": "3.ª persona del singular del presente de ser",
+          "ja": "serの3人称単数現在"
+        }
       },
       {
         "word": "blanco",
         "pos": "형용사",
-        "meaning": "흰색의",
-        "note": "남성 단수"
+        "meaning": {
+          "ko": "흰색의",
+          "en": "white",
+          "es": "blanco",
+          "ja": "白い"
+        },
+        "note": {
+          "ko": "남성 단수",
+          "en": "Masculine singular",
+          "es": "Masculino singular",
+          "ja": "男性単数"
+        }
       },
       {
         "word": "y",
         "pos": "접속사",
-        "meaning": "그리고",
+        "meaning": {
+          "ko": "그리고",
+          "en": "and",
+          "es": "y (conjunción)",
+          "ja": "そして、〜と"
+        },
         "note": ""
       },
       {
         "word": "negro",
         "pos": "형용사",
-        "meaning": "검은색의",
-        "note": "남성 단수"
+        "meaning": {
+          "ko": "검은색의",
+          "en": "black",
+          "es": "negro",
+          "ja": "黒い"
+        },
+        "note": {
+          "ko": "남성 단수",
+          "en": "Masculine singular",
+          "es": "Masculino singular",
+          "ja": "男性単数"
+        }
       }
     ],
     "verbs": [
@@ -1265,6 +2276,12 @@
     "category": "인사·자기소개·가족",
     "es": "¿Dónde trabajan tus padres?",
     "ko": "너의 부모님은 어디에서 일하시니?",
+    "translations": {
+      "ko": "너의 부모님은 어디에서 일하시니?",
+      "en": "Where do your parents work?",
+      "es": "¿Dónde trabajan tus padres?",
+      "ja": "君の両親はどこで働いているの？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s022.mp3",
       "male": "audio/es/male/s022.mp3"
@@ -1273,26 +2290,61 @@
       {
         "word": "¿Dónde...?",
         "pos": "의문사",
-        "meaning": "어디에서",
+        "meaning": {
+          "ko": "어디에서",
+          "en": "where",
+          "es": "dónde, en qué lugar",
+          "ja": "どこで"
+        },
         "note": ""
       },
       {
         "word": "trabajan",
         "pos": "동사",
-        "meaning": "그들은 일한다",
-        "note": "trabajar 3인칭 복수 현재"
+        "meaning": {
+          "ko": "그들은 일한다",
+          "en": "they work",
+          "es": "trabajan",
+          "ja": "彼らは働く"
+        },
+        "note": {
+          "ko": "trabajar 3인칭 복수 현재",
+          "en": "3rd person plural present of trabajar",
+          "es": "3.ª persona del plural del presente de trabajar",
+          "ja": "trabajarの3人称複数現在"
+        }
       },
       {
         "word": "tus",
         "pos": "소유형용사",
-        "meaning": "너의",
-        "note": "복수 명사 앞"
+        "meaning": {
+          "ko": "너의",
+          "en": "your",
+          "es": "tu (posesivo)",
+          "ja": "君の"
+        },
+        "note": {
+          "ko": "복수 명사 앞",
+          "en": "Before a plural noun",
+          "es": "Delante de un sustantivo plural",
+          "ja": "複数名詞の前"
+        }
       },
       {
         "word": "padres",
         "pos": "명사",
-        "meaning": "부모님",
-        "note": "los padres"
+        "meaning": {
+          "ko": "부모님",
+          "en": "parents",
+          "es": "padres",
+          "ja": "両親"
+        },
+        "note": {
+          "ko": "los padres",
+          "en": "los padres",
+          "es": "los padres",
+          "ja": "los padres"
+        }
       }
     ],
     "verbs": [
@@ -1320,6 +2372,12 @@
     "category": "인사·자기소개·가족",
     "es": "No tengo hermanos, soy hijo único.",
     "ko": "나는 형제가 없어, 외동아들이야.",
+    "translations": {
+      "ko": "나는 형제가 없어, 외동아들이야.",
+      "en": "I don't have any siblings; I'm an only child.",
+      "es": "No tengo hermanos, soy hijo único.",
+      "ja": "兄弟はいなくて、一人っ子だよ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s023.mp3",
       "male": "audio/es/male/s023.mp3"
@@ -1328,38 +2386,98 @@
       {
         "word": "No",
         "pos": "부사",
-        "meaning": "아니다, 안 한다",
-        "note": "부정어"
+        "meaning": {
+          "ko": "아니다, 안 한다",
+          "en": "no, not",
+          "es": "no (negación)",
+          "ja": "いいえ、〜しない"
+        },
+        "note": {
+          "ko": "부정어",
+          "en": "Negation word",
+          "es": "Adverbio de negación",
+          "ja": "否定語"
+        }
       },
       {
         "word": "tengo",
         "pos": "동사",
-        "meaning": "나는 가지고 있다",
-        "note": "tener 1인칭 단수 현재"
+        "meaning": {
+          "ko": "나는 가지고 있다",
+          "en": "I have",
+          "es": "tengo",
+          "ja": "私は持っている"
+        },
+        "note": {
+          "ko": "tener 1인칭 단수 현재",
+          "en": "1st person singular present of tener",
+          "es": "1.ª persona del singular del presente de tener",
+          "ja": "tenerの1人称単数現在"
+        }
       },
       {
         "word": "hermanos",
         "pos": "명사",
-        "meaning": "형제들",
-        "note": "el hermano의 복수형"
+        "meaning": {
+          "ko": "형제들",
+          "en": "siblings, brothers",
+          "es": "hermanos",
+          "ja": "兄弟たち"
+        },
+        "note": {
+          "ko": "el hermano의 복수형",
+          "en": "Plural of el hermano",
+          "es": "Plural de el hermano",
+          "ja": "el hermanoの複数形"
+        }
       },
       {
         "word": "soy",
         "pos": "동사",
-        "meaning": "나는 ~이다",
-        "note": "ser 1인칭 단수 현재"
+        "meaning": {
+          "ko": "나는 ~이다",
+          "en": "I am",
+          "es": "soy / estoy",
+          "ja": "私は〜だ"
+        },
+        "note": {
+          "ko": "ser 1인칭 단수 현재",
+          "en": "1st person singular present of ser",
+          "es": "1.ª persona del singular del presente de ser",
+          "ja": "serの1人称単数現在"
+        }
       },
       {
         "word": "hijo",
         "pos": "명사",
-        "meaning": "아들",
-        "note": "el hijo"
+        "meaning": {
+          "ko": "아들",
+          "en": "son",
+          "es": "hijo",
+          "ja": "息子"
+        },
+        "note": {
+          "ko": "el hijo",
+          "en": "el hijo",
+          "es": "el hijo",
+          "ja": "el hijo"
+        }
       },
       {
         "word": "único",
         "pos": "형용사",
-        "meaning": "유일한, 외동의",
-        "note": "hijo único = 외동아들"
+        "meaning": {
+          "ko": "유일한, 외동의",
+          "en": "only (child), sole",
+          "es": "único",
+          "ja": "唯一の、一人っ子の"
+        },
+        "note": {
+          "ko": "hijo único = 외동아들",
+          "en": "hijo único = only son",
+          "es": "hijo único = único hijo varón",
+          "ja": "hijo único＝一人息子"
+        }
       }
     ],
     "verbs": [
@@ -1402,6 +2520,12 @@
     "category": "인사·자기소개·가족",
     "es": "¿Cuál es tu número de teléfono?",
     "ko": "너의 전화번호는 몇 번이니?",
+    "translations": {
+      "ko": "너의 전화번호는 몇 번이니?",
+      "en": "What is your phone number?",
+      "es": "¿Cuál es tu número de teléfono?",
+      "ja": "君の電話番号は何番？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s024.mp3",
       "male": "audio/es/male/s024.mp3"
@@ -1410,38 +2534,88 @@
       {
         "word": "¿Cuál...?",
         "pos": "의문사",
-        "meaning": "어느 것, 무엇",
-        "note": "선택 또는 특정 정보를 물음"
+        "meaning": {
+          "ko": "어느 것, 무엇",
+          "en": "which, what",
+          "es": "cuál, qué",
+          "ja": "どれ、何"
+        },
+        "note": {
+          "ko": "선택 또는 특정 정보를 물음",
+          "en": "Asks for a choice or specific information",
+          "es": "Pregunta por una elección o información específica",
+          "ja": "選択または特定の情報を尋ねる"
+        }
       },
       {
         "word": "es",
         "pos": "동사",
-        "meaning": "~이다",
-        "note": "ser 3인칭 단수 현재"
+        "meaning": {
+          "ko": "~이다",
+          "en": "is / to be",
+          "es": "es / ser",
+          "ja": "〜だ、〜である"
+        },
+        "note": {
+          "ko": "ser 3인칭 단수 현재",
+          "en": "3rd person singular present of ser",
+          "es": "3.ª persona del singular del presente de ser",
+          "ja": "serの3人称単数現在"
+        }
       },
       {
         "word": "tu",
         "pos": "소유형용사",
-        "meaning": "너의",
+        "meaning": {
+          "ko": "너의",
+          "en": "your",
+          "es": "tu (posesivo)",
+          "ja": "君の"
+        },
         "note": ""
       },
       {
         "word": "número",
         "pos": "명사",
-        "meaning": "번호, 숫자",
-        "note": "el número"
+        "meaning": {
+          "ko": "번호, 숫자",
+          "en": "number",
+          "es": "número",
+          "ja": "番号、数字"
+        },
+        "note": {
+          "ko": "el número",
+          "en": "el número",
+          "es": "el número",
+          "ja": "el número"
+        }
       },
       {
         "word": "de",
         "pos": "전치사",
-        "meaning": "~의",
+        "meaning": {
+          "ko": "~의",
+          "en": "of",
+          "es": "de",
+          "ja": "〜の"
+        },
         "note": ""
       },
       {
         "word": "teléfono",
         "pos": "명사",
-        "meaning": "전화",
-        "note": "el teléfono"
+        "meaning": {
+          "ko": "전화",
+          "en": "telephone, phone",
+          "es": "teléfono",
+          "ja": "電話"
+        },
+        "note": {
+          "ko": "el teléfono",
+          "en": "el teléfono",
+          "es": "el teléfono",
+          "ja": "el teléfono"
+        }
       }
     ],
     "verbs": [
@@ -1469,6 +2643,12 @@
     "category": "인사·자기소개·가족",
     "es": "Buenos días, ¿cómo está usted?",
     "ko": "좋은 아침입니다, 어떻게 지내세요? (존댓말)",
+    "translations": {
+      "ko": "좋은 아침입니다, 어떻게 지내세요? (존댓말)",
+      "en": "Good morning, how are you?",
+      "es": "Buenos días, ¿cómo está usted?",
+      "ja": "おはようございます、お元気ですか？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s025.mp3",
       "male": "audio/es/male/s025.mp3"
@@ -1477,32 +2657,77 @@
       {
         "word": "Buenos",
         "pos": "형용사",
-        "meaning": "좋은",
-        "note": "남성 복수형"
+        "meaning": {
+          "ko": "좋은",
+          "en": "good",
+          "es": "bueno, buen",
+          "ja": "良い"
+        },
+        "note": {
+          "ko": "남성 복수형",
+          "en": "Masculine plural",
+          "es": "Masculino plural",
+          "ja": "男性複数形"
+        }
       },
       {
         "word": "días",
         "pos": "명사",
-        "meaning": "날, 아침",
-        "note": "Buenos días = 아침 인사"
+        "meaning": {
+          "ko": "날, 아침",
+          "en": "day, morning",
+          "es": "día, mañana",
+          "ja": "日、朝"
+        },
+        "note": {
+          "ko": "Buenos días = 아침 인사",
+          "en": "Buenos días = morning greeting",
+          "es": "Buenos días = saludo matutino",
+          "ja": "Buenos días＝朝の挨拶"
+        }
       },
       {
         "word": "cómo",
         "pos": "의문사",
-        "meaning": "어떻게",
+        "meaning": {
+          "ko": "어떻게",
+          "en": "how",
+          "es": "cómo",
+          "ja": "どうやって、どのように"
+        },
         "note": ""
       },
       {
         "word": "está",
         "pos": "동사",
-        "meaning": "~한 상태이다",
-        "note": "estar 3인칭 단수 현재, 당신(usted) 주어"
+        "meaning": {
+          "ko": "~한 상태이다",
+          "en": "is (state/location)",
+          "es": "está (verbo estar)",
+          "ja": "〜の状態だ"
+        },
+        "note": {
+          "ko": "estar 3인칭 단수 현재, 당신(usted) 주어",
+          "en": "3rd person singular present of estar with subject usted",
+          "es": "3.ª persona del singular del presente de estar con usted",
+          "ja": "estarの3人称単数現在、主語はusted"
+        }
       },
       {
         "word": "usted",
         "pos": "인칭대명사",
-        "meaning": "당신",
-        "note": "3인칭 단수 존칭 주격"
+        "meaning": {
+          "ko": "당신",
+          "en": "you (formal)",
+          "es": "usted",
+          "ja": "あなた"
+        },
+        "note": {
+          "ko": "3인칭 단수 존칭 주격",
+          "en": "3rd person singular formal subject pronoun",
+          "es": "Pronombre sujeto formal de 3.ª persona del singular",
+          "ja": "3人称単数敬称主格"
+        }
       }
     ],
     "verbs": [
@@ -1530,6 +2755,12 @@
     "category": "위치·존재 estar/hay",
     "es": "¿Dónde está el libro?",
     "ko": "책이 어디에 있나요?",
+    "translations": {
+      "ko": "책이 어디에 있나요?",
+      "en": "Where is the book?",
+      "es": "¿Dónde está el libro?",
+      "ja": "本はどこにありますか？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s026.mp3",
       "male": "audio/es/male/s026.mp3"
@@ -1538,26 +2769,61 @@
       {
         "word": "¿Dónde...?",
         "pos": "의문사",
-        "meaning": "어디에",
+        "meaning": {
+          "ko": "어디에",
+          "en": "where",
+          "es": "dónde",
+          "ja": "どこに"
+        },
         "note": ""
       },
       {
         "word": "está",
         "pos": "동사",
-        "meaning": "있다",
-        "note": "estar 3인칭 단수 현재"
+        "meaning": {
+          "ko": "있다",
+          "en": "to be (located) / exist",
+          "es": "estar / haber",
+          "ja": "ある、いる"
+        },
+        "note": {
+          "ko": "estar 3인칭 단수 현재",
+          "en": "3rd person singular present of estar",
+          "es": "3.ª persona del singular del presente de estar",
+          "ja": "estarの3人称単数現在"
+        }
       },
       {
         "word": "el",
         "pos": "정관사",
-        "meaning": "그",
-        "note": "남성 단수"
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
+        "note": {
+          "ko": "남성 단수",
+          "en": "Masculine singular",
+          "es": "Masculino singular",
+          "ja": "男性単数"
+        }
       },
       {
         "word": "libro",
         "pos": "명사",
-        "meaning": "책",
-        "note": "el libro"
+        "meaning": {
+          "ko": "책",
+          "en": "book",
+          "es": "libro",
+          "ja": "本"
+        },
+        "note": {
+          "ko": "el libro",
+          "en": "el libro",
+          "es": "el libro",
+          "ja": "el libro"
+        }
       }
     ],
     "verbs": [
@@ -1585,6 +2851,12 @@
     "category": "위치·존재 estar/hay",
     "es": "El perro está debajo de la mesa.",
     "ko": "개가 탁자 아래에 있다.",
+    "translations": {
+      "ko": "개가 탁자 아래에 있다.",
+      "en": "The dog is under the table.",
+      "es": "El perro está debajo de la mesa.",
+      "ja": "犬はテーブルの下にいる。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s027.mp3",
       "male": "audio/es/male/s027.mp3"
@@ -1593,38 +2865,93 @@
       {
         "word": "El",
         "pos": "정관사",
-        "meaning": "그",
-        "note": "남성 단수"
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
+        "note": {
+          "ko": "남성 단수",
+          "en": "Masculine singular",
+          "es": "Masculino singular",
+          "ja": "男性単数"
+        }
       },
       {
         "word": "perro",
         "pos": "명사",
-        "meaning": "개",
-        "note": "el perro"
+        "meaning": {
+          "ko": "개",
+          "en": "dog",
+          "es": "perro",
+          "ja": "犬"
+        },
+        "note": {
+          "ko": "el perro",
+          "en": "el perro",
+          "es": "el perro",
+          "ja": "el perro"
+        }
       },
       {
         "word": "está",
         "pos": "동사",
-        "meaning": "있다",
-        "note": "estar 3인칭 단수 현재"
+        "meaning": {
+          "ko": "있다",
+          "en": "to be (located) / exist",
+          "es": "estar / haber",
+          "ja": "ある、いる"
+        },
+        "note": {
+          "ko": "estar 3인칭 단수 현재",
+          "en": "3rd person singular present of estar",
+          "es": "3.ª persona del singular del presente de estar",
+          "ja": "estarの3人称単数現在"
+        }
       },
       {
         "word": "debajo de",
         "pos": "전치사구",
-        "meaning": "~ 아래에",
+        "meaning": {
+          "ko": "~ 아래에",
+          "en": "under, below",
+          "es": "debajo de",
+          "ja": "〜の下に"
+        },
         "note": ""
       },
       {
         "word": "la",
         "pos": "정관사",
-        "meaning": "그",
-        "note": "여성 단수"
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
+        "note": {
+          "ko": "여성 단수",
+          "en": "Feminine singular",
+          "es": "Femenino singular",
+          "ja": "女性単数"
+        }
       },
       {
         "word": "mesa",
         "pos": "명사",
-        "meaning": "탁자, 테이블",
-        "note": "la mesa"
+        "meaning": {
+          "ko": "탁자, 테이블",
+          "en": "table",
+          "es": "mesa",
+          "ja": "テーブル、机"
+        },
+        "note": {
+          "ko": "la mesa",
+          "en": "la mesa",
+          "es": "la mesa",
+          "ja": "la mesa"
+        }
       }
     ],
     "verbs": [
@@ -1652,6 +2979,12 @@
     "category": "위치·존재 estar/hay",
     "es": "Hay muchos libros en la biblioteca.",
     "ko": "도서관에는 책이 많이 있다.",
+    "translations": {
+      "ko": "도서관에는 책이 많이 있다.",
+      "en": "There are many books in the library.",
+      "es": "Hay muchos libros en la biblioteca.",
+      "ja": "図書館にはたくさんの本がある。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s028.mp3",
       "male": "audio/es/male/s028.mp3"
@@ -1660,38 +2993,93 @@
       {
         "word": "Hay",
         "pos": "동사",
-        "meaning": "(불특정 대상이) 있다",
-        "note": "haber의 비인칭 현재형"
+        "meaning": {
+          "ko": "(불특정 대상이) 있다",
+          "en": "there is / there are",
+          "es": "hay (impersonal)",
+          "ja": "（不特定のものが）ある・いる"
+        },
+        "note": {
+          "ko": "haber의 비인칭 현재형",
+          "en": "Impersonal present form of haber",
+          "es": "Forma impersonal del presente de haber",
+          "ja": "haberの非人称現在形"
+        }
       },
       {
         "word": "muchos",
         "pos": "형용사",
-        "meaning": "많은",
-        "note": "남성 복수형"
+        "meaning": {
+          "ko": "많은",
+          "en": "many, a lot of",
+          "es": "muchos, muchas",
+          "ja": "たくさんの"
+        },
+        "note": {
+          "ko": "남성 복수형",
+          "en": "Masculine plural",
+          "es": "Masculino plural",
+          "ja": "男性複数形"
+        }
       },
       {
         "word": "libros",
         "pos": "명사",
-        "meaning": "책들",
-        "note": "el libro의 복수형"
+        "meaning": {
+          "ko": "책들",
+          "en": "books",
+          "es": "libros",
+          "ja": "本（複数）"
+        },
+        "note": {
+          "ko": "el libro의 복수형",
+          "en": "Plural of el libro",
+          "es": "Plural de el libro",
+          "ja": "el libroの複数形"
+        }
       },
       {
         "word": "en",
         "pos": "전치사",
-        "meaning": "~에, ~안에",
+        "meaning": {
+          "ko": "~에, ~안에",
+          "en": "in, inside",
+          "es": "en, dentro de",
+          "ja": "〜に、〜の中に"
+        },
         "note": ""
       },
       {
         "word": "la",
         "pos": "정관사",
-        "meaning": "그",
-        "note": "여성 단수"
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
+        "note": {
+          "ko": "여성 단수",
+          "en": "Feminine singular",
+          "es": "Femenino singular",
+          "ja": "女性単数"
+        }
       },
       {
         "word": "biblioteca",
         "pos": "명사",
-        "meaning": "도서관",
-        "note": "la biblioteca"
+        "meaning": {
+          "ko": "도서관",
+          "en": "library",
+          "es": "biblioteca",
+          "ja": "図書館"
+        },
+        "note": {
+          "ko": "la biblioteca",
+          "en": "la biblioteca",
+          "es": "la biblioteca",
+          "ja": "la biblioteca"
+        }
       }
     ],
     "verbs": [
@@ -1711,6 +3099,12 @@
     "category": "위치·존재 estar/hay",
     "es": "¿Hay un supermercado cerca de aquí?",
     "ko": "이 근처에 슈퍼마켓이 있나요?",
+    "translations": {
+      "ko": "이 근처에 슈퍼마켓이 있나요?",
+      "en": "Is there a supermarket near here?",
+      "es": "¿Hay un supermercado cerca de aquí?",
+      "ja": "この近くにスーパーはありますか？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s029.mp3",
       "male": "audio/es/male/s029.mp3"
@@ -1719,31 +3113,66 @@
       {
         "word": "¿Hay...?",
         "pos": "동사",
-        "meaning": "있습니까?",
-        "note": "haber 비인칭 현재형"
+        "meaning": {
+          "ko": "있습니까?",
+          "en": "is there? / are there?",
+          "es": "¿hay? / ¿está?",
+          "ja": "ありますか／いますか？"
+        },
+        "note": {
+          "ko": "haber 비인칭 현재형",
+          "en": "Impersonal present of haber",
+          "es": "Forma impersonal del presente de haber",
+          "ja": "haberの非人称現在形"
+        }
       },
       {
         "word": "un",
         "pos": "부정관사",
-        "meaning": "하나의",
+        "meaning": {
+          "ko": "하나의",
+          "en": "a, one",
+          "es": "un, uno (artículo o numeral)",
+          "ja": "ひとつの"
+        },
         "note": ""
       },
       {
         "word": "supermercado",
         "pos": "명사",
-        "meaning": "슈퍼마켓",
-        "note": "el supermercado"
+        "meaning": {
+          "ko": "슈퍼마켓",
+          "en": "supermarket",
+          "es": "supermercado",
+          "ja": "スーパーマーケット"
+        },
+        "note": {
+          "ko": "el supermercado",
+          "en": "el supermercado",
+          "es": "el supermercado",
+          "ja": "el supermercado"
+        }
       },
       {
         "word": "cerca de",
         "pos": "전치사구",
-        "meaning": "~ 근처에",
+        "meaning": {
+          "ko": "~ 근처에",
+          "en": "near, close to",
+          "es": "cerca de",
+          "ja": "〜の近くに"
+        },
         "note": ""
       },
       {
         "word": "aquí",
         "pos": "부사",
-        "meaning": "여기, 이곳",
+        "meaning": {
+          "ko": "여기, 이곳",
+          "en": "here",
+          "es": "aquí, acá",
+          "ja": "ここ、この場所"
+        },
         "note": ""
       }
     ],
@@ -1764,6 +3193,12 @@
     "category": "위치·존재 estar/hay",
     "es": "La cocina está al lado del salón.",
     "ko": "주방은 거실 옆에 있다.",
+    "translations": {
+      "ko": "주방은 거실 옆에 있다.",
+      "en": "The kitchen is next to the living room.",
+      "es": "La cocina está al lado del salón.",
+      "ja": "キッチンはリビングの隣にある。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s030.mp3",
       "male": "audio/es/male/s030.mp3"
@@ -1772,32 +3207,82 @@
       {
         "word": "La",
         "pos": "정관사",
-        "meaning": "그",
-        "note": "여성 단수"
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
+        "note": {
+          "ko": "여성 단수",
+          "en": "Feminine singular",
+          "es": "Femenino singular",
+          "ja": "女性単数"
+        }
       },
       {
         "word": "cocina",
         "pos": "명사",
-        "meaning": "주방, 부엌",
-        "note": "la cocina"
+        "meaning": {
+          "ko": "주방, 부엌",
+          "en": "kitchen",
+          "es": "cocina",
+          "ja": "台所、キッチン"
+        },
+        "note": {
+          "ko": "la cocina",
+          "en": "la cocina",
+          "es": "la cocina",
+          "ja": "la cocina"
+        }
       },
       {
         "word": "está",
         "pos": "동사",
-        "meaning": "있다",
-        "note": "estar 3인칭 단수 현재"
+        "meaning": {
+          "ko": "있다",
+          "en": "to be (located) / exist",
+          "es": "estar / haber",
+          "ja": "ある、いる"
+        },
+        "note": {
+          "ko": "estar 3인칭 단수 현재",
+          "en": "3rd person singular present of estar",
+          "es": "3.ª persona del singular del presente de estar",
+          "ja": "estarの3人称単数現在"
+        }
       },
       {
         "word": "al lado de",
         "pos": "전치사구",
-        "meaning": "~ 옆에",
-        "note": "de + el = del 축약"
+        "meaning": {
+          "ko": "~ 옆에",
+          "en": "next to, beside",
+          "es": "al lado de",
+          "ja": "〜の隣に"
+        },
+        "note": {
+          "ko": "de + el = del 축약",
+          "en": "Contraction of de + el = del",
+          "es": "Contracción de de + el = del",
+          "ja": "de + el = del の縮約"
+        }
       },
       {
         "word": "salón",
         "pos": "명사",
-        "meaning": "거실",
-        "note": "el salón"
+        "meaning": {
+          "ko": "거실",
+          "en": "living room",
+          "es": "salón, sala de estar",
+          "ja": "居間、リビング"
+        },
+        "note": {
+          "ko": "el salón",
+          "en": "el salón",
+          "es": "el salón",
+          "ja": "el salón"
+        }
       }
     ],
     "verbs": [
@@ -1825,6 +3310,12 @@
     "category": "위치·존재 estar/hay",
     "es": "Mis llaves están encima de la mesa.",
     "ko": "내 열쇠들은 탁자 위에 있다.",
+    "translations": {
+      "ko": "내 열쇠들은 탁자 위에 있다.",
+      "en": "My keys are on top of the table.",
+      "es": "Mis llaves están encima de la mesa.",
+      "ja": "私の鍵はテーブルの上にある。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s031.mp3",
       "male": "audio/es/male/s031.mp3"
@@ -1833,38 +3324,93 @@
       {
         "word": "Mis",
         "pos": "소유형용사",
-        "meaning": "나의",
-        "note": "복수 명사 앞"
+        "meaning": {
+          "ko": "나의",
+          "en": "my",
+          "es": "mi (posesivo)",
+          "ja": "私の"
+        },
+        "note": {
+          "ko": "복수 명사 앞",
+          "en": "Before a plural noun",
+          "es": "Delante de un sustantivo plural",
+          "ja": "複数名詞の前"
+        }
       },
       {
         "word": "llaves",
         "pos": "명사",
-        "meaning": "열쇠들",
-        "note": "la llave의 복수형"
+        "meaning": {
+          "ko": "열쇠들",
+          "en": "keys",
+          "es": "llaves",
+          "ja": "鍵（複数）"
+        },
+        "note": {
+          "ko": "la llave의 복수형",
+          "en": "Plural of la llave",
+          "es": "Plural de la llave",
+          "ja": "la llaveの複数形"
+        }
       },
       {
         "word": "están",
         "pos": "동사",
-        "meaning": "있다",
-        "note": "estar 3인칭 복수 현재"
+        "meaning": {
+          "ko": "있다",
+          "en": "to be (located) / exist",
+          "es": "estar / haber",
+          "ja": "ある、いる"
+        },
+        "note": {
+          "ko": "estar 3인칭 복수 현재",
+          "en": "3rd person plural present of estar",
+          "es": "3.ª persona del plural del presente de estar",
+          "ja": "estarの3人称複数現在"
+        }
       },
       {
         "word": "encima de",
         "pos": "전치사구",
-        "meaning": "~ 위에",
+        "meaning": {
+          "ko": "~ 위에",
+          "en": "on, above",
+          "es": "encima de, sobre",
+          "ja": "〜の上に"
+        },
         "note": ""
       },
       {
         "word": "la",
         "pos": "정관사",
-        "meaning": "그",
-        "note": "여성 단수"
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
+        "note": {
+          "ko": "여성 단수",
+          "en": "Feminine singular",
+          "es": "Femenino singular",
+          "ja": "女性単数"
+        }
       },
       {
         "word": "mesa",
         "pos": "명사",
-        "meaning": "탁자",
-        "note": "la mesa"
+        "meaning": {
+          "ko": "탁자",
+          "en": "table",
+          "es": "mesa",
+          "ja": "テーブル"
+        },
+        "note": {
+          "ko": "la mesa",
+          "en": "la mesa",
+          "es": "la mesa",
+          "ja": "la mesa"
+        }
       }
     ],
     "verbs": [
@@ -1892,6 +3438,12 @@
     "category": "위치·존재 estar/hay",
     "es": "En mi habitación hay una cama y un armario.",
     "ko": "내 방에는 침대 하나와 옷장 하나가 있다.",
+    "translations": {
+      "ko": "내 방에는 침대 하나와 옷장 하나가 있다.",
+      "en": "In my room there is a bed and a wardrobe.",
+      "es": "En mi habitación hay una cama y un armario.",
+      "ja": "私の部屋にはベッドとクローゼットが一つずつある。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s032.mp3",
       "male": "audio/es/male/s032.mp3"
@@ -1900,56 +3452,131 @@
       {
         "word": "En",
         "pos": "전치사",
-        "meaning": "~ 안에, ~에",
+        "meaning": {
+          "ko": "~ 안에, ~에",
+          "en": "in, inside",
+          "es": "en, dentro de",
+          "ja": "〜の中に、〜に"
+        },
         "note": ""
       },
       {
         "word": "mi",
         "pos": "소유형용사",
-        "meaning": "나의",
+        "meaning": {
+          "ko": "나의",
+          "en": "my",
+          "es": "mi (posesivo)",
+          "ja": "私の"
+        },
         "note": ""
       },
       {
         "word": "habitación",
         "pos": "명사",
-        "meaning": "방, 침실",
-        "note": "la habitación"
+        "meaning": {
+          "ko": "방, 침실",
+          "en": "room, bedroom",
+          "es": "habitación, dormitorio",
+          "ja": "部屋、寝室"
+        },
+        "note": {
+          "ko": "la habitación",
+          "en": "la habitación",
+          "es": "la habitación",
+          "ja": "la habitación"
+        }
       },
       {
         "word": "hay",
         "pos": "동사",
-        "meaning": "있다",
-        "note": "haber 비인칭 현재형"
+        "meaning": {
+          "ko": "있다",
+          "en": "to be (located) / exist",
+          "es": "estar / haber",
+          "ja": "ある、いる"
+        },
+        "note": {
+          "ko": "haber 비인칭 현재형",
+          "en": "Impersonal present of haber",
+          "es": "Forma impersonal del presente de haber",
+          "ja": "haberの非人称現在形"
+        }
       },
       {
         "word": "una",
         "pos": "부정관사",
-        "meaning": "하나의",
-        "note": "여성 단수"
+        "meaning": {
+          "ko": "하나의",
+          "en": "a, one",
+          "es": "un, uno (artículo o numeral)",
+          "ja": "ひとつの"
+        },
+        "note": {
+          "ko": "여성 단수",
+          "en": "Feminine singular",
+          "es": "Femenino singular",
+          "ja": "女性単数"
+        }
       },
       {
         "word": "cama",
         "pos": "명사",
-        "meaning": "침대",
-        "note": "la cama"
+        "meaning": {
+          "ko": "침대",
+          "en": "bed",
+          "es": "cama",
+          "ja": "ベッド"
+        },
+        "note": {
+          "ko": "la cama",
+          "en": "la cama",
+          "es": "la cama",
+          "ja": "la cama"
+        }
       },
       {
         "word": "y",
         "pos": "접속사",
-        "meaning": "그리고",
+        "meaning": {
+          "ko": "그리고",
+          "en": "and",
+          "es": "y (conjunción)",
+          "ja": "そして、〜と"
+        },
         "note": ""
       },
       {
         "word": "un",
         "pos": "부정관사",
-        "meaning": "하나의",
-        "note": "남성 단수"
+        "meaning": {
+          "ko": "하나의",
+          "en": "a, one",
+          "es": "un, uno (artículo o numeral)",
+          "ja": "ひとつの"
+        },
+        "note": {
+          "ko": "남성 단수",
+          "en": "Masculine singular",
+          "es": "Masculino singular",
+          "ja": "男性単数"
+        }
       },
       {
         "word": "armario",
         "pos": "명사",
-        "meaning": "옷장, 장롱",
-        "note": "el armario"
+        "meaning": {
+          "ko": "옷장, 장롱",
+          "en": "wardrobe, closet",
+          "es": "armario, ropero",
+          "ja": "タンス、クローゼット"
+        },
+        "note": {
+          "ko": "el armario",
+          "en": "el armario",
+          "es": "el armario",
+          "ja": "el armario"
+        }
       }
     ],
     "verbs": [
@@ -1969,6 +3596,12 @@
     "category": "위치·존재 estar/hay",
     "es": "¿Dónde están tus padres ahora?",
     "ko": "너의 부모님은 지금 어디에 계시니?",
+    "translations": {
+      "ko": "너의 부모님은 지금 어디에 계시니?",
+      "en": "Where are your parents now?",
+      "es": "¿Dónde están tus padres ahora?",
+      "ja": "君の両親は今どこにいるの？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s033.mp3",
       "male": "audio/es/male/s033.mp3"
@@ -1977,31 +3610,71 @@
       {
         "word": "¿Dónde...?",
         "pos": "의문사",
-        "meaning": "어디에",
+        "meaning": {
+          "ko": "어디에",
+          "en": "where",
+          "es": "dónde",
+          "ja": "どこに"
+        },
         "note": ""
       },
       {
         "word": "están",
         "pos": "동사",
-        "meaning": "있다, 계시다",
-        "note": "estar 3인칭 복수 현재"
+        "meaning": {
+          "ko": "있다, 계시다",
+          "en": "is / to be (location)",
+          "es": "está / estar",
+          "ja": "ある、いる、いらっしゃる"
+        },
+        "note": {
+          "ko": "estar 3인칭 복수 현재",
+          "en": "3rd person plural present of estar",
+          "es": "3.ª persona del plural del presente de estar",
+          "ja": "estarの3人称複数現在"
+        }
       },
       {
         "word": "tus",
         "pos": "소유형용사",
-        "meaning": "너의",
-        "note": "복수"
+        "meaning": {
+          "ko": "너의",
+          "en": "your",
+          "es": "tu (posesivo)",
+          "ja": "君の"
+        },
+        "note": {
+          "ko": "복수",
+          "en": "Plural",
+          "es": "Plural",
+          "ja": "複数"
+        }
       },
       {
         "word": "padres",
         "pos": "명사",
-        "meaning": "부모님",
-        "note": "los padres"
+        "meaning": {
+          "ko": "부모님",
+          "en": "parents",
+          "es": "padres",
+          "ja": "両親"
+        },
+        "note": {
+          "ko": "los padres",
+          "en": "los padres",
+          "es": "los padres",
+          "ja": "los padres"
+        }
       },
       {
         "word": "ahora",
         "pos": "부사",
-        "meaning": "지금",
+        "meaning": {
+          "ko": "지금",
+          "en": "now",
+          "es": "ahora",
+          "ja": "今"
+        },
         "note": ""
       }
     ],
@@ -2030,6 +3703,12 @@
     "category": "위치·존재 estar/hay",
     "es": "El banco está entre el correo y la farmacia.",
     "ko": "은행은 우체국과 약국 사이에 있다.",
+    "translations": {
+      "ko": "은행은 우체국과 약국 사이에 있다.",
+      "en": "The bank is between the post office and the pharmacy.",
+      "es": "El banco está entre el correo y la farmacia.",
+      "ja": "銀行は郵便局と薬局の間にある。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s034.mp3",
       "male": "audio/es/male/s034.mp3"
@@ -2038,50 +3717,125 @@
       {
         "word": "El",
         "pos": "정관사",
-        "meaning": "그",
-        "note": "남성 단수"
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
+        "note": {
+          "ko": "남성 단수",
+          "en": "Masculine singular",
+          "es": "Masculino singular",
+          "ja": "男性単数"
+        }
       },
       {
         "word": "banco",
         "pos": "명사",
-        "meaning": "은행",
-        "note": "el banco"
+        "meaning": {
+          "ko": "은행",
+          "en": "bank",
+          "es": "banco (entidad financiera)",
+          "ja": "銀行"
+        },
+        "note": {
+          "ko": "el banco",
+          "en": "el banco",
+          "es": "el banco",
+          "ja": "el banco"
+        }
       },
       {
         "word": "está",
         "pos": "동사",
-        "meaning": "있다",
-        "note": "estar 3인칭 단수 현재"
+        "meaning": {
+          "ko": "있다",
+          "en": "to be (located) / exist",
+          "es": "estar / haber",
+          "ja": "ある、いる"
+        },
+        "note": {
+          "ko": "estar 3인칭 단수 현재",
+          "en": "3rd person singular present of estar",
+          "es": "3.ª persona del singular del presente de estar",
+          "ja": "estarの3人称単数現在"
+        }
       },
       {
         "word": "entre",
         "pos": "전치사",
-        "meaning": "~ 사이에",
-        "note": "entre A y B"
+        "meaning": {
+          "ko": "~ 사이에",
+          "en": "between, among",
+          "es": "entre",
+          "ja": "〜の間に"
+        },
+        "note": {
+          "ko": "entre A y B",
+          "en": "entre A y B (between A and B)",
+          "es": "entre A y B",
+          "ja": "entre A y B（AとBの間）"
+        }
       },
       {
         "word": "correo",
         "pos": "명사",
-        "meaning": "우체국, 우편",
-        "note": "el correo"
+        "meaning": {
+          "ko": "우체국, 우편",
+          "en": "post office, mail",
+          "es": "correos, oficina postal",
+          "ja": "郵便局、郵便"
+        },
+        "note": {
+          "ko": "el correo",
+          "en": "el correo",
+          "es": "el correo",
+          "ja": "el correo"
+        }
       },
       {
         "word": "y",
         "pos": "접속사",
-        "meaning": "그리고",
+        "meaning": {
+          "ko": "그리고",
+          "en": "and",
+          "es": "y (conjunción)",
+          "ja": "そして、〜と"
+        },
         "note": ""
       },
       {
         "word": "la",
         "pos": "정관사",
-        "meaning": "그",
-        "note": "여성 단수"
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
+        "note": {
+          "ko": "여성 단수",
+          "en": "Feminine singular",
+          "es": "Femenino singular",
+          "ja": "女性単数"
+        }
       },
       {
         "word": "farmacia",
         "pos": "명사",
-        "meaning": "약국",
-        "note": "la farmacia"
+        "meaning": {
+          "ko": "약국",
+          "en": "pharmacy",
+          "es": "farmacia",
+          "ja": "薬局"
+        },
+        "note": {
+          "ko": "la farmacia",
+          "en": "la farmacia",
+          "es": "la farmacia",
+          "ja": "la farmacia"
+        }
       }
     ],
     "verbs": [
@@ -2109,6 +3863,12 @@
     "category": "위치·존재 estar/hay",
     "es": "No hay agua en la botella.",
     "ko": "병에 물이 없다.",
+    "translations": {
+      "ko": "병에 물이 없다.",
+      "en": "There is no water in the bottle.",
+      "es": "No hay agua en la botella.",
+      "ja": "ボトルに水が入っていない。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s035.mp3",
       "male": "audio/es/male/s035.mp3"
@@ -2117,38 +3877,83 @@
       {
         "word": "No",
         "pos": "부사",
-        "meaning": "아니다, 없다",
+        "meaning": {
+          "ko": "아니다, 없다",
+          "en": "not, there isn't",
+          "es": "no, no hay",
+          "ja": "〜ではない、ない"
+        },
         "note": ""
       },
       {
         "word": "hay",
         "pos": "동사",
-        "meaning": "있다",
-        "note": "haber 비인칭 현재형"
+        "meaning": {
+          "ko": "있다",
+          "en": "to be (located) / exist",
+          "es": "estar / haber",
+          "ja": "ある、いる"
+        },
+        "note": {
+          "ko": "haber 비인칭 현재형",
+          "en": "Impersonal present of haber",
+          "es": "Forma impersonal del presente de haber",
+          "ja": "haberの非人称現在形"
+        }
       },
       {
         "word": "agua",
         "pos": "명사",
-        "meaning": "물",
-        "note": "el agua (여성 명사이나 단수 정관사는 el 사용)"
+        "meaning": {
+          "ko": "물",
+          "en": "water",
+          "es": "agua",
+          "ja": "水"
+        },
+        "note": {
+          "ko": "el agua (여성 명사이나 단수 정관사는 el 사용)",
+          "en": "el agua (feminine noun, but takes singular definite article el)",
+          "es": "el agua (sustantivo femenino, pero usa el artículo el en singular)",
+          "ja": "el agua（女性名詞だが単数定冠詞はelを使用）"
+        }
       },
       {
         "word": "en",
         "pos": "전치사",
-        "meaning": "~ 안에",
+        "meaning": {
+          "ko": "~ 안에",
+          "en": "inside, in",
+          "es": "dentro de, en",
+          "ja": "〜の中に"
+        },
         "note": ""
       },
       {
         "word": "la",
         "pos": "정관사",
-        "meaning": "그",
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
         "note": ""
       },
       {
         "word": "botella",
         "pos": "명사",
-        "meaning": "병",
-        "note": "la botella"
+        "meaning": {
+          "ko": "병",
+          "en": "bottle",
+          "es": "botella",
+          "ja": "瓶、ボトル"
+        },
+        "note": {
+          "ko": "la botella",
+          "en": "la botella",
+          "es": "la botella",
+          "ja": "la botella"
+        }
       }
     ],
     "verbs": [
@@ -2168,6 +3973,12 @@
     "category": "위치·존재 estar/hay",
     "es": "¿Qué hay dentro de la caja?",
     "ko": "상자 안에 무엇이 있나요?",
+    "translations": {
+      "ko": "상자 안에 무엇이 있나요?",
+      "en": "What is inside the box?",
+      "es": "¿Qué hay dentro de la caja?",
+      "ja": "箱の中に何が入っていますか？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s036.mp3",
       "male": "audio/es/male/s036.mp3"
@@ -2176,32 +3987,67 @@
       {
         "word": "¿Qué...?",
         "pos": "의문사",
-        "meaning": "무엇",
+        "meaning": {
+          "ko": "무엇",
+          "en": "what",
+          "es": "qué",
+          "ja": "何"
+        },
         "note": ""
       },
       {
         "word": "hay",
         "pos": "동사",
-        "meaning": "있습니까",
-        "note": "haber 비인칭 현재형"
+        "meaning": {
+          "ko": "있습니까",
+          "en": "is there / is it",
+          "es": "¿hay? / ¿está?",
+          "ja": "ありますか／いますか"
+        },
+        "note": {
+          "ko": "haber 비인칭 현재형",
+          "en": "Impersonal present of haber",
+          "es": "Forma impersonal del presente de haber",
+          "ja": "haberの非人称現在形"
+        }
       },
       {
         "word": "dentro de",
         "pos": "전치사구",
-        "meaning": "~ 안 속에",
+        "meaning": {
+          "ko": "~ 안 속에",
+          "en": "inside",
+          "es": "dentro de",
+          "ja": "〜の奥に、〜の中に"
+        },
         "note": ""
       },
       {
         "word": "la",
         "pos": "정관사",
-        "meaning": "그",
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
         "note": ""
       },
       {
         "word": "caja",
         "pos": "명사",
-        "meaning": "상자, 박스",
-        "note": "la caja"
+        "meaning": {
+          "ko": "상자, 박스",
+          "en": "box",
+          "es": "caja",
+          "ja": "箱、ボックス"
+        },
+        "note": {
+          "ko": "la caja",
+          "en": "la caja",
+          "es": "la caja",
+          "ja": "la caja"
+        }
       }
     ],
     "verbs": [
@@ -2221,6 +4067,12 @@
     "category": "위치·존재 estar/hay",
     "es": "El coche está delante de la casa.",
     "ko": "자동차는 집 앞에 있다.",
+    "translations": {
+      "ko": "자동차는 집 앞에 있다.",
+      "en": "The car is in front of the house.",
+      "es": "El coche está delante de la casa.",
+      "ja": "車は家の前にある。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s037.mp3",
       "male": "audio/es/male/s037.mp3"
@@ -2229,38 +4081,83 @@
       {
         "word": "El",
         "pos": "정관사",
-        "meaning": "그",
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
         "note": ""
       },
       {
         "word": "coche",
         "pos": "명사",
-        "meaning": "자동차",
-        "note": "el coche"
+        "meaning": {
+          "ko": "자동차",
+          "en": "car",
+          "es": "coche, automóvil",
+          "ja": "車、自動車"
+        },
+        "note": {
+          "ko": "el coche",
+          "en": "el coche",
+          "es": "el coche",
+          "ja": "el coche"
+        }
       },
       {
         "word": "está",
         "pos": "동사",
-        "meaning": "있다",
-        "note": "estar 3인칭 단수 현재"
+        "meaning": {
+          "ko": "있다",
+          "en": "to be (located) / exist",
+          "es": "estar / haber",
+          "ja": "ある、いる"
+        },
+        "note": {
+          "ko": "estar 3인칭 단수 현재",
+          "en": "3rd person singular present of estar",
+          "es": "3.ª persona del singular del presente de estar",
+          "ja": "estarの3人称単数現在"
+        }
       },
       {
         "word": "delante de",
         "pos": "전치사구",
-        "meaning": "~ 앞에",
+        "meaning": {
+          "ko": "~ 앞에",
+          "en": "in front of",
+          "es": "delante de",
+          "ja": "〜の前に"
+        },
         "note": ""
       },
       {
         "word": "la",
         "pos": "정관사",
-        "meaning": "그",
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
         "note": ""
       },
       {
         "word": "casa",
         "pos": "명사",
-        "meaning": "집",
-        "note": "la casa"
+        "meaning": {
+          "ko": "집",
+          "en": "house, home",
+          "es": "casa",
+          "ja": "家"
+        },
+        "note": {
+          "ko": "la casa",
+          "en": "la casa",
+          "es": "la casa",
+          "ja": "la casa"
+        }
       }
     ],
     "verbs": [
@@ -2288,6 +4185,12 @@
     "category": "위치·존재 estar/hay",
     "es": "El jardín está detrás del edificio.",
     "ko": "정원은 건물 뒤에 있다.",
+    "translations": {
+      "ko": "정원은 건물 뒤에 있다.",
+      "en": "The garden is behind the building.",
+      "es": "El jardín está detrás del edificio.",
+      "ja": "庭は建物の後ろにある。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s038.mp3",
       "male": "audio/es/male/s038.mp3"
@@ -2296,32 +4199,77 @@
       {
         "word": "El",
         "pos": "정관사",
-        "meaning": "그",
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
         "note": ""
       },
       {
         "word": "jardín",
         "pos": "명사",
-        "meaning": "정원",
-        "note": "el jardín"
+        "meaning": {
+          "ko": "정원",
+          "en": "garden",
+          "es": "jardín",
+          "ja": "庭"
+        },
+        "note": {
+          "ko": "el jardín",
+          "en": "el jardín",
+          "es": "el jardín",
+          "ja": "el jardín"
+        }
       },
       {
         "word": "está",
         "pos": "동사",
-        "meaning": "있다",
-        "note": "estar 3인칭 단수 현재"
+        "meaning": {
+          "ko": "있다",
+          "en": "to be (located) / exist",
+          "es": "estar / haber",
+          "ja": "ある、いる"
+        },
+        "note": {
+          "ko": "estar 3인칭 단수 현재",
+          "en": "3rd person singular present of estar",
+          "es": "3.ª persona del singular del presente de estar",
+          "ja": "estarの3人称単数現在"
+        }
       },
       {
         "word": "detrás de",
         "pos": "전치사구",
-        "meaning": "~ 뒤에",
-        "note": "de + el = del"
+        "meaning": {
+          "ko": "~ 뒤에",
+          "en": "behind",
+          "es": "detrás de",
+          "ja": "〜の後ろに"
+        },
+        "note": {
+          "ko": "de + el = del",
+          "en": "de + el = del",
+          "es": "de + el = del",
+          "ja": "de + el = del"
+        }
       },
       {
         "word": "edificio",
         "pos": "명사",
-        "meaning": "건물",
-        "note": "el edificio"
+        "meaning": {
+          "ko": "건물",
+          "en": "building",
+          "es": "edificio",
+          "ja": "建物"
+        },
+        "note": {
+          "ko": "el edificio",
+          "en": "el edificio",
+          "es": "el edificio",
+          "ja": "el edificio"
+        }
       }
     ],
     "verbs": [
@@ -2349,6 +4297,12 @@
     "category": "위치·존재 estar/hay",
     "es": "En la clase hay veinte estudiantes.",
     "ko": "교실에는 20명의 학생이 있다.",
+    "translations": {
+      "ko": "교실에는 20명의 학생이 있다.",
+      "en": "There are twenty students in the class.",
+      "es": "En la clase hay veinte estudiantes.",
+      "ja": "教室には20人の生徒がいる。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s039.mp3",
       "male": "audio/es/male/s039.mp3"
@@ -2357,38 +4311,83 @@
       {
         "word": "En",
         "pos": "전치사",
-        "meaning": "~에",
+        "meaning": {
+          "ko": "~에",
+          "en": "to, in, at",
+          "es": "a, en",
+          "ja": "〜に"
+        },
         "note": ""
       },
       {
         "word": "la",
         "pos": "정관사",
-        "meaning": "그",
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
         "note": ""
       },
       {
         "word": "clase",
         "pos": "명사",
-        "meaning": "교실, 수업",
-        "note": "la clase"
+        "meaning": {
+          "ko": "교실, 수업",
+          "en": "classroom, class",
+          "es": "aula, clase",
+          "ja": "教室、授業"
+        },
+        "note": {
+          "ko": "la clase",
+          "en": "la clase",
+          "es": "la clase",
+          "ja": "la clase"
+        }
       },
       {
         "word": "hay",
         "pos": "동사",
-        "meaning": "있다",
-        "note": "haber 비인칭 현재형"
+        "meaning": {
+          "ko": "있다",
+          "en": "to be (located) / exist",
+          "es": "estar / haber",
+          "ja": "ある、いる"
+        },
+        "note": {
+          "ko": "haber 비인칭 현재형",
+          "en": "Impersonal present of haber",
+          "es": "Forma impersonal del presente de haber",
+          "ja": "haberの非人称現在形"
+        }
       },
       {
         "word": "veinte",
         "pos": "수사",
-        "meaning": "20 (스물)",
+        "meaning": {
+          "ko": "20 (스물)",
+          "en": "20 (twenty)",
+          "es": "veinte (20)",
+          "ja": "20（二十）"
+        },
         "note": ""
       },
       {
         "word": "estudiantes",
         "pos": "명사",
-        "meaning": "학생들",
-        "note": "el/la estudiante의 복수형"
+        "meaning": {
+          "ko": "학생들",
+          "en": "students",
+          "es": "estudiantes, alumnos",
+          "ja": "学生たち"
+        },
+        "note": {
+          "ko": "el/la estudiante의 복수형",
+          "en": "Plural of el/la estudiante",
+          "es": "Plural de el/la estudiante",
+          "ja": "el/la estudianteの複数形"
+        }
       }
     ],
     "verbs": [
@@ -2408,6 +4407,12 @@
     "category": "위치·존재 estar/hay",
     "es": "Estoy en la estación de trenes.",
     "ko": "나는 기차역에 있다.",
+    "translations": {
+      "ko": "나는 기차역에 있다.",
+      "en": "I am at the train station.",
+      "es": "Estoy en la estación de trenes.",
+      "ja": "私は駅にいる。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s040.mp3",
       "male": "audio/es/male/s040.mp3"
@@ -2416,38 +4421,83 @@
       {
         "word": "Estoy",
         "pos": "동사",
-        "meaning": "(내가) 있다",
-        "note": "estar 1인칭 단수 현재"
+        "meaning": {
+          "ko": "(내가) 있다",
+          "en": "(I) am (location/state)",
+          "es": "estoy",
+          "ja": "（私が）いる"
+        },
+        "note": {
+          "ko": "estar 1인칭 단수 현재",
+          "en": "1st person singular present of estar",
+          "es": "1.ª persona del singular del presente de estar",
+          "ja": "estarの1人称単数現在"
+        }
       },
       {
         "word": "en",
         "pos": "전치사",
-        "meaning": "~에",
+        "meaning": {
+          "ko": "~에",
+          "en": "to, in, at",
+          "es": "a, en",
+          "ja": "〜に"
+        },
         "note": ""
       },
       {
         "word": "la",
         "pos": "정관사",
-        "meaning": "그",
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
         "note": ""
       },
       {
         "word": "estación",
         "pos": "명사",
-        "meaning": "역, 계절",
-        "note": "la estación"
+        "meaning": {
+          "ko": "역, 계절",
+          "en": "station, season",
+          "es": "estación",
+          "ja": "駅、季節"
+        },
+        "note": {
+          "ko": "la estación",
+          "en": "la estación",
+          "es": "la estación",
+          "ja": "la estación"
+        }
       },
       {
         "word": "de",
         "pos": "전치사",
-        "meaning": "~의",
+        "meaning": {
+          "ko": "~의",
+          "en": "of",
+          "es": "de",
+          "ja": "〜の"
+        },
         "note": ""
       },
       {
         "word": "trenes",
         "pos": "명사",
-        "meaning": "기차들",
-        "note": "el tren의 복수형"
+        "meaning": {
+          "ko": "기차들",
+          "en": "trains",
+          "es": "trenes",
+          "ja": "電車（複数）"
+        },
+        "note": {
+          "ko": "el tren의 복수형",
+          "en": "Plural of el tren",
+          "es": "Plural de el tren",
+          "ja": "el trenの複数形"
+        }
       }
     ],
     "verbs": [
@@ -2475,6 +4525,12 @@
     "category": "위치·존재 estar/hay",
     "es": "¿Hay preguntas?",
     "ko": "질문 있나요?",
+    "translations": {
+      "ko": "질문 있나요?",
+      "en": "Are there any questions?",
+      "es": "¿Hay preguntas?",
+      "ja": "質問はありますか？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s041.mp3",
       "male": "audio/es/male/s041.mp3"
@@ -2483,14 +4539,34 @@
       {
         "word": "¿Hay...?",
         "pos": "동사",
-        "meaning": "있습니까?",
-        "note": "haber 비인칭 현재형"
+        "meaning": {
+          "ko": "있습니까?",
+          "en": "is there? / are there?",
+          "es": "¿hay? / ¿está?",
+          "ja": "ありますか／いますか？"
+        },
+        "note": {
+          "ko": "haber 비인칭 현재형",
+          "en": "Impersonal present of haber",
+          "es": "Forma impersonal del presente de haber",
+          "ja": "haberの非人称現在形"
+        }
       },
       {
         "word": "preguntas",
         "pos": "명사",
-        "meaning": "질문들",
-        "note": "la pregunta의 복수형"
+        "meaning": {
+          "ko": "질문들",
+          "en": "questions",
+          "es": "preguntas",
+          "ja": "質問（複数）"
+        },
+        "note": {
+          "ko": "la pregunta의 복수형",
+          "en": "Plural of la pregunta",
+          "es": "Plural de la pregunta",
+          "ja": "la preguntaの複数形"
+        }
       }
     ],
     "verbs": [
@@ -2510,6 +4586,12 @@
     "category": "위치·존재 estar/hay",
     "es": "El bolígrafo está a la derecha del cuaderno.",
     "ko": "볼펜은 공책 오른쪽에 있다.",
+    "translations": {
+      "ko": "볼펜은 공책 오른쪽에 있다.",
+      "en": "The pen is to the right of the notebook.",
+      "es": "El bolígrafo está a la derecha del cuaderno.",
+      "ja": "ボールペンはノートの右にある。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s042.mp3",
       "male": "audio/es/male/s042.mp3"
@@ -2518,32 +4600,77 @@
       {
         "word": "El",
         "pos": "정관사",
-        "meaning": "그",
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
         "note": ""
       },
       {
         "word": "bolígrafo",
         "pos": "명사",
-        "meaning": "볼펜",
-        "note": "el bolígrafo"
+        "meaning": {
+          "ko": "볼펜",
+          "en": "ballpoint pen",
+          "es": "bolígrafo",
+          "ja": "ボールペン"
+        },
+        "note": {
+          "ko": "el bolígrafo",
+          "en": "el bolígrafo",
+          "es": "el bolígrafo",
+          "ja": "el bolígrafo"
+        }
       },
       {
         "word": "está",
         "pos": "동사",
-        "meaning": "있다",
-        "note": "estar 3인칭 단수 현재"
+        "meaning": {
+          "ko": "있다",
+          "en": "to be (located) / exist",
+          "es": "estar / haber",
+          "ja": "ある、いる"
+        },
+        "note": {
+          "ko": "estar 3인칭 단수 현재",
+          "en": "3rd person singular present of estar",
+          "es": "3.ª persona del singular del presente de estar",
+          "ja": "estarの3人称単数現在"
+        }
       },
       {
         "word": "a la derecha de",
         "pos": "전치사구",
-        "meaning": "~ 오른쪽에",
-        "note": "de + el = del"
+        "meaning": {
+          "ko": "~ 오른쪽에",
+          "en": "to the right of",
+          "es": "a la derecha de",
+          "ja": "〜の右側に"
+        },
+        "note": {
+          "ko": "de + el = del",
+          "en": "de + el = del",
+          "es": "de + el = del",
+          "ja": "de + el = del"
+        }
       },
       {
         "word": "cuaderno",
         "pos": "명사",
-        "meaning": "공책, 수첩",
-        "note": "el cuaderno"
+        "meaning": {
+          "ko": "공책, 수첩",
+          "en": "notebook",
+          "es": "cuaderno, libreta",
+          "ja": "ノート、手帳"
+        },
+        "note": {
+          "ko": "el cuaderno",
+          "en": "el cuaderno",
+          "es": "el cuaderno",
+          "ja": "el cuaderno"
+        }
       }
     ],
     "verbs": [
@@ -2571,6 +4698,12 @@
     "category": "위치·존재 estar/hay",
     "es": "La mochila está a la izquierda de la silla.",
     "ko": "배낭은 의자 왼쪽에 있다.",
+    "translations": {
+      "ko": "배낭은 의자 왼쪽에 있다.",
+      "en": "The backpack is to the left of the chair.",
+      "es": "La mochila está a la izquierda de la silla.",
+      "ja": "リュックは椅子の左にある。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s043.mp3",
       "male": "audio/es/male/s043.mp3"
@@ -2579,32 +4712,72 @@
       {
         "word": "La",
         "pos": "정관사",
-        "meaning": "그",
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
         "note": ""
       },
       {
         "word": "mochila",
         "pos": "명사",
-        "meaning": "배낭, 책가방",
-        "note": "la mochila"
+        "meaning": {
+          "ko": "배낭, 책가방",
+          "en": "backpack",
+          "es": "mochila",
+          "ja": "リュック、かばん"
+        },
+        "note": {
+          "ko": "la mochila",
+          "en": "la mochila",
+          "es": "la mochila",
+          "ja": "la mochila"
+        }
       },
       {
         "word": "está",
         "pos": "동사",
-        "meaning": "있다",
-        "note": "estar 3인칭 단수 현재"
+        "meaning": {
+          "ko": "있다",
+          "en": "to be (located) / exist",
+          "es": "estar / haber",
+          "ja": "ある、いる"
+        },
+        "note": {
+          "ko": "estar 3인칭 단수 현재",
+          "en": "3rd person singular present of estar",
+          "es": "3.ª persona del singular del presente de estar",
+          "ja": "estarの3人称単数現在"
+        }
       },
       {
         "word": "a la izquierda de",
         "pos": "전치사구",
-        "meaning": "~ 왼쪽에",
+        "meaning": {
+          "ko": "~ 왼쪽에",
+          "en": "to the left of",
+          "es": "a la izquierda de",
+          "ja": "〜の左側に"
+        },
         "note": ""
       },
       {
         "word": "silla",
         "pos": "명사",
-        "meaning": "의자",
-        "note": "la silla"
+        "meaning": {
+          "ko": "의자",
+          "en": "chair",
+          "es": "silla",
+          "ja": "椅子"
+        },
+        "note": {
+          "ko": "la silla",
+          "en": "la silla",
+          "es": "la silla",
+          "ja": "la silla"
+        }
       }
     ],
     "verbs": [
@@ -2632,6 +4805,12 @@
     "category": "위치·존재 estar/hay",
     "es": "En esta calle hay muchos restaurantes.",
     "ko": "이 거리에는 식당이 많이 있다.",
+    "translations": {
+      "ko": "이 거리에는 식당이 많이 있다.",
+      "en": "There are many restaurants on this street.",
+      "es": "En esta calle hay muchos restaurantes.",
+      "ja": "この通りにはレストランがたくさんある。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s044.mp3",
       "male": "audio/es/male/s044.mp3"
@@ -2640,38 +4819,93 @@
       {
         "word": "En",
         "pos": "전치사",
-        "meaning": "~에",
+        "meaning": {
+          "ko": "~에",
+          "en": "to, in, at",
+          "es": "a, en",
+          "ja": "〜に"
+        },
         "note": ""
       },
       {
         "word": "esta",
         "pos": "지시형용사",
-        "meaning": "이",
-        "note": "여성 단수 명사 수식"
+        "meaning": {
+          "ko": "이",
+          "en": "this",
+          "es": "este, esta",
+          "ja": "この"
+        },
+        "note": {
+          "ko": "여성 단수 명사 수식",
+          "en": "Modifies feminine singular nouns",
+          "es": "Modifica a sustantivos femeninos singulares",
+          "ja": "女性単数名詞を修飾"
+        }
       },
       {
         "word": "calle",
         "pos": "명사",
-        "meaning": "거리, 길",
-        "note": "la calle"
+        "meaning": {
+          "ko": "거리, 길",
+          "en": "street, road",
+          "es": "calle",
+          "ja": "通り、道"
+        },
+        "note": {
+          "ko": "la calle",
+          "en": "la calle",
+          "es": "la calle",
+          "ja": "la calle"
+        }
       },
       {
         "word": "hay",
         "pos": "동사",
-        "meaning": "있다",
-        "note": "haber 비인칭 현재형"
+        "meaning": {
+          "ko": "있다",
+          "en": "to be (located) / exist",
+          "es": "estar / haber",
+          "ja": "ある、いる"
+        },
+        "note": {
+          "ko": "haber 비인칭 현재형",
+          "en": "Impersonal present of haber",
+          "es": "Forma impersonal del presente de haber",
+          "ja": "haberの非人称現在形"
+        }
       },
       {
         "word": "muchos",
         "pos": "형용사",
-        "meaning": "많은",
-        "note": "남성 복수"
+        "meaning": {
+          "ko": "많은",
+          "en": "many, a lot of",
+          "es": "muchos, muchas",
+          "ja": "たくさんの"
+        },
+        "note": {
+          "ko": "남성 복수",
+          "en": "Masculine plural",
+          "es": "Masculino plural",
+          "ja": "男性複数"
+        }
       },
       {
         "word": "restaurantes",
         "pos": "명사",
-        "meaning": "식당들",
-        "note": "el restaurante의 복수형"
+        "meaning": {
+          "ko": "식당들",
+          "en": "restaurants",
+          "es": "restaurantes",
+          "ja": "レストラン（複数）"
+        },
+        "note": {
+          "ko": "el restaurante의 복수형",
+          "en": "Plural of el restaurante",
+          "es": "Plural de el restaurante",
+          "ja": "el restauranteの複数形"
+        }
       }
     ],
     "verbs": [
@@ -2691,6 +4925,12 @@
     "category": "위치·존재 estar/hay",
     "es": "El hotel está lejos del centro.",
     "ko": "호텔은 시내(중심지)에서 멀리 있다.",
+    "translations": {
+      "ko": "호텔은 시내(중심지)에서 멀리 있다.",
+      "en": "The hotel is far from the city center.",
+      "es": "El hotel está lejos del centro.",
+      "ja": "ホテルは中心街から遠くにある。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s045.mp3",
       "male": "audio/es/male/s045.mp3"
@@ -2699,32 +4939,77 @@
       {
         "word": "El",
         "pos": "정관사",
-        "meaning": "그",
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
         "note": ""
       },
       {
         "word": "hotel",
         "pos": "명사",
-        "meaning": "호텔",
-        "note": "el hotel"
+        "meaning": {
+          "ko": "호텔",
+          "en": "hotel",
+          "es": "hotel",
+          "ja": "ホテル"
+        },
+        "note": {
+          "ko": "el hotel",
+          "en": "el hotel",
+          "es": "el hotel",
+          "ja": "el hotel"
+        }
       },
       {
         "word": "está",
         "pos": "동사",
-        "meaning": "있다",
-        "note": "estar 3인칭 단수 현재"
+        "meaning": {
+          "ko": "있다",
+          "en": "to be (located) / exist",
+          "es": "estar / haber",
+          "ja": "ある、いる"
+        },
+        "note": {
+          "ko": "estar 3인칭 단수 현재",
+          "en": "3rd person singular present of estar",
+          "es": "3.ª persona del singular del presente de estar",
+          "ja": "estarの3人称単数現在"
+        }
       },
       {
         "word": "lejos de",
         "pos": "전치사구",
-        "meaning": "~에서 멀리",
-        "note": "de + el = del"
+        "meaning": {
+          "ko": "~에서 멀리",
+          "en": "far from",
+          "es": "lejos de",
+          "ja": "〜から遠くに"
+        },
+        "note": {
+          "ko": "de + el = del",
+          "en": "de + el = del",
+          "es": "de + el = del",
+          "ja": "de + el = del"
+        }
       },
       {
         "word": "centro",
         "pos": "명사",
-        "meaning": "중심지, 시내",
-        "note": "el centro"
+        "meaning": {
+          "ko": "중심지, 시내",
+          "en": "city center, downtown",
+          "es": "centro (de la ciudad)",
+          "ja": "中心地、市内"
+        },
+        "note": {
+          "ko": "el centro",
+          "en": "el centro",
+          "es": "el centro",
+          "ja": "el centro"
+        }
       }
     ],
     "verbs": [
@@ -2752,6 +5037,12 @@
     "category": "위치·존재 estar/hay",
     "es": "Hay una carta para ti sobre la mesa.",
     "ko": "탁자 위에 너를 위한 편지 한 장이 있다.",
+    "translations": {
+      "ko": "탁자 위에 너를 위한 편지 한 장이 있다.",
+      "en": "There is a letter for you on the table.",
+      "es": "Hay una carta para ti sobre la mesa.",
+      "ja": "テーブルの上に君宛ての手紙が一通ある。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s046.mp3",
       "male": "audio/es/male/s046.mp3"
@@ -2760,50 +5051,110 @@
       {
         "word": "Hay",
         "pos": "동사",
-        "meaning": "있다",
-        "note": "haber 비인칭 현재형"
+        "meaning": {
+          "ko": "있다",
+          "en": "to be (located) / exist",
+          "es": "estar / haber",
+          "ja": "ある、いる"
+        },
+        "note": {
+          "ko": "haber 비인칭 현재형",
+          "en": "Impersonal present of haber",
+          "es": "Forma impersonal del presente de haber",
+          "ja": "haberの非人称現在形"
+        }
       },
       {
         "word": "una",
         "pos": "부정관사",
-        "meaning": "하나의",
+        "meaning": {
+          "ko": "하나의",
+          "en": "a, one",
+          "es": "un, uno (artículo o numeral)",
+          "ja": "ひとつの"
+        },
         "note": ""
       },
       {
         "word": "carta",
         "pos": "명사",
-        "meaning": "편지",
-        "note": "la carta"
+        "meaning": {
+          "ko": "편지",
+          "en": "letter",
+          "es": "carta",
+          "ja": "手紙"
+        },
+        "note": {
+          "ko": "la carta",
+          "en": "la carta",
+          "es": "la carta",
+          "ja": "la carta"
+        }
       },
       {
         "word": "para",
         "pos": "전치사",
-        "meaning": "~를 위한",
+        "meaning": {
+          "ko": "~를 위한",
+          "en": "for",
+          "es": "para",
+          "ja": "〜のための"
+        },
         "note": ""
       },
       {
         "word": "ti",
         "pos": "대명사",
-        "meaning": "너",
-        "note": "전치사 격 대명사"
+        "meaning": {
+          "ko": "너",
+          "en": "you",
+          "es": "tú",
+          "ja": "君、あなた"
+        },
+        "note": {
+          "ko": "전치사 격 대명사",
+          "en": "Prepositional pronoun",
+          "es": "Pronombre preposicional",
+          "ja": "前置詞格代名詞"
+        }
       },
       {
         "word": "sobre",
         "pos": "전치사",
-        "meaning": "~ 위에",
+        "meaning": {
+          "ko": "~ 위에",
+          "en": "on, above",
+          "es": "encima de, sobre",
+          "ja": "〜の上に"
+        },
         "note": ""
       },
       {
         "word": "la",
         "pos": "정관사",
-        "meaning": "그",
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
         "note": ""
       },
       {
         "word": "mesa",
         "pos": "명사",
-        "meaning": "탁자",
-        "note": "la mesa"
+        "meaning": {
+          "ko": "탁자",
+          "en": "table",
+          "es": "mesa",
+          "ja": "テーブル"
+        },
+        "note": {
+          "ko": "la mesa",
+          "en": "la mesa",
+          "es": "la mesa",
+          "ja": "la mesa"
+        }
       }
     ],
     "verbs": [
@@ -2823,6 +5174,12 @@
     "category": "위치·존재 estar/hay",
     "es": "¿Dónde están las llaves del coche?",
     "ko": "자동차 열쇠는 어디에 있니?",
+    "translations": {
+      "ko": "자동차 열쇠는 어디에 있니?",
+      "en": "Where are the car keys?",
+      "es": "¿Dónde están las llaves del coche?",
+      "ja": "車の鍵はどこにある？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s047.mp3",
       "male": "audio/es/male/s047.mp3"
@@ -2831,38 +5188,93 @@
       {
         "word": "¿Dónde...?",
         "pos": "의문사",
-        "meaning": "어디에",
+        "meaning": {
+          "ko": "어디에",
+          "en": "where",
+          "es": "dónde",
+          "ja": "どこに"
+        },
         "note": ""
       },
       {
         "word": "están",
         "pos": "동사",
-        "meaning": "있다",
-        "note": "estar 3인칭 복수 현재"
+        "meaning": {
+          "ko": "있다",
+          "en": "to be (located) / exist",
+          "es": "estar / haber",
+          "ja": "ある、いる"
+        },
+        "note": {
+          "ko": "estar 3인칭 복수 현재",
+          "en": "3rd person plural present of estar",
+          "es": "3.ª persona del plural del presente de estar",
+          "ja": "estarの3人称複数現在"
+        }
       },
       {
         "word": "las",
         "pos": "정관사",
-        "meaning": "그",
-        "note": "여성 복수"
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
+        "note": {
+          "ko": "여성 복수",
+          "en": "Feminine plural",
+          "es": "Femenino plural",
+          "ja": "女性複数"
+        }
       },
       {
         "word": "llaves",
         "pos": "명사",
-        "meaning": "열쇠들",
-        "note": "la llave의 복수형"
+        "meaning": {
+          "ko": "열쇠들",
+          "en": "keys",
+          "es": "llaves",
+          "ja": "鍵（複数）"
+        },
+        "note": {
+          "ko": "la llave의 복수형",
+          "en": "Plural of la llave",
+          "es": "Plural de la llave",
+          "ja": "la llaveの複数形"
+        }
       },
       {
         "word": "del",
         "pos": "축약 전치사",
-        "meaning": "~의",
-        "note": "de + el"
+        "meaning": {
+          "ko": "~의",
+          "en": "of",
+          "es": "de",
+          "ja": "〜の"
+        },
+        "note": {
+          "ko": "de + el",
+          "en": "de + el",
+          "es": "de + el",
+          "ja": "de + el"
+        }
       },
       {
         "word": "coche",
         "pos": "명사",
-        "meaning": "자동차",
-        "note": "el coche"
+        "meaning": {
+          "ko": "자동차",
+          "en": "car",
+          "es": "coche, automóvil",
+          "ja": "車、自動車"
+        },
+        "note": {
+          "ko": "el coche",
+          "en": "el coche",
+          "es": "el coche",
+          "ja": "el coche"
+        }
       }
     ],
     "verbs": [
@@ -2890,6 +5302,12 @@
     "category": "위치·존재 estar/hay",
     "es": "Mi casa está fuera de la ciudad.",
     "ko": "내 집은 도시 외곽(밖)에 있다.",
+    "translations": {
+      "ko": "내 집은 도시 외곽(밖)에 있다.",
+      "en": "My house is outside the city.",
+      "es": "Mi casa está fuera de la ciudad.",
+      "ja": "私の家は街の外れ（郊外）にある。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s048.mp3",
       "male": "audio/es/male/s048.mp3"
@@ -2898,38 +5316,83 @@
       {
         "word": "Mi",
         "pos": "소유형용사",
-        "meaning": "나의",
+        "meaning": {
+          "ko": "나의",
+          "en": "my",
+          "es": "mi (posesivo)",
+          "ja": "私の"
+        },
         "note": ""
       },
       {
         "word": "casa",
         "pos": "명사",
-        "meaning": "집",
-        "note": "la casa"
+        "meaning": {
+          "ko": "집",
+          "en": "house, home",
+          "es": "casa",
+          "ja": "家"
+        },
+        "note": {
+          "ko": "la casa",
+          "en": "la casa",
+          "es": "la casa",
+          "ja": "la casa"
+        }
       },
       {
         "word": "está",
         "pos": "동사",
-        "meaning": "있다",
-        "note": "estar 3인칭 단수 현재"
+        "meaning": {
+          "ko": "있다",
+          "en": "to be (located) / exist",
+          "es": "estar / haber",
+          "ja": "ある、いる"
+        },
+        "note": {
+          "ko": "estar 3인칭 단수 현재",
+          "en": "3rd person singular present of estar",
+          "es": "3.ª persona del singular del presente de estar",
+          "ja": "estarの3人称単数現在"
+        }
       },
       {
         "word": "fuera de",
         "pos": "전치사구",
-        "meaning": "~ 밖에, 외곽에",
+        "meaning": {
+          "ko": "~ 밖에, 외곽에",
+          "en": "outside of, on the outskirts",
+          "es": "fuera de, en las afueras",
+          "ja": "〜の外に、郊外に"
+        },
         "note": ""
       },
       {
         "word": "la",
         "pos": "정관사",
-        "meaning": "그",
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
         "note": ""
       },
       {
         "word": "ciudad",
         "pos": "명사",
-        "meaning": "도시",
-        "note": "la ciudad"
+        "meaning": {
+          "ko": "도시",
+          "en": "city",
+          "es": "ciudad",
+          "ja": "都市、街"
+        },
+        "note": {
+          "ko": "la ciudad",
+          "en": "la ciudad",
+          "es": "la ciudad",
+          "ja": "la ciudad"
+        }
       }
     ],
     "verbs": [
@@ -2957,6 +5420,12 @@
     "category": "위치·존재 estar/hay",
     "es": "Hay un gato negro debajo del árbol.",
     "ko": "나무 아래에 검은 고양이 한 마리가 있다.",
+    "translations": {
+      "ko": "나무 아래에 검은 고양이 한 마리가 있다.",
+      "en": "There is a black cat under the tree.",
+      "es": "Hay un gato negro debajo del árbol.",
+      "ja": "木の下に黒い猫が一匹いる。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s049.mp3",
       "male": "audio/es/male/s049.mp3"
@@ -2965,38 +5434,88 @@
       {
         "word": "Hay",
         "pos": "동사",
-        "meaning": "있다",
-        "note": "haber 비인칭 현재형"
+        "meaning": {
+          "ko": "있다",
+          "en": "to be (located) / exist",
+          "es": "estar / haber",
+          "ja": "ある、いる"
+        },
+        "note": {
+          "ko": "haber 비인칭 현재형",
+          "en": "Impersonal present of haber",
+          "es": "Forma impersonal del presente de haber",
+          "ja": "haberの非人称現在形"
+        }
       },
       {
         "word": "un",
         "pos": "부정관사",
-        "meaning": "하나의",
+        "meaning": {
+          "ko": "하나의",
+          "en": "a, one",
+          "es": "un, uno (artículo o numeral)",
+          "ja": "ひとつの"
+        },
         "note": ""
       },
       {
         "word": "gato",
         "pos": "명사",
-        "meaning": "고양이",
-        "note": "el gato"
+        "meaning": {
+          "ko": "고양이",
+          "en": "cat",
+          "es": "gato",
+          "ja": "猫"
+        },
+        "note": {
+          "ko": "el gato",
+          "en": "el gato",
+          "es": "el gato",
+          "ja": "el gato"
+        }
       },
       {
         "word": "negro",
         "pos": "형용사",
-        "meaning": "검은색의",
+        "meaning": {
+          "ko": "검은색의",
+          "en": "black",
+          "es": "negro",
+          "ja": "黒い"
+        },
         "note": ""
       },
       {
         "word": "debajo del",
         "pos": "전치사구",
-        "meaning": "~ 아래에",
-        "note": "debajo de + el"
+        "meaning": {
+          "ko": "~ 아래에",
+          "en": "under, below",
+          "es": "debajo de",
+          "ja": "〜の下に"
+        },
+        "note": {
+          "ko": "debajo de + el",
+          "en": "debajo de + el",
+          "es": "debajo de + el",
+          "ja": "debajo de + el"
+        }
       },
       {
         "word": "árbol",
         "pos": "명사",
-        "meaning": "나무",
-        "note": "el árbol"
+        "meaning": {
+          "ko": "나무",
+          "en": "tree",
+          "es": "árbol",
+          "ja": "木"
+        },
+        "note": {
+          "ko": "el árbol",
+          "en": "el árbol",
+          "es": "el árbol",
+          "ja": "el árbol"
+        }
       }
     ],
     "verbs": [
@@ -3016,6 +5535,12 @@
     "category": "위치·존재 estar/hay",
     "es": "Estamos cerca de la plaza mayor.",
     "ko": "우리는 마요르 광장 근처에 있다.",
+    "translations": {
+      "ko": "우리는 마요르 광장 근처에 있다.",
+      "en": "We are near the main square.",
+      "es": "Estamos cerca de la plaza mayor.",
+      "ja": "私たちはマヨール広場の近くにいる。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s050.mp3",
       "male": "audio/es/male/s050.mp3"
@@ -3024,32 +5549,72 @@
       {
         "word": "Estamos",
         "pos": "동사",
-        "meaning": "우리는 있다",
-        "note": "estar 1인칭 복수 현재"
+        "meaning": {
+          "ko": "우리는 있다",
+          "en": "we are (location/state)",
+          "es": "estamos",
+          "ja": "私たちはいる"
+        },
+        "note": {
+          "ko": "estar 1인칭 복수 현재",
+          "en": "1st person plural present of estar",
+          "es": "1.ª persona del plural del presente de estar",
+          "ja": "estarの1人称複数現在"
+        }
       },
       {
         "word": "cerca de",
         "pos": "전치사구",
-        "meaning": "~ 근처에",
+        "meaning": {
+          "ko": "~ 근처에",
+          "en": "near, close to",
+          "es": "cerca de",
+          "ja": "〜の近くに"
+        },
         "note": ""
       },
       {
         "word": "la",
         "pos": "정관사",
-        "meaning": "그",
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
         "note": ""
       },
       {
         "word": "plaza",
         "pos": "명사",
-        "meaning": "광장",
-        "note": "la plaza"
+        "meaning": {
+          "ko": "광장",
+          "en": "square, plaza",
+          "es": "plaza",
+          "ja": "広場"
+        },
+        "note": {
+          "ko": "la plaza",
+          "en": "la plaza",
+          "es": "la plaza",
+          "ja": "la plaza"
+        }
       },
       {
         "word": "mayor",
         "pos": "형용사",
-        "meaning": "큰, 주요한",
-        "note": "plaza mayor = 중앙광장/마요르 광장"
+        "meaning": {
+          "ko": "큰, 주요한",
+          "en": "big, main",
+          "es": "grande, mayor, principal",
+          "ja": "大きい、主要な"
+        },
+        "note": {
+          "ko": "plaza mayor = 중앙광장/마요르 광장",
+          "en": "plaza mayor = main square / Plaza Mayor",
+          "es": "plaza mayor = plaza principal",
+          "ja": "plaza mayor＝中央広場／マヨール広場"
+        }
       }
     ],
     "verbs": [
@@ -3077,6 +5642,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "Me levanto a las siete de la mañana.",
     "ko": "나는 아침 7시에 일어난다.",
+    "translations": {
+      "ko": "나는 아침 7시에 일어난다.",
+      "en": "I get up at seven in the morning.",
+      "es": "Me levanto a las siete de la mañana.",
+      "ja": "私は朝7時に起きる。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s051.mp3",
       "male": "audio/es/male/s051.mp3"
@@ -3085,38 +5656,93 @@
       {
         "word": "Me",
         "pos": "대명사",
-        "meaning": "나 자신을",
-        "note": "1인칭 단수 재귀대명사"
+        "meaning": {
+          "ko": "나 자신을",
+          "en": "myself",
+          "es": "me (reflexivo)",
+          "ja": "私自身を"
+        },
+        "note": {
+          "ko": "1인칭 단수 재귀대명사",
+          "en": "1st person singular reflexive pronoun",
+          "es": "Pronombre reflexivo de 1.ª persona del singular",
+          "ja": "1人称単数再帰代名詞"
+        }
       },
       {
         "word": "levanto",
         "pos": "동사",
-        "meaning": "일어나다",
-        "note": "levantarse 1인칭 단수 현재"
+        "meaning": {
+          "ko": "일어나다",
+          "en": "to get up",
+          "es": "levantarse",
+          "ja": "起きる"
+        },
+        "note": {
+          "ko": "levantarse 1인칭 단수 현재",
+          "en": "1st person singular present of levantarse",
+          "es": "1.ª persona del singular del presente de levantarse",
+          "ja": "levantarseの1人称単数現在"
+        }
       },
       {
         "word": "a",
         "pos": "전치사",
-        "meaning": "~에",
-        "note": "시각 표현 앞에 사용"
+        "meaning": {
+          "ko": "~에",
+          "en": "to, in, at",
+          "es": "a, en",
+          "ja": "〜に"
+        },
+        "note": {
+          "ko": "시각 표현 앞에 사용",
+          "en": "Used before time expressions",
+          "es": "Se usa delante de expresiones de hora",
+          "ja": "時刻表現の前に使用"
+        }
       },
       {
         "word": "las",
         "pos": "정관사",
-        "meaning": "그",
-        "note": "시각을 나타내는 여성 복수 정관사"
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
+        "note": {
+          "ko": "시각을 나타내는 여성 복수 정관사",
+          "en": "Feminine plural definite article for telling time",
+          "es": "Artículo definido femenino plural usado para la hora",
+          "ja": "時刻を表す女性複数定冠詞"
+        }
       },
       {
         "word": "siete",
         "pos": "수사",
-        "meaning": "7 (일곱)",
+        "meaning": {
+          "ko": "7 (일곱)",
+          "en": "7 (seven)",
+          "es": "siete (7)",
+          "ja": "7（七）"
+        },
         "note": ""
       },
       {
         "word": "de la mañana",
         "pos": "전치사구",
-        "meaning": "아침의, 오전에",
-        "note": "la mañana"
+        "meaning": {
+          "ko": "아침의, 오전에",
+          "en": "of the morning, a.m.",
+          "es": "de la mañana",
+          "ja": "朝の、午前の"
+        },
+        "note": {
+          "ko": "la mañana",
+          "en": "la mañana",
+          "es": "la mañana",
+          "ja": "la mañana"
+        }
       }
     ],
     "verbs": [
@@ -3144,6 +5770,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "¿A qué hora te duchas?",
     "ko": "너는 몇 시에 샤워하니?",
+    "translations": {
+      "ko": "너는 몇 시에 샤워하니?",
+      "en": "What time do you take a shower?",
+      "es": "¿A qué hora te duchas?",
+      "ja": "君は何時にシャワーを浴びるの？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s052.mp3",
       "male": "audio/es/male/s052.mp3"
@@ -3152,32 +5784,72 @@
       {
         "word": "A",
         "pos": "전치사",
-        "meaning": "~에",
+        "meaning": {
+          "ko": "~에",
+          "en": "to, in, at",
+          "es": "a, en",
+          "ja": "〜に"
+        },
         "note": ""
       },
       {
         "word": "qué",
         "pos": "의문사",
-        "meaning": "무슨, 어떤",
+        "meaning": {
+          "ko": "무슨, 어떤",
+          "en": "what, which",
+          "es": "qué, cuál",
+          "ja": "何の、どんな"
+        },
         "note": ""
       },
       {
         "word": "hora",
         "pos": "명사",
-        "meaning": "시간, 시",
-        "note": "¿A qué hora...? = 몇 시에"
+        "meaning": {
+          "ko": "시간, 시",
+          "en": "time, hour",
+          "es": "hora",
+          "ja": "時間、時"
+        },
+        "note": {
+          "ko": "¿A qué hora...? = 몇 시에",
+          "en": "¿A qué hora...? = at what time",
+          "es": "¿A qué hora...? = pregunta por la hora",
+          "ja": "¿A qué hora...?＝何時に"
+        }
       },
       {
         "word": "te",
         "pos": "대명사",
-        "meaning": "너 자신을",
-        "note": "2인칭 단수 재귀대명사"
+        "meaning": {
+          "ko": "너 자신을",
+          "en": "yourself",
+          "es": "te (reflexivo)",
+          "ja": "君自身を"
+        },
+        "note": {
+          "ko": "2인칭 단수 재귀대명사",
+          "en": "2nd person singular reflexive pronoun",
+          "es": "Pronombre reflexivo de 2.ª persona del singular",
+          "ja": "2人称単数再帰代名詞"
+        }
       },
       {
         "word": "duchas",
         "pos": "동사",
-        "meaning": "샤워하다",
-        "note": "ducharse 2인칭 단수 현재"
+        "meaning": {
+          "ko": "샤워하다",
+          "en": "to shower",
+          "es": "ducharse",
+          "ja": "シャワーを浴びる"
+        },
+        "note": {
+          "ko": "ducharse 2인칭 단수 현재",
+          "en": "2nd person singular present of ducharse",
+          "es": "2.ª persona del singular del presente de ducharse",
+          "ja": "ducharseの2人称単数現在"
+        }
       }
     ],
     "verbs": [
@@ -3205,6 +5877,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "Todos los días me cepillo los dientes.",
     "ko": "나는 매일 이빨을 닦는다.",
+    "translations": {
+      "ko": "나는 매일 이빨을 닦는다.",
+      "en": "Every day I brush my teeth.",
+      "es": "Todos los días me cepillo los dientes.",
+      "ja": "毎日歯を磨く。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s053.mp3",
       "male": "audio/es/male/s053.mp3"
@@ -3213,32 +5891,77 @@
       {
         "word": "Todos los días",
         "pos": "명사구",
-        "meaning": "매일",
-        "note": "todo + los + días"
+        "meaning": {
+          "ko": "매일",
+          "en": "every day",
+          "es": "todos los días, cada día",
+          "ja": "毎日"
+        },
+        "note": {
+          "ko": "todo + los + días",
+          "en": "todo + los + días (every day)",
+          "es": "todo + los + días",
+          "ja": "todo + los + días（毎日）"
+        }
       },
       {
         "word": "me",
         "pos": "대명사",
-        "meaning": "나 자신에게",
-        "note": "1인칭 재귀대명사"
+        "meaning": {
+          "ko": "나 자신에게",
+          "en": "to/for myself",
+          "es": "me (pronombre reflexivo)",
+          "ja": "私自身に"
+        },
+        "note": {
+          "ko": "1인칭 재귀대명사",
+          "en": "1st person reflexive pronoun",
+          "es": "Pronombre reflexivo de 1.ª persona",
+          "ja": "1人称再帰代名詞"
+        }
       },
       {
         "word": "cepillo",
         "pos": "동사",
-        "meaning": "빗질하다/닦다",
-        "note": "cepillarse 1인칭 단수 현재"
+        "meaning": {
+          "ko": "빗질하다/닦다",
+          "en": "to brush",
+          "es": "cepillar(se)",
+          "ja": "ブラッシングする／磨く"
+        },
+        "note": {
+          "ko": "cepillarse 1인칭 단수 현재",
+          "en": "1st person singular present of cepillarse",
+          "es": "1.ª persona del singular del presente de cepillarse",
+          "ja": "cepillarseの1人称単数現在"
+        }
       },
       {
         "word": "los",
         "pos": "정관사",
-        "meaning": "그",
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
         "note": ""
       },
       {
         "word": "dientes",
         "pos": "명사",
-        "meaning": "치아들, 이빨",
-        "note": "el diente의 복수형"
+        "meaning": {
+          "ko": "치아들, 이빨",
+          "en": "teeth",
+          "es": "dientes",
+          "ja": "歯（複数）"
+        },
+        "note": {
+          "ko": "el diente의 복수형",
+          "en": "Plural of el diente",
+          "es": "Plural de el diente",
+          "ja": "el dienteの複数形"
+        }
       }
     ],
     "verbs": [
@@ -3266,6 +5989,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "Mi hermano se viste muy rápido.",
     "ko": "내 남동생은 옷을 매우 빠르게 입는다.",
+    "translations": {
+      "ko": "내 남동생은 옷을 매우 빠르게 입는다.",
+      "en": "My brother gets dressed very quickly.",
+      "es": "Mi hermano se viste muy rápido.",
+      "ja": "私の弟（兄）はとても早く着替える。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s054.mp3",
       "male": "audio/es/male/s054.mp3"
@@ -3274,37 +6003,82 @@
       {
         "word": "Mi",
         "pos": "소유형용사",
-        "meaning": "나의",
+        "meaning": {
+          "ko": "나의",
+          "en": "my",
+          "es": "mi (posesivo)",
+          "ja": "私の"
+        },
         "note": ""
       },
       {
         "word": "hermano",
         "pos": "명사",
-        "meaning": "남자 형제",
-        "note": "el hermano"
+        "meaning": {
+          "ko": "남자 형제",
+          "en": "brother",
+          "es": "hermano",
+          "ja": "男兄弟"
+        },
+        "note": {
+          "ko": "el hermano",
+          "en": "el hermano",
+          "es": "el hermano",
+          "ja": "el hermano"
+        }
       },
       {
         "word": "se",
         "pos": "대명사",
-        "meaning": "자기 자신을",
-        "note": "3인칭 재귀대명사"
+        "meaning": {
+          "ko": "자기 자신을",
+          "en": "himself / herself / themselves",
+          "es": "se (reflexivo)",
+          "ja": "自分自身を"
+        },
+        "note": {
+          "ko": "3인칭 재귀대명사",
+          "en": "3rd person reflexive pronoun",
+          "es": "Pronombre reflexivo de 3.ª persona",
+          "ja": "3人称再帰代名詞"
+        }
       },
       {
         "word": "viste",
         "pos": "동사",
-        "meaning": "옷을 입다",
-        "note": "vestirse 3인칭 단수 현재 (e->i 변형)"
+        "meaning": {
+          "ko": "옷을 입다",
+          "en": "to get dressed",
+          "es": "vestirse",
+          "ja": "服を着る"
+        },
+        "note": {
+          "ko": "vestirse 3인칭 단수 현재 (e->i 변형)",
+          "en": "3rd person singular present of vestirse (e->i stem change)",
+          "es": "3.ª persona del singular del presente de vestirse (cambio e->i)",
+          "ja": "vestirseの3人称単数現在（e→i変化）"
+        }
       },
       {
         "word": "muy",
         "pos": "부사",
-        "meaning": "매우",
+        "meaning": {
+          "ko": "매우",
+          "en": "very",
+          "es": "muy",
+          "ja": "とても"
+        },
         "note": ""
       },
       {
         "word": "rápido",
         "pos": "부사/형용사",
-        "meaning": "빠르게",
+        "meaning": {
+          "ko": "빠르게",
+          "en": "quickly",
+          "es": "rápidamente, rápido",
+          "ja": "速く、素早く"
+        },
         "note": ""
       }
     ],
@@ -3333,6 +6107,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "Desayuno pan con café a las ocho.",
     "ko": "나는 8시에 커피를 곁들인 빵으로 아침을 먹는다.",
+    "translations": {
+      "ko": "나는 8시에 커피를 곁들인 빵으로 아침을 먹는다.",
+      "en": "I have bread with coffee for breakfast at eight.",
+      "es": "Desayuno pan con café a las ocho.",
+      "ja": "8時にコーヒーとパンで朝食をとる。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s055.mp3",
       "male": "audio/es/male/s055.mp3"
@@ -3341,31 +6121,71 @@
       {
         "word": "Desayuno",
         "pos": "동사",
-        "meaning": "나는 아침을 먹는다",
-        "note": "desayunar 1인칭 단수 현재"
+        "meaning": {
+          "ko": "나는 아침을 먹는다",
+          "en": "I eat breakfast",
+          "es": "desayuno",
+          "ja": "私は朝食を食べる"
+        },
+        "note": {
+          "ko": "desayunar 1인칭 단수 현재",
+          "en": "1st person singular present of desayunar",
+          "es": "1.ª persona del singular del presente de desayunar",
+          "ja": "desayunarの1人称単数現在"
+        }
       },
       {
         "word": "pan",
         "pos": "명사",
-        "meaning": "빵",
-        "note": "el pan"
+        "meaning": {
+          "ko": "빵",
+          "en": "bread",
+          "es": "pan",
+          "ja": "パン"
+        },
+        "note": {
+          "ko": "el pan",
+          "en": "el pan",
+          "es": "el pan",
+          "ja": "el pan"
+        }
       },
       {
         "word": "con",
         "pos": "전치사",
-        "meaning": "~와 함께, ~를 곁들인",
+        "meaning": {
+          "ko": "~와 함께, ~를 곁들인",
+          "en": "with",
+          "es": "con",
+          "ja": "〜と一緒に、〜を添えた"
+        },
         "note": ""
       },
       {
         "word": "café",
         "pos": "명사",
-        "meaning": "커피",
-        "note": "el café"
+        "meaning": {
+          "ko": "커피",
+          "en": "coffee",
+          "es": "café",
+          "ja": "コーヒー"
+        },
+        "note": {
+          "ko": "el café",
+          "en": "el café",
+          "es": "el café",
+          "ja": "el café"
+        }
       },
       {
         "word": "a las ocho",
         "pos": "전치사구",
-        "meaning": "8시에",
+        "meaning": {
+          "ko": "8시에",
+          "en": "at 8 o'clock",
+          "es": "a las ocho",
+          "ja": "8時に"
+        },
         "note": ""
       }
     ],
@@ -3394,6 +6214,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "Salgo de casa a las ocho y media.",
     "ko": "나는 8시 반에 집에서 나간다.",
+    "translations": {
+      "ko": "나는 8시 반에 집에서 나간다.",
+      "en": "I leave home at eight thirty.",
+      "es": "Salgo de casa a las ocho y media.",
+      "ja": "8時半に家を出る。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s056.mp3",
       "male": "audio/es/male/s056.mp3"
@@ -3402,26 +6228,61 @@
       {
         "word": "Salgo",
         "pos": "동사",
-        "meaning": "나는 나가다/출발하다",
-        "note": "salir 1인칭 단수 현재 (불규칙)"
+        "meaning": {
+          "ko": "나는 나가다/출발하다",
+          "en": "I go out / leave",
+          "es": "salgo",
+          "ja": "私は出かける／出発する"
+        },
+        "note": {
+          "ko": "salir 1인칭 단수 현재 (불규칙)",
+          "en": "1st person singular present of salir (irregular)",
+          "es": "1.ª persona del singular del presente de salir (irregular)",
+          "ja": "salirの1人称単数現在（不規則）"
+        }
       },
       {
         "word": "de",
         "pos": "전치사",
-        "meaning": "~로부터",
+        "meaning": {
+          "ko": "~로부터",
+          "en": "from",
+          "es": "desde, de (procedencia)",
+          "ja": "〜から"
+        },
         "note": ""
       },
       {
         "word": "casa",
         "pos": "명사",
-        "meaning": "집",
-        "note": "la casa"
+        "meaning": {
+          "ko": "집",
+          "en": "house, home",
+          "es": "casa",
+          "ja": "家"
+        },
+        "note": {
+          "ko": "la casa",
+          "en": "la casa",
+          "es": "la casa",
+          "ja": "la casa"
+        }
       },
       {
         "word": "a las ocho y media",
         "pos": "전치사구",
-        "meaning": "8시 반에",
-        "note": "media = 반, 30분"
+        "meaning": {
+          "ko": "8시 반에",
+          "en": "at 8:30",
+          "es": "a las ocho y media",
+          "ja": "8時半に"
+        },
+        "note": {
+          "ko": "media = 반, 30분",
+          "en": "media = half, 30 minutes",
+          "es": "media = mitad, 30 minutos",
+          "ja": "media＝半、30分"
+        }
       }
     ],
     "verbs": [
@@ -3449,6 +6310,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "Voy al trabajo en autobús.",
     "ko": "나는 버스를 타고 직장에 간다.",
+    "translations": {
+      "ko": "나는 버스를 타고 직장에 간다.",
+      "en": "I go to work by bus.",
+      "es": "Voy al trabajo en autobús.",
+      "ja": "バスで仕事に行く。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s057.mp3",
       "male": "audio/es/male/s057.mp3"
@@ -3457,32 +6324,82 @@
       {
         "word": "Voy",
         "pos": "동사",
-        "meaning": "나는 가다",
-        "note": "ir 1인칭 단수 현재"
+        "meaning": {
+          "ko": "나는 가다",
+          "en": "I go",
+          "es": "voy",
+          "ja": "私は行く"
+        },
+        "note": {
+          "ko": "ir 1인칭 단수 현재",
+          "en": "1st person singular present of ir",
+          "es": "1.ª persona del singular del presente de ir",
+          "ja": "irの1人称単数現在"
+        }
       },
       {
         "word": "al",
         "pos": "축약 전치사",
-        "meaning": "~로, ~에",
-        "note": "a + el"
+        "meaning": {
+          "ko": "~로, ~에",
+          "en": "to",
+          "es": "a (dirección)",
+          "ja": "〜へ、〜に"
+        },
+        "note": {
+          "ko": "a + el",
+          "en": "a + el",
+          "es": "a + el",
+          "ja": "a + el"
+        }
       },
       {
         "word": "trabajo",
         "pos": "명사",
-        "meaning": "직장, 일",
-        "note": "el trabajo"
+        "meaning": {
+          "ko": "직장, 일",
+          "en": "work, job",
+          "es": "trabajo",
+          "ja": "職場、仕事"
+        },
+        "note": {
+          "ko": "el trabajo",
+          "en": "el trabajo",
+          "es": "el trabajo",
+          "ja": "el trabajo"
+        }
       },
       {
         "word": "en",
         "pos": "전치사",
-        "meaning": "~를 타고",
-        "note": "교통수단 앞"
+        "meaning": {
+          "ko": "~를 타고",
+          "en": "by (transport)",
+          "es": "en (medio de transporte)",
+          "ja": "〜に乗って"
+        },
+        "note": {
+          "ko": "교통수단 앞",
+          "en": "Before means of transport",
+          "es": "Delante de medios de transporte",
+          "ja": "交通手段の前"
+        }
       },
       {
         "word": "autobús",
         "pos": "명사",
-        "meaning": "버스",
-        "note": "el autobús"
+        "meaning": {
+          "ko": "버스",
+          "en": "bus",
+          "es": "autobús",
+          "ja": "バス"
+        },
+        "note": {
+          "ko": "el autobús",
+          "en": "el autobús",
+          "es": "el autobús",
+          "ja": "el autobús"
+        }
       }
     ],
     "verbs": [
@@ -3510,6 +6427,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "Empiezo a trabajar a las nueve.",
     "ko": "나는 9시에 일을 시작한다.",
+    "translations": {
+      "ko": "나는 9시에 일을 시작한다.",
+      "en": "I start work at nine.",
+      "es": "Empiezo a trabajar a las nueve.",
+      "ja": "9時に仕事を始める。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s058.mp3",
       "male": "audio/es/male/s058.mp3"
@@ -3518,25 +6441,55 @@
       {
         "word": "Empiezo",
         "pos": "동사",
-        "meaning": "나는 시작한다",
-        "note": "empezar 1인칭 단수 현재 (e->ie 변형)"
+        "meaning": {
+          "ko": "나는 시작한다",
+          "en": "I start / begin",
+          "es": "empiezo, comienzo",
+          "ja": "私は始める"
+        },
+        "note": {
+          "ko": "empezar 1인칭 단수 현재 (e->ie 변형)",
+          "en": "1st person singular present of empezar (e->ie stem change)",
+          "es": "1.ª persona del singular del presente de empezar (cambio e->ie)",
+          "ja": "empezarの1人称単数現在（e→ie変化）"
+        }
       },
       {
         "word": "a",
         "pos": "전치사",
-        "meaning": "~하기를",
-        "note": "empezar a + 동사원형: ~하기 시작하다"
+        "meaning": {
+          "ko": "~하기를",
+          "en": "to (do)",
+          "es": "a (preposición con infinitivo)",
+          "ja": "〜することを"
+        },
+        "note": {
+          "ko": "empezar a + 동사원형: ~하기 시작하다",
+          "en": "empezar a + infinitive: to start doing",
+          "es": "empezar a + infinitivo: comenzar a hacer algo",
+          "ja": "empezar a + 不定詞：〜し始める"
+        }
       },
       {
         "word": "trabajar",
         "pos": "동사원형",
-        "meaning": "일하다",
+        "meaning": {
+          "ko": "일하다",
+          "en": "to work",
+          "es": "trabajar",
+          "ja": "働く"
+        },
         "note": ""
       },
       {
         "word": "a las nueve",
         "pos": "전치사구",
-        "meaning": "9시에",
+        "meaning": {
+          "ko": "9시에",
+          "en": "at 9 o'clock",
+          "es": "a las nueve",
+          "ja": "9時に"
+        },
         "note": ""
       }
     ],
@@ -3579,6 +6532,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "Comemos en la oficina a las dos.",
     "ko": "우리는 2시에 사무실에서 점심을 먹는다.",
+    "translations": {
+      "ko": "우리는 2시에 사무실에서 점심을 먹는다.",
+      "en": "We have lunch at the office at two.",
+      "es": "Comemos en la oficina a las dos.",
+      "ja": "私たちは2時にオフィスで昼食を食べる。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s059.mp3",
       "male": "audio/es/male/s059.mp3"
@@ -3587,31 +6546,66 @@
       {
         "word": "Comemos",
         "pos": "동사",
-        "meaning": "우리는 점심을 먹다",
-        "note": "comer 1인칭 복수 현재"
+        "meaning": {
+          "ko": "우리는 점심을 먹다",
+          "en": "we eat lunch",
+          "es": "almorzamos, comemos",
+          "ja": "私たちは昼食を食べる"
+        },
+        "note": {
+          "ko": "comer 1인칭 복수 현재",
+          "en": "1st person plural present of comer",
+          "es": "1.ª persona del plural del presente de comer",
+          "ja": "comerの1人称複数現在"
+        }
       },
       {
         "word": "en",
         "pos": "전치사",
-        "meaning": "~에서",
+        "meaning": {
+          "ko": "~에서",
+          "en": "at, in",
+          "es": "en",
+          "ja": "〜で"
+        },
         "note": ""
       },
       {
         "word": "la",
         "pos": "정관사",
-        "meaning": "그",
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
         "note": ""
       },
       {
         "word": "oficina",
         "pos": "명사",
-        "meaning": "사무실",
-        "note": "la oficina"
+        "meaning": {
+          "ko": "사무실",
+          "en": "office",
+          "es": "oficina",
+          "ja": "オフィス、事務所"
+        },
+        "note": {
+          "ko": "la oficina",
+          "en": "la oficina",
+          "es": "la oficina",
+          "ja": "la oficina"
+        }
       },
       {
         "word": "a las dos",
         "pos": "전치사구",
-        "meaning": "2시에",
+        "meaning": {
+          "ko": "2시에",
+          "en": "at 2 o'clock",
+          "es": "a las dos",
+          "ja": "2時に"
+        },
         "note": ""
       }
     ],
@@ -3640,6 +6634,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "Vuelvo a casa a las seis de la tarde.",
     "ko": "나는 오후 6시에 집으로 돌아온다.",
+    "translations": {
+      "ko": "나는 오후 6시에 집으로 돌아온다.",
+      "en": "I come back home at six in the evening.",
+      "es": "Vuelvo a casa a las seis de la tarde.",
+      "ja": "夕方6時に家に帰る。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s060.mp3",
       "male": "audio/es/male/s060.mp3"
@@ -3648,32 +6648,72 @@
       {
         "word": "Vuelvo",
         "pos": "동사",
-        "meaning": "나는 돌아오다",
-        "note": "volver 1인칭 단수 현재 (o->ue 변형)"
+        "meaning": {
+          "ko": "나는 돌아오다",
+          "en": "I return / come back",
+          "es": "vuelvo, regreso",
+          "ja": "私は戻る"
+        },
+        "note": {
+          "ko": "volver 1인칭 단수 현재 (o->ue 변형)",
+          "en": "1st person singular present of volver (o->ue stem change)",
+          "es": "1.ª persona del singular del presente de volver (cambio o->ue)",
+          "ja": "volverの1人称単数現在（o→ue変化）"
+        }
       },
       {
         "word": "a",
         "pos": "전치사",
-        "meaning": "~로",
+        "meaning": {
+          "ko": "~로",
+          "en": "to",
+          "es": "a",
+          "ja": "〜へ"
+        },
         "note": ""
       },
       {
         "word": "casa",
         "pos": "명사",
-        "meaning": "집",
-        "note": "la casa"
+        "meaning": {
+          "ko": "집",
+          "en": "house, home",
+          "es": "casa",
+          "ja": "家"
+        },
+        "note": {
+          "ko": "la casa",
+          "en": "la casa",
+          "es": "la casa",
+          "ja": "la casa"
+        }
       },
       {
         "word": "a las seis",
         "pos": "전치사구",
-        "meaning": "6시에",
+        "meaning": {
+          "ko": "6시에",
+          "en": "at 6 o'clock",
+          "es": "a las seis",
+          "ja": "6時に"
+        },
         "note": ""
       },
       {
         "word": "de la tarde",
         "pos": "전치사구",
-        "meaning": "오후의",
-        "note": "la tarde"
+        "meaning": {
+          "ko": "오후의",
+          "en": "of the afternoon, p.m.",
+          "es": "de la tarde",
+          "ja": "午後の"
+        },
+        "note": {
+          "ko": "la tarde",
+          "en": "la tarde",
+          "es": "la tarde",
+          "ja": "la tarde"
+        }
       }
     ],
     "verbs": [
@@ -3701,6 +6741,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "Me quito los zapatos al entrar.",
     "ko": "나는 들어올 때 신발을 벗는다.",
+    "translations": {
+      "ko": "나는 들어올 때 신발을 벗는다.",
+      "en": "I take off my shoes when I enter.",
+      "es": "Me quito los zapatos al entrar.",
+      "ja": "入るときに靴を脱ぐ。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s061.mp3",
       "male": "audio/es/male/s061.mp3"
@@ -3709,37 +6755,87 @@
       {
         "word": "Me",
         "pos": "대명사",
-        "meaning": "나 자신에게",
-        "note": "1인칭 재귀대명사"
+        "meaning": {
+          "ko": "나 자신에게",
+          "en": "to/for myself",
+          "es": "me (pronombre reflexivo)",
+          "ja": "私自身に"
+        },
+        "note": {
+          "ko": "1인칭 재귀대명사",
+          "en": "1st person reflexive pronoun",
+          "es": "Pronombre reflexivo de 1.ª persona",
+          "ja": "1人称再帰代名詞"
+        }
       },
       {
         "word": "quito",
         "pos": "동사",
-        "meaning": "치우다, 벗다",
-        "note": "quitarse 1인칭 단수 현재"
+        "meaning": {
+          "ko": "치우다, 벗다",
+          "en": "to take off, remove",
+          "es": "quitarse, sacar",
+          "ja": "片付ける、脱ぐ"
+        },
+        "note": {
+          "ko": "quitarse 1인칭 단수 현재",
+          "en": "1st person singular present of quitarse",
+          "es": "1.ª persona del singular del presente de quitarse",
+          "ja": "quitarseの1人称単数現在"
+        }
       },
       {
         "word": "los",
         "pos": "정관사",
-        "meaning": "그",
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
         "note": ""
       },
       {
         "word": "zapatos",
         "pos": "명사",
-        "meaning": "신발들",
-        "note": "el zapato의 복수형"
+        "meaning": {
+          "ko": "신발들",
+          "en": "shoes",
+          "es": "zapatos",
+          "ja": "靴（複数）"
+        },
+        "note": {
+          "ko": "el zapato의 복수형",
+          "en": "Plural of el zapato",
+          "es": "Plural de el zapato",
+          "ja": "el zapatoの複数形"
+        }
       },
       {
         "word": "al",
         "pos": "축약 전치사",
-        "meaning": "~할 때",
-        "note": "a + el, al + 동사원형: ~할 때"
+        "meaning": {
+          "ko": "~할 때",
+          "en": "when",
+          "es": "cuando, al",
+          "ja": "〜するとき"
+        },
+        "note": {
+          "ko": "a + el, al + 동사원형: ~할 때",
+          "en": "a + el; al + infinitive: upon doing / when",
+          "es": "a + el; al + infinitivo: en el momento de hacer algo",
+          "ja": "a + el、al + 不定詞：〜するとき"
+        }
       },
       {
         "word": "entrar",
         "pos": "동사원형",
-        "meaning": "들어오다, 들어가다",
+        "meaning": {
+          "ko": "들어오다, 들어가다",
+          "en": "to enter, come in",
+          "es": "entrar",
+          "ja": "入る"
+        },
         "note": ""
       }
     ],
@@ -3782,6 +6878,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "¿A qué hora cenáis vosotros?",
     "ko": "너희들은 몇 시에 저녁을 먹니?",
+    "translations": {
+      "ko": "너희들은 몇 시에 저녁을 먹니?",
+      "en": "What time do you all have dinner?",
+      "es": "¿A qué hora cenáis vosotros?",
+      "ja": "君たちは何時に夕食を食べるの？"
+    },
     "audioUrl": {
       "female": "audio/es/female/s062.mp3",
       "male": "audio/es/male/s062.mp3"
@@ -3790,20 +6892,45 @@
       {
         "word": "¿A qué hora...?",
         "pos": "의문구",
-        "meaning": "몇 시에",
+        "meaning": {
+          "ko": "몇 시에",
+          "en": "at what time",
+          "es": "a qué hora",
+          "ja": "何時に"
+        },
         "note": ""
       },
       {
         "word": "cenáis",
         "pos": "동사",
-        "meaning": "너희는 저녁을 먹다",
-        "note": "cenar 2인칭 복수 현재"
+        "meaning": {
+          "ko": "너희는 저녁을 먹다",
+          "en": "you (plural) eat dinner",
+          "es": "cenáis",
+          "ja": "君たちは夕食を食べる"
+        },
+        "note": {
+          "ko": "cenar 2인칭 복수 현재",
+          "en": "2nd person plural present of cenar",
+          "es": "2.ª persona del plural del presente de cenar",
+          "ja": "cenarの2人称複数現在"
+        }
       },
       {
         "word": "vosotros",
         "pos": "인칭대명사",
-        "meaning": "너희들은",
-        "note": "남성/혼성 2인칭 복수"
+        "meaning": {
+          "ko": "너희들은",
+          "en": "you (plural)",
+          "es": "vosotros, vosotras",
+          "ja": "君たちは"
+        },
+        "note": {
+          "ko": "남성/혼성 2인칭 복수",
+          "en": "Masculine/mixed 2nd person plural",
+          "es": "2.ª persona del plural masculina o mixta",
+          "ja": "男性／男女混合の2人称複数"
+        }
       }
     ],
     "verbs": [
@@ -3831,6 +6958,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "Me lavo las manos antes de comer.",
     "ko": "나는 밥 먹기 전에 손을 씻는다.",
+    "translations": {
+      "ko": "나는 밥 먹기 전에 손을 씻는다.",
+      "en": "I wash my hands before eating.",
+      "es": "Me lavo las manos antes de comer.",
+      "ja": "食べる前に手を洗う。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s063.mp3",
       "male": "audio/es/male/s063.mp3"
@@ -3839,37 +6972,82 @@
       {
         "word": "Me",
         "pos": "대명사",
-        "meaning": "나 자신에게",
-        "note": "1인칭 재귀대명사"
+        "meaning": {
+          "ko": "나 자신에게",
+          "en": "to/for myself",
+          "es": "me (pronombre reflexivo)",
+          "ja": "私自身に"
+        },
+        "note": {
+          "ko": "1인칭 재귀대명사",
+          "en": "1st person reflexive pronoun",
+          "es": "Pronombre reflexivo de 1.ª persona",
+          "ja": "1人称再帰代名詞"
+        }
       },
       {
         "word": "lavo",
         "pos": "동사",
-        "meaning": "씻다",
-        "note": "lavarse 1인칭 단수 현재"
+        "meaning": {
+          "ko": "씻다",
+          "en": "to wash",
+          "es": "lavar(se)",
+          "ja": "洗う"
+        },
+        "note": {
+          "ko": "lavarse 1인칭 단수 현재",
+          "en": "1st person singular present of lavarse",
+          "es": "1.ª persona del singular del presente de lavarse",
+          "ja": "lavarseの1人称単数現在"
+        }
       },
       {
         "word": "las",
         "pos": "정관사",
-        "meaning": "그",
+        "meaning": {
+          "ko": "그",
+          "en": "the (masculine)",
+          "es": "el (artículo definido)",
+          "ja": "その"
+        },
         "note": ""
       },
       {
         "word": "manos",
         "pos": "명사",
-        "meaning": "손들",
-        "note": "la mano의 복수형 (여성 명사)"
+        "meaning": {
+          "ko": "손들",
+          "en": "hands",
+          "es": "manos",
+          "ja": "手（複数）"
+        },
+        "note": {
+          "ko": "la mano의 복수형 (여성 명사)",
+          "en": "Plural of la mano (feminine noun)",
+          "es": "Plural de la mano (sustantivo femenino)",
+          "ja": "la manoの複数形（女性名詞）"
+        }
       },
       {
         "word": "antes de",
         "pos": "전치사구",
-        "meaning": "~ 전에",
+        "meaning": {
+          "ko": "~ 전에",
+          "en": "before",
+          "es": "antes de",
+          "ja": "〜の前に"
+        },
         "note": ""
       },
       {
         "word": "comer",
         "pos": "동사원형",
-        "meaning": "먹다, 식사하다",
+        "meaning": {
+          "ko": "먹다, 식사하다",
+          "en": "to eat",
+          "es": "comer",
+          "ja": "食べる、食事する"
+        },
         "note": ""
       }
     ],
@@ -3912,6 +7090,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "Ella se peina delante del espejo.",
     "ko": "그녀는 거울 앞에서 머리를 빗는다.",
+    "translations": {
+      "ko": "그녀는 거울 앞에서 머리를 빗는다.",
+      "en": "She combs her hair in front of the mirror.",
+      "es": "Ella se peina delante del espejo.",
+      "ja": "彼女は鏡の前で髪をとかす。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s064.mp3",
       "male": "audio/es/male/s064.mp3"
@@ -3920,32 +7104,77 @@
       {
         "word": "Ella",
         "pos": "인칭대명사",
-        "meaning": "그녀는",
+        "meaning": {
+          "ko": "그녀는",
+          "en": "she",
+          "es": "ella",
+          "ja": "彼女は"
+        },
         "note": ""
       },
       {
         "word": "se",
         "pos": "대명사",
-        "meaning": "자기 자신을",
-        "note": "3인칭 재귀대명사"
+        "meaning": {
+          "ko": "자기 자신을",
+          "en": "himself / herself / themselves",
+          "es": "se (reflexivo)",
+          "ja": "自分自身を"
+        },
+        "note": {
+          "ko": "3인칭 재귀대명사",
+          "en": "3rd person reflexive pronoun",
+          "es": "Pronombre reflexivo de 3.ª persona",
+          "ja": "3人称再帰代名詞"
+        }
       },
       {
         "word": "peina",
         "pos": "동사",
-        "meaning": "빗질하다",
-        "note": "peinarse 3인칭 단수 현재"
+        "meaning": {
+          "ko": "빗질하다",
+          "en": "to comb",
+          "es": "peinarse",
+          "ja": "髪をとかす"
+        },
+        "note": {
+          "ko": "peinarse 3인칭 단수 현재",
+          "en": "3rd person singular present of peinarse",
+          "es": "3.ª persona del singular del presente de peinarse",
+          "ja": "peinarseの3人称単数現在"
+        }
       },
       {
         "word": "delante del",
         "pos": "전치사구",
-        "meaning": "~ 앞에",
-        "note": "delante de + el"
+        "meaning": {
+          "ko": "~ 앞에",
+          "en": "in front of",
+          "es": "delante de",
+          "ja": "〜の前に"
+        },
+        "note": {
+          "ko": "delante de + el",
+          "en": "delante de + el",
+          "es": "delante de + el",
+          "ja": "delante de + el"
+        }
       },
       {
         "word": "espejo",
         "pos": "명사",
-        "meaning": "거울",
-        "note": "el espejo"
+        "meaning": {
+          "ko": "거울",
+          "en": "mirror",
+          "es": "espejo",
+          "ja": "鏡"
+        },
+        "note": {
+          "ko": "el espejo",
+          "en": "el espejo",
+          "es": "el espejo",
+          "ja": "el espejo"
+        }
       }
     ],
     "verbs": [
@@ -3973,6 +7202,12 @@
     "category": "일상 루틴·재귀동사",
     "es": "Los fines de semana descanso en casa.",
     "ko": "주말에는 집에서 쉰다.",
+    "translations": {
+      "ko": "주말에는 집에서 쉰다.",
+      "en": "On weekends I rest at home.",
+      "es": "Los fines de semana descanso en casa.",
+      "ja": "週末は家で休む。"
+    },
     "audioUrl": {
       "female": "audio/es/female/s065.mp3",
       "male": "audio/es/male/s065.mp3"
@@ -3981,26 +7216,61 @@
       {
         "word": "Los fines de semana",
         "pos": "명사구",
-        "meaning": "주말들, 주말마다",
-        "note": "el fin de semana의 복수형"
+        "meaning": {
+          "ko": "주말들, 주말마다",
+          "en": "weekends, on weekends",
+          "es": "fines de semana",
+          "ja": "週末、毎週末"
+        },
+        "note": {
+          "ko": "el fin de semana의 복수형",
+          "en": "Plural of el fin de semana",
+          "es": "Plural de el fin de semana",
+          "ja": "el fin de semanaの複数形"
+        }
       },
       {
         "word": "descanso",
         "pos": "동사",
-        "meaning": "나는 쉰다",
-        "note": "descansar 1인칭 단수 현재"
+        "meaning": {
+          "ko": "나는 쉰다",
+          "en": "I rest",
+          "es": "descanso",
+          "ja": "私は休む"
+        },
+        "note": {
+          "ko": "descansar 1인칭 단수 현재",
+          "en": "1st person singular present of descansar",
+          "es": "1.ª persona del singular del presente de descansar",
+          "ja": "descansarの1人称単数現在"
+        }
       },
       {
         "word": "en",
         "pos": "전치사",
-        "meaning": "~에서",
+        "meaning": {
+          "ko": "~에서",
+          "en": "at, in",
+          "es": "en",
+          "ja": "〜で"
+        },
         "note": ""
       },
       {
         "word": "casa",
         "pos": "명사",
-        "meaning": "집",
-        "note": "la casa"
+        "meaning": {
+          "ko": "집",
+          "en": "house, home",
+          "es": "casa",
+          "ja": "家"
+        },
+        "note": {
+          "ko": "la casa",
+          "en": "la casa",
+          "es": "la casa",
+          "ja": "la casa"
+        }
       }
     ],
     "verbs": [

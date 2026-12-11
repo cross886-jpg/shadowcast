@@ -1,10 +1,17 @@
 // Settings view management module: Synchronizes study options, theme, and real progress metrics.
 import { Storage } from './storage.js';
+import { LangHelper } from './lang.js';
+import { DataLoader } from './data-loader.js';
+import { AudioPack } from './audio-pack.js';
+import { I18n } from './i18n.js';
+
+const DEFAULT_AVATAR_SRC = './icons/logo.png';
 
 let appCallbacks = {
   onSettingChange: () => {},
   onClearCompleted: () => {},
-  onOpenProgress: () => {}
+  onOpenProgress: () => {},
+  onLanguageChange: () => {}
 };
 
 function getEffectiveTheme(themeSetting, nightAutoDark) {
@@ -31,6 +38,7 @@ export const SettingsView = {
     this.totalSentences = totalSentences;
     this.currentLevel = state.currentLevel;
     this.updateStats(totalSentences, state.currentLevel);
+    this.renderLanguages(state.uiLang, state.currentLang);
     this.renderOptions(state.settings);
     this.viewElement.classList.remove('hidden');
     window.scrollTo(0, 0);
@@ -53,38 +61,86 @@ export const SettingsView = {
 
     const initialsElem = document.getElementById('settingsAvatarInitials');
     const photoElem = document.getElementById('settingsAvatarPhoto');
-    if (initialsElem && photoElem) {
-      if (profile.photo) {
-        photoElem.src = profile.photo;
-        photoElem.classList.remove('hidden');
-        initialsElem.classList.add('hidden');
-      } else {
-        initialsElem.textContent = profile.initials;
-        initialsElem.classList.remove('hidden');
-        photoElem.classList.add('hidden');
-      }
+    if (photoElem) {
+      photoElem.src = profile.photo || DEFAULT_AVATAR_SRC;
+      photoElem.classList.remove('hidden');
+      initialsElem?.classList.add('hidden');
     }
 
     const completedElem = document.getElementById('settingsCompletedCount');
-    if (completedElem) completedElem.textContent = `${completedCount} / ${totalSentences}문장 (${pct}%)`;
+    if (completedElem) completedElem.textContent = I18n.t('settingsProgressCount', '{done} / {total}문장 ({pct}%)', { done: completedCount, total: totalSentences, pct });
 
     const summaryElem = document.getElementById('settingsProfileSummary');
-    if (summaryElem) summaryElem.textContent = `${completedCount}문장 완료 · ${bookmarkCount}문장 즐겨찾기`;
+    if (summaryElem) summaryElem.textContent = I18n.t('settingsProfileSummary', '{done}문장 완료 · {bm}문장 즐겨찾기', { done: completedCount, bm: bookmarkCount });
 
     const levelBadge = document.getElementById('settingsLevelBadge');
     if (levelBadge) {
       const levelNames = {
-        all: '전체 레벨 도전 중',
-        a1: 'A1 기초 레벨 도전 중',
-        a2: 'A2 초급 레벨 도전 중',
-        b1: 'B1 중급 레벨 도전 중',
-        b2: 'B2 고급 레벨 도전 중'
+        all: I18n.t('levelBadgeAll', '전체 레벨 도전 중'),
+        a1: I18n.t('levelBadgeA1', 'A1 기초 레벨 도전 중'),
+        a2: I18n.t('levelBadgeA2', 'A2 초급 레벨 도전 중'),
+        b1: I18n.t('levelBadgeB1', 'B1 중급 레벨 도전 중'),
+        b2: I18n.t('levelBadgeB2', 'B2 고급 레벨 도전 중')
       };
-      levelBadge.textContent = levelNames[currentLevel] || '섀도잉 진행 중';
+      levelBadge.textContent = levelNames[currentLevel] || I18n.t('levelBadgeDefault', '섀도잉 진행 중');
     }
 
     const progressElem = document.getElementById('settingsProgressBar');
     if (progressElem) progressElem.style.width = `${pct}%`;
+  },
+
+  renderLanguages(uiLang, targetLang) {
+    const safeTarget = LangHelper.resolveTargetLang(uiLang, targetLang);
+    LangHelper.renderSelector(
+      document.getElementById('settingsUiLangGrid'),
+      uiLang,
+      null,
+      (nextUi) => appCallbacks.onLanguageChange(nextUi, LangHelper.resolveTargetLang(nextUi, safeTarget))
+    );
+    LangHelper.renderSelector(
+      document.getElementById('settingsTargetLangGrid'),
+      safeTarget,
+      uiLang,
+      (nextTarget) => appCallbacks.onLanguageChange(uiLang, nextTarget)
+    );
+    this.updateAudioPackStatus(safeTarget);
+  },
+
+  async updateAudioPackStatus(targetLang) {
+    const statusEl = document.getElementById('settingsAudioPackStatus');
+    const dlBtn = document.getElementById('settingsDownloadPackBtn');
+    const clearBtn = document.getElementById('settingsClearPackBtn');
+    if (!statusEl || !dlBtn || !clearBtn) return;
+
+    const sentences = DataLoader.getAll();
+    const { cachedCount, totalCount, installed } = await AudioPack.getStatus(targetLang, sentences);
+    if (totalCount === 0) {
+      statusEl.textContent = I18n.t('audioPackNoData', '음성팩 · 문장 데이터 없음');
+      dlBtn.classList.add('hidden');
+      clearBtn.classList.toggle('hidden', cachedCount === 0);
+    } else if (installed) {
+      statusEl.textContent = I18n.t('audioPackInstalled', '음성팩 · 다운로드됨 ({cached}/{total})', { cached: cachedCount, total: totalCount });
+      dlBtn.classList.add('hidden');
+      clearBtn.classList.remove('hidden');
+    } else {
+      statusEl.textContent = I18n.t('audioPackNeeded', '음성팩 · 다운로드 필요 ({cached}/{total})', { cached: cachedCount, total: totalCount });
+      dlBtn.classList.remove('hidden');
+      clearBtn.classList.toggle('hidden', cachedCount === 0);
+    }
+
+    dlBtn.onclick = async () => {
+      dlBtn.disabled = true;
+      await AudioPack.download(targetLang, sentences, ({ done, total }) => {
+        statusEl.textContent = I18n.t('audioPackDownloading', '음성팩 다운로드 중 {done}/{total}', { done, total });
+      });
+      dlBtn.disabled = false;
+      this.updateAudioPackStatus(targetLang);
+    };
+
+    clearBtn.onclick = async () => {
+      await AudioPack.clear(targetLang);
+      this.updateAudioPackStatus(targetLang);
+    };
   },
 
   renderOptions(settings) {
@@ -92,6 +148,7 @@ export const SettingsView = {
     document.querySelectorAll('.settings-repeat-btn').forEach((btn) => {
       const val = parseInt(btn.dataset.repeat, 10);
       const isActive = val === settings.repeatCount;
+      btn.textContent = val === 0 ? I18n.t('unlimited', '무제한') : `${val}${I18n.t('timesUnit', '회')}`;
       btn.className = `settings-repeat-btn py-2 text-center rounded-lg text-[13px] transition-colors ${
         isActive
           ? 'bg-primary text-on-primary font-bold shadow-sm'
@@ -232,7 +289,7 @@ export const SettingsView = {
 
     // Clear completed progress
     document.getElementById('clearCompletedBtn').addEventListener('click', () => {
-      if (!confirm('암기 완료 기록을 모두 초기화하시겠습니까?')) return;
+      if (!confirm(I18n.t('resetConfirm', '암기 완료 기록을 모두 초기화하시겠습니까?'))) return;
       Storage.clearCompleted();
       this.updateStats(this.totalSentences, this.currentLevel);
       appCallbacks.onClearCompleted();
@@ -277,20 +334,13 @@ export const SettingsView = {
       const val = nameInput.value.trim();
       const len = nameInput.value.length;
       nameCount.textContent = `${len} / 12`;
-      avatarPreview.textContent = val.length >= 2 ? val.substring(0, 2) : (val || '학습');
+      avatarPreview.textContent = val.length >= 2 ? val.substring(0, 2) : (val || I18n.t('defaultAvatar', 'Mimi'));
 
-      if (currentPhotoData) {
-        avatarPhoto.src = currentPhotoData;
-        avatarPhoto.classList.remove('hidden');
-        avatarPreview.classList.add('hidden');
-        deletePhotoBtn.classList.remove('hidden');
-        deletePhotoDivider.classList.remove('hidden');
-      } else {
-        avatarPhoto.classList.add('hidden');
-        avatarPreview.classList.remove('hidden');
-        deletePhotoBtn.classList.add('hidden');
-        deletePhotoDivider.classList.add('hidden');
-      }
+      avatarPhoto.src = currentPhotoData || DEFAULT_AVATAR_SRC;
+      avatarPhoto.classList.remove('hidden');
+      avatarPreview.classList.add('hidden');
+      deletePhotoBtn.classList.toggle('hidden', !currentPhotoData);
+      deletePhotoDivider.classList.toggle('hidden', !currentPhotoData);
     };
 
     const openProfileModal = () => {

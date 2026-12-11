@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shadowcast-v34';
+const CACHE_NAME = 'shadowcast-v64';
 const ASSETS = [
   './',
   './index.html',
@@ -10,13 +10,19 @@ const ASSETS = [
   './icons/icon-512.png',
   './i18n/ko.json',
   './i18n/en.json',
+  './i18n/es.json',
+  './i18n/ja.json',
   './js/i18n.js',
   './js/storage.js',
   './js/data-loader.js',
   './js/audio-player.js',
+  './js/audio-pack.js',
   './js/wake-lock.js',
   './js/media-session.js',
   './js/ui-render.js',
+  './js/en-detail.js',
+  './js/lang.js',
+  './js/onboarding.js',
   './js/settings.js',
   './js/progress.js',
   './js/modals.js',
@@ -39,7 +45,7 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
-        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+        keys.filter((k) => k !== CACHE_NAME && !k.startsWith('shadowcast-audio-')).map((k) => caches.delete(k))
       )
     )
   );
