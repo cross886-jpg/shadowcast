@@ -198,7 +198,7 @@
   "guideDesc": "Features & shadowing study guide",
   "guideOpenBtn": "View Guide",
   "appVersionLabel": "App Version",
-  "appVersionSub": "Studio Build v1.4.2",
+  "appVersionSub": "Studio Build v1.5.0",
   "appVersionStatus": "Up to date",
   "resetConfirm": "Reset all completed progress?",
   "defaultAvatar": "Mimi",
@@ -218,5 +218,10 @@
   "guideStep3Title": "Save Favorites",
   "guideStep3Desc": "Use the star button to build your custom list of key sentences.",
   "onboardingDownloading": "Downloading audio pack...",
-  "onboardingSkipDownload": "Download later"
+  "onboardingSkipDownload": "Download later",
+  "audioPackCancelBtn": "Stop",
+  "audioPackDownloadingFailed": "Downloading audio {done}/{total} · {failed} failed",
+  "privacyLabel": "Privacy Policy",
+  "privacyDesc": "What the app handles and how it is protected",
+  "privacyOpenBtn": "View"
 }

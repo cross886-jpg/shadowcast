@@ -141,8 +141,7 @@
       "ja": "How are you? より自然で親しみやすい日常の挨拶です。"
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s001.mp3",
-      "male": "audio/en/male/en-s001.mp3"
+      "female": "audio/en/female/en-s001.mp3"
     }
   },
   {
@@ -332,8 +331,7 @@
       "ja": "Thanks for + 動名詞 — 相手の行動に感謝するときに使います。例: Thanks for helping me. / Thanks for coming."
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s002.mp3",
-      "male": "audio/en/male/en-s002.mp3"
+      "female": "audio/en/female/en-s002.mp3"
     }
   },
   {
@@ -526,8 +524,7 @@
       "ja": "What's your + 名詞? — 相手の情報を尋ねるときに使います。例: What's your job? / What's your email?"
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s003.mp3",
-      "male": "audio/en/male/en-s003.mp3"
+      "female": "audio/en/female/en-s003.mp3"
     }
   },
   {
@@ -700,8 +697,7 @@
       "ja": "You can just + 動詞の原形 — 気軽に勧める表現です。例: You can just sit here. / You can just text me."
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s004.mp3",
-      "male": "audio/en/male/en-s004.mp3"
+      "female": "audio/en/female/en-s004.mp3"
     }
   },
   {
@@ -832,8 +828,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s005.mp3",
-      "male": "audio/en/male/en-s005.mp3"
+      "female": "audio/en/female/en-s005.mp3"
     }
   },
   {
@@ -1006,8 +1001,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s006.mp3",
-      "male": "audio/en/male/en-s006.mp3"
+      "female": "audio/en/female/en-s006.mp3"
     }
   },
   {
@@ -1165,8 +1159,7 @@
       "ja": "What do you do for a living? — 職業を自然に尋ねる表現です。例: What does he do? / I teach for a living."
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s007.mp3",
-      "male": "audio/en/male/en-s007.mp3"
+      "female": "audio/en/female/en-s007.mp3"
     }
   },
   {
@@ -1329,8 +1322,7 @@
       "ja": "I work at + 職場 — 勤務先を伝える基本文型です。例: I work at a bank. / I work at a hospital."
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s008.mp3",
-      "male": "audio/en/male/en-s008.mp3"
+      "female": "audio/en/female/en-s008.mp3"
     }
   },
   {
@@ -1517,8 +1509,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s009.mp3",
-      "male": "audio/en/male/en-s009.mp3"
+      "female": "audio/en/female/en-s009.mp3"
     }
   },
   {
@@ -1675,8 +1666,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s010.mp3",
-      "male": "audio/en/male/en-s010.mp3"
+      "female": "audio/en/female/en-s010.mp3"
     }
   },
   {
@@ -1866,8 +1856,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s011.mp3",
-      "male": "audio/en/male/en-s011.mp3"
+      "female": "audio/en/female/en-s011.mp3"
     }
   },
   {
@@ -2075,8 +2064,7 @@
       "ja": "Do you have any + 複数名詞? — 何か持っているか尋ねる表現です。例: Do you have any questions? / Do you have any pets?"
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s012.mp3",
-      "male": "audio/en/male/en-s012.mp3"
+      "female": "audio/en/female/en-s012.mp3"
     }
   },
   {
@@ -2279,8 +2267,7 @@
       "ja": "文, so + 文 — 理由に続けて結果を述べるときに使います。例: I was tired, so I went home."
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s013.mp3",
-      "male": "audio/en/male/en-s013.mp3"
+      "female": "audio/en/female/en-s013.mp3"
     }
   },
   {
@@ -2437,8 +2424,7 @@
       "ja": "My + 家族 + lives in + 場所 — 家族の居住地を伝えるときに使います。例: My brother lives in a quiet town."
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s014.mp3",
-      "male": "audio/en/male/en-s014.mp3"
+      "female": "audio/en/female/en-s014.mp3"
     }
   },
   {
@@ -2579,8 +2565,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s015.mp3",
-      "male": "audio/en/male/en-s015.mp3"
+      "female": "audio/en/female/en-s015.mp3"
     }
   },
   {
@@ -2721,8 +2706,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s016.mp3",
-      "male": "audio/en/male/en-s016.mp3"
+      "female": "audio/en/female/en-s016.mp3"
     }
   },
   {
@@ -2860,8 +2844,7 @@
       "ja": "主語 + be turning + 年齢 — まもなく迎える年齢を言います。例: She's turning twenty this Friday."
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s017.mp3",
-      "male": "audio/en/male/en-s017.mp3"
+      "female": "audio/en/female/en-s017.mp3"
     }
   },
   {
@@ -3032,8 +3015,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s018.mp3",
-      "male": "audio/en/male/en-s018.mp3"
+      "female": "audio/en/female/en-s018.mp3"
     }
   },
   {
@@ -3209,8 +3191,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s019.mp3",
-      "male": "audio/en/male/en-s019.mp3"
+      "female": "audio/en/female/en-s019.mp3"
     }
   },
   {
@@ -3364,8 +3345,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s020.mp3",
-      "male": "audio/en/male/en-s020.mp3"
+      "female": "audio/en/female/en-s020.mp3"
     }
   },
   {
@@ -3570,8 +3550,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s021.mp3",
-      "male": "audio/en/male/en-s021.mp3"
+      "female": "audio/en/female/en-s021.mp3"
     }
   },
   {
@@ -3757,8 +3736,7 @@
       "ja": "What do you like doing + 時間? — 趣味や休日の過ごし方を尋ねます。例: What do you like doing on Sundays?"
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s022.mp3",
-      "male": "audio/en/male/en-s022.mp3"
+      "female": "audio/en/female/en-s022.mp3"
     }
   },
   {
@@ -3941,8 +3919,7 @@
       "ja": "I love + 動名詞 and 動名詞 — 好きなことを2つ並べるときに使います。例: I love reading and hiking."
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s023.mp3",
-      "male": "audio/en/male/en-s023.mp3"
+      "female": "audio/en/female/en-s023.mp3"
     }
   },
   {
@@ -4118,8 +4095,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s024.mp3",
-      "male": "audio/en/male/en-s024.mp3"
+      "female": "audio/en/female/en-s024.mp3"
     }
   },
   {
@@ -4305,8 +4281,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s025.mp3",
-      "male": "audio/en/male/en-s025.mp3"
+      "female": "audio/en/female/en-s025.mp3"
     }
   },
   {
@@ -4431,8 +4406,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s026.mp3",
-      "male": "audio/en/male/en-s026.mp3"
+      "female": "audio/en/female/en-s026.mp3"
     }
   },
   {
@@ -4628,8 +4602,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s027.mp3",
-      "male": "audio/en/male/en-s027.mp3"
+      "female": "audio/en/female/en-s027.mp3"
     }
   },
   {
@@ -4787,8 +4760,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s028.mp3",
-      "male": "audio/en/male/en-s028.mp3"
+      "female": "audio/en/female/en-s028.mp3"
     }
   },
   {
@@ -4951,8 +4923,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s029.mp3",
-      "male": "audio/en/male/en-s029.mp3"
+      "female": "audio/en/female/en-s029.mp3"
     }
   },
   {
@@ -5115,8 +5086,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s030.mp3",
-      "male": "audio/en/male/en-s030.mp3"
+      "female": "audio/en/female/en-s030.mp3"
     }
   },
   {
@@ -5290,8 +5260,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s031.mp3",
-      "male": "audio/en/male/en-s031.mp3"
+      "female": "audio/en/female/en-s031.mp3"
     }
   },
   {
@@ -5448,8 +5417,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s032.mp3",
-      "male": "audio/en/male/en-s032.mp3"
+      "female": "audio/en/female/en-s032.mp3"
     }
   },
   {
@@ -5606,8 +5574,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s033.mp3",
-      "male": "audio/en/male/en-s033.mp3"
+      "female": "audio/en/female/en-s033.mp3"
     }
   },
   {
@@ -5786,8 +5753,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s034.mp3",
-      "male": "audio/en/male/en-s034.mp3"
+      "female": "audio/en/female/en-s034.mp3"
     }
   },
   {
@@ -5974,8 +5940,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s035.mp3",
-      "male": "audio/en/male/en-s035.mp3"
+      "female": "audio/en/female/en-s035.mp3"
     }
   },
   {
@@ -6162,8 +6127,7 @@
       "ja": "Who's + -ing + 場所? — 誰がどこで何をしているか尋ねます。例: Who's waiting outside the door?"
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s036.mp3",
-      "male": "audio/en/male/en-s036.mp3"
+      "female": "audio/en/female/en-s036.mp3"
     }
   },
   {
@@ -6320,8 +6284,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s037.mp3",
-      "male": "audio/en/male/en-s037.mp3"
+      "female": "audio/en/female/en-s037.mp3"
     }
   },
   {
@@ -6462,8 +6425,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s038.mp3",
-      "male": "audio/en/male/en-s038.mp3"
+      "female": "audio/en/female/en-s038.mp3"
     }
   },
   {
@@ -6637,8 +6599,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s039.mp3",
-      "male": "audio/en/male/en-s039.mp3"
+      "female": "audio/en/female/en-s039.mp3"
     }
   },
   {
@@ -6812,8 +6773,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s040.mp3",
-      "male": "audio/en/male/en-s040.mp3"
+      "female": "audio/en/female/en-s040.mp3"
     }
   },
   {
@@ -6967,8 +6927,7 @@
       "ja": "Where did you put + 物? — 誰かが物をどこに置いたか尋ねます。例: Where did you put the remote?"
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s041.mp3",
-      "male": "audio/en/male/en-s041.mp3"
+      "female": "audio/en/female/en-s041.mp3"
     }
   },
   {
@@ -7093,8 +7052,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s042.mp3",
-      "male": "audio/en/male/en-s042.mp3"
+      "female": "audio/en/female/en-s042.mp3"
     }
   },
   {
@@ -7268,8 +7226,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s043.mp3",
-      "male": "audio/en/male/en-s043.mp3"
+      "female": "audio/en/female/en-s043.mp3"
     }
   },
   {
@@ -7423,8 +7380,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s044.mp3",
-      "male": "audio/en/male/en-s044.mp3"
+      "female": "audio/en/female/en-s044.mp3"
     }
   },
   {
@@ -7595,8 +7551,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s045.mp3",
-      "male": "audio/en/male/en-s045.mp3"
+      "female": "audio/en/female/en-s045.mp3"
     }
   },
   {
@@ -7769,8 +7724,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s046.mp3",
-      "male": "audio/en/male/en-s046.mp3"
+      "female": "audio/en/female/en-s046.mp3"
     }
   },
   {
@@ -7927,8 +7881,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s047.mp3",
-      "male": "audio/en/male/en-s047.mp3"
+      "female": "audio/en/female/en-s047.mp3"
     }
   },
   {
@@ -8053,8 +8006,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s048.mp3",
-      "male": "audio/en/male/en-s048.mp3"
+      "female": "audio/en/female/en-s048.mp3"
     }
   },
   {
@@ -8244,8 +8196,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s049.mp3",
-      "male": "audio/en/male/en-s049.mp3"
+      "female": "audio/en/female/en-s049.mp3"
     }
   },
   {
@@ -8425,8 +8376,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s050.mp3",
-      "male": "audio/en/male/en-s050.mp3"
+      "female": "audio/en/female/en-s050.mp3"
     }
   },
   {
@@ -8616,8 +8566,7 @@
       "ja": "I usually + 動詞 + at + 時刻 — 平日の習慣を伝える定番文型です。例: I usually leave at eight on weekdays."
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s051.mp3",
-      "male": "audio/en/male/en-s051.mp3"
+      "female": "audio/en/female/en-s051.mp3"
     }
   },
   {
@@ -8851,8 +8800,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s052.mp3",
-      "male": "audio/en/male/en-s052.mp3"
+      "female": "audio/en/female/en-s052.mp3"
     }
   },
   {
@@ -9022,8 +8970,7 @@
       "ja": "I + 動詞A + and + 動詞B — 日常の連続する動作を繋げます。例: I wash my hands and eat dinner."
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s053.mp3",
-      "male": "audio/en/male/en-s053.mp3"
+      "female": "audio/en/female/en-s053.mp3"
     }
   },
   {
@@ -9194,8 +9141,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s054.mp3",
-      "male": "audio/en/male/en-s054.mp3"
+      "female": "audio/en/female/en-s054.mp3"
     }
   },
   {
@@ -9352,8 +9298,7 @@
       "ja": "I never + 動詞 + 目的語 — 絶対に欠かさない習慣を表します。例: I never skip breakfast on workdays."
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s055.mp3",
-      "male": "audio/en/male/en-s055.mp3"
+      "female": "audio/en/female/en-s055.mp3"
     }
   },
   {
@@ -9510,8 +9455,7 @@
       "ja": "I leave the house around + 時刻 — 家を出るおおよその時刻を伝えます。例: I leave the house around nine."
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s056.mp3",
-      "male": "audio/en/male/en-s056.mp3"
+      "female": "audio/en/female/en-s056.mp3"
     }
   },
   {
@@ -9714,8 +9658,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s057.mp3",
-      "male": "audio/en/male/en-s057.mp3"
+      "female": "audio/en/female/en-s057.mp3"
     }
   },
   {
@@ -9878,8 +9821,7 @@
       "ja": "I usually grab + 食事 + near + 場所 — 手軽に食事をとる習慣を伝えます。例: I usually grab coffee near the station."
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s058.mp3",
-      "male": "audio/en/male/en-s058.mp3"
+      "female": "audio/en/female/en-s058.mp3"
     }
   },
   {
@@ -10098,8 +10040,7 @@
       "ja": "I try to + 動詞の原形 — 心がけている習慣を言います。例: I try to read before bed."
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s059.mp3",
-      "male": "audio/en/male/en-s059.mp3"
+      "female": "audio/en/female/en-s059.mp3"
     }
   },
   {
@@ -10315,8 +10256,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s060.mp3",
-      "male": "audio/en/male/en-s060.mp3"
+      "female": "audio/en/female/en-s060.mp3"
     }
   },
   {
@@ -10486,8 +10426,7 @@
       "ja": "I don't + 動詞 + 目的語 + 時間 — 普段しないことを表す基本否定文です。例: I don't drink coffee after four."
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s061.mp3",
-      "male": "audio/en/male/en-s061.mp3"
+      "female": "audio/en/female/en-s061.mp3"
     }
   },
   {
@@ -10687,8 +10626,7 @@
       }
     ],
     "audioUrl": {
-      "female": "audio/en/female/en-s062.mp3",
-      "male": "audio/en/male/en-s062.mp3"
+      "female": "audio/en/female/en-s062.mp3"
     }
   },
   {
@@ -10861,8 +10799,7 @@
       "ja": "I usually + 動詞 + right away — すぐに行う習慣を表します。例: I usually reply right away."
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s063.mp3",
-      "male": "audio/en/male/en-s063.mp3"
+      "female": "audio/en/female/en-s063.mp3"
     }
   },
   {
@@ -11049,8 +10986,7 @@
       "ja": "On weekends, I like to + 動詞 — 週末の好きな過ごし方を伝えます。例: On weekends, I like to cook at home."
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s064.mp3",
-      "male": "audio/en/male/en-s064.mp3"
+      "female": "audio/en/female/en-s064.mp3"
     }
   },
   {
@@ -11204,8 +11140,7 @@
       "ja": "Did you get enough + 名詞? — 十分に休めたかなどを気遣う表現です。例: Did you get enough rest today?"
     },
     "audioUrl": {
-      "female": "audio/en/female/en-s065.mp3",
-      "male": "audio/en/male/en-s065.mp3"
+      "female": "audio/en/female/en-s065.mp3"
     }
   }
 ]

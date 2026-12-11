@@ -198,7 +198,7 @@
   "guideDesc": "Funciones y guía de shadowing",
   "guideOpenBtn": "Ver guía",
   "appVersionLabel": "Versión",
-  "appVersionSub": "Compilación v1.4.2",
+  "appVersionSub": "Compilación v1.5.0",
   "appVersionStatus": "Actualizado",
   "resetConfirm": "¿Restablecer todo el progreso?",
   "defaultAvatar": "Mimi",
@@ -218,5 +218,10 @@
   "guideStep3Title": "Guardar favoritas",
   "guideStep3Desc": "Usa el botón de estrella para crear tu lista de repaso.",
   "onboardingDownloading": "Descargando audios...",
-  "onboardingSkipDownload": "Más tarde"
+  "onboardingSkipDownload": "Más tarde",
+  "audioPackCancelBtn": "Detener",
+  "audioPackDownloadingFailed": "Descargando audio {done}/{total} · {failed} con error",
+  "privacyLabel": "Política de privacidad",
+  "privacyDesc": "Qué datos trata la app y cómo se protegen",
+  "privacyOpenBtn": "Ver"
 }

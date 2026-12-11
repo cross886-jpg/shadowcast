@@ -198,7 +198,7 @@
   "guideDesc": "機能案内とシャドーイング学習ガイド",
   "guideOpenBtn": "ガイドを見る",
   "appVersionLabel": "アプリバージョン",
-  "appVersionSub": "最新ビルド v1.4.2",
+  "appVersionSub": "最新ビルド v1.5.0",
   "appVersionStatus": "最新",
   "resetConfirm": "完了記録をすべてリセットしますか？",
   "defaultAvatar": "Mimi",
@@ -218,5 +218,10 @@
   "guideStep3Title": "重要な文をお気に入り保存",
   "guideStep3Desc": "星ボタンで自分だけのお気に入りリストを作り、集中復習できます。",
   "onboardingDownloading": "音声ファイルをダウンロード中...",
-  "onboardingSkipDownload": "後で取得"
+  "onboardingSkipDownload": "後で取得",
+  "audioPackCancelBtn": "中止",
+  "audioPackDownloadingFailed": "音声ダウンロード中 {done}/{total} · 失敗 {failed}",
+  "privacyLabel": "プライバシーポリシー",
+  "privacyDesc": "アプリが扱う情報と保護の方法",
+  "privacyOpenBtn": "見る"
 }

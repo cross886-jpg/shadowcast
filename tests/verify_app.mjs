@@ -151,4 +151,35 @@ for (const uiLang of UI_LANGS) {
   assert.equal(i18nByLang[uiLang].defaultAvatar, 'Mimi', `i18n/${uiLang}.json defaultAvatar must be Mimi`);
 }
 console.log('   PASS: Mimiloop branding, default profile (Mimi + icons/logo.png), and all 4 PWA icons verified.');
+
+// 7. Verify offline shell (local vendor/fonts), 4-language precache, and single-voice audio
+console.log('7) Verifying offline shell, 4-language precache, and female-only audio...');
+for (const asset of ['vendor/tailwindcss.js', 'fonts/inter-latin.woff2', 'fonts/material-symbols-outlined.woff2', 'privacy.html']) {
+  assert.ok(fs.existsSync(path.join(ROOT, asset)) && fs.statSync(path.join(ROOT, asset)).size > 0, `Missing offline asset ${asset}`);
+}
+for (const cdn of ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.tailwindcss.com']) {
+  assert.ok(!indexHtml.includes(cdn), `index.html must not reference ${cdn}`);
+}
+const styleCss = fs.readFileSync(path.join(ROOT, 'css/style.css'), 'utf8');
+assert.ok(styleCss.includes("url('../fonts/inter-latin.woff2')"), 'style.css must declare the local Inter @font-face');
+assert.ok(styleCss.includes("url('../fonts/material-symbols-outlined.woff2')"), 'style.css must declare the local icon @font-face');
+
+const swJs = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+assert.ok(swJs.includes("cache: 'reload'"), 'sw.js install must fetch assets with cache: reload');
+assert.ok(swJs.includes("endsWith('.mp3') || e.request.destination === 'audio'"), 'sw.js fetch must bypass audio requests');
+for (const lang of TARGET_LANGS) {
+  for (const file of DATA_FILES) {
+    assert.ok(swJs.includes(`./data/${lang}/${file}`), `sw.js must precache data/${lang}/${file}`);
+  }
+  assert.ok(swJs.includes(`./i18n/${lang}.json`), `sw.js must precache i18n/${lang}.json`);
+}
+
+for (const lang of TARGET_LANGS) {
+  for (const s of dataByLang[lang]) {
+    assert.ok(!s.audioUrl.male, `${lang} ${s.id} still has a male audio url`);
+    assert.ok(fs.existsSync(path.join(ROOT, s.audioUrl.female)), `Missing audio ${s.audioUrl.female}`);
+  }
+  assert.ok(!fs.existsSync(path.join(ROOT, `audio/${lang}/male`)), `audio/${lang}/male must be removed`);
+}
+console.log('   PASS: Local vendor/fonts restored, 4-language precache, female-only audio verified.');
 console.log('ALL VERIFICATION CHECKS PASSED!');

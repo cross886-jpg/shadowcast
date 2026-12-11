@@ -2,7 +2,7 @@
 import { Storage } from './storage.js';
 import { LangHelper } from './lang.js';
 import { DataLoader } from './data-loader.js';
-import { AudioPack } from './audio-pack.js';
+import { AudioPackUI } from './audio-pack-ui.js';
 import { I18n } from './i18n.js';
 
 const DEFAULT_AVATAR_SRC = './icons/logo.png';
@@ -103,44 +103,7 @@ export const SettingsView = {
       uiLang,
       (nextTarget) => appCallbacks.onLanguageChange(uiLang, nextTarget)
     );
-    this.updateAudioPackStatus(safeTarget);
-  },
-
-  async updateAudioPackStatus(targetLang) {
-    const statusEl = document.getElementById('settingsAudioPackStatus');
-    const dlBtn = document.getElementById('settingsDownloadPackBtn');
-    const clearBtn = document.getElementById('settingsClearPackBtn');
-    if (!statusEl || !dlBtn || !clearBtn) return;
-
-    const sentences = DataLoader.getAll();
-    const { cachedCount, totalCount, installed } = await AudioPack.getStatus(targetLang, sentences);
-    if (totalCount === 0) {
-      statusEl.textContent = I18n.t('audioPackNoData', '음성팩 · 문장 데이터 없음');
-      dlBtn.classList.add('hidden');
-      clearBtn.classList.toggle('hidden', cachedCount === 0);
-    } else if (installed) {
-      statusEl.textContent = I18n.t('audioPackInstalled', '음성팩 · 다운로드됨 ({cached}/{total})', { cached: cachedCount, total: totalCount });
-      dlBtn.classList.add('hidden');
-      clearBtn.classList.remove('hidden');
-    } else {
-      statusEl.textContent = I18n.t('audioPackNeeded', '음성팩 · 다운로드 필요 ({cached}/{total})', { cached: cachedCount, total: totalCount });
-      dlBtn.classList.remove('hidden');
-      clearBtn.classList.toggle('hidden', cachedCount === 0);
-    }
-
-    dlBtn.onclick = async () => {
-      dlBtn.disabled = true;
-      await AudioPack.download(targetLang, sentences, ({ done, total }) => {
-        statusEl.textContent = I18n.t('audioPackDownloading', '음성팩 다운로드 중 {done}/{total}', { done, total });
-      });
-      dlBtn.disabled = false;
-      this.updateAudioPackStatus(targetLang);
-    };
-
-    clearBtn.onclick = async () => {
-      await AudioPack.clear(targetLang);
-      this.updateAudioPackStatus(targetLang);
-    };
+    AudioPackUI.updateStatus(safeTarget);
   },
 
   renderOptions(settings) {

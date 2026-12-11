@@ -10,13 +10,8 @@
   <link rel="icon" type="image/png" href="./icons/logo.png">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="manifest" href="./manifest.json">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
-    rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <!-- Tailwind·글꼴·아이콘은 오프라인에서도 동작해야 하므로 CDN 대신 저장소 내부 번들을 사용한다. -->
+  <script src="./vendor/tailwindcss.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -576,11 +571,16 @@
                 중...</span>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button id="settingsDownloadPackBtn" type="button" data-i18n="audioPackDownloadBtn"
-                  class="hidden px-2.5 py-1 rounded-lg bg-primary text-on-primary text-[11px] font-bold hover:opacity-90 active:scale-95 transition-all cursor-pointer">다운로드</button>
+                  class="hidden px-2.5 py-1 rounded-lg bg-primary text-on-primary text-[11px] font-bold hover:opacity-90 active:scale-95 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100 disabled:hover:opacity-40">다운로드</button>
+                <button id="settingsCancelPackBtn" type="button" data-i18n="audioPackCancelBtn"
+                  class="hidden px-2.5 py-1 rounded-lg bg-surface-container text-on-surface border border-[#e6dfd3] dark:border-[#3d342d] text-[11px] font-semibold hover:border-primary hover:text-primary active:scale-95 transition-all cursor-pointer">중단</button>
                 <button id="settingsClearPackBtn" type="button" data-i18n="audioPackClearBtn"
                   class="hidden px-2.5 py-1 rounded-lg bg-surface-container-low dark:bg-[#2b241f] text-on-surface-variant hover:text-error border border-[#e6dfd3] dark:border-[#3d342d] text-[11px] font-semibold active:scale-95 transition-all cursor-pointer">용량
                   비우기</button>
               </div>
+            </div>
+            <div id="settingsAudioPackProgress" class="hidden mt-1.5 h-1 w-full rounded-full bg-surface-container dark:bg-[#332b25] overflow-hidden">
+              <div id="settingsAudioPackProgressBar" class="h-full w-0 rounded-full bg-primary transition-all duration-200"></div>
             </div>
           </div>
         </div>
@@ -845,6 +845,17 @@
               type="button">
               설명서 보기
             </button>
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t border-[#e6dfd3]/60 dark:border-[#3d342d]">
+            <div>
+              <span data-i18n="privacyLabel" class="text-[13px] text-on-surface font-medium block">개인정보처리방침</span>
+              <span data-i18n="privacyDesc" class="text-[11px] text-on-surface-muted block mt-0.5">앱이 다루는 정보와 보호 방식</span>
+            </div>
+            <a id="privacyPolicyLink" href="./privacy.html" target="_blank" rel="noopener" data-i18n="privacyOpenBtn"
+              class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface text-[12px] font-medium hover:bg-surface-container-high transition-colors border border-[#e6dfd3] dark:border-[#3d342d] active:scale-95 cursor-pointer">
+              보기
+            </a>
           </div>
 
           <div class="flex items-center justify-between pt-3 border-t border-[#e6dfd3]/60 dark:border-[#3d342d]">
