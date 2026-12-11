@@ -87,6 +87,8 @@ for (const s of dataByLang.ja) {
 }
 assert.ok(rubyCount > 500, `Expected >500 kanji ruby tokens, got ${rubyCount}`);
 assert.equal(nonKanjiRtCount, 0, 'Non-kanji tokens must not receive <rt> reading');
+assert.equal(getTokenReading('アドバイス', [{ word: 'アドバイス', reading: 'あどばいす' }]), '', 'Pure katakana must not receive <rt>');
+assert.ok(indexHtml.includes('min-h-[264px] h-auto') && !indexHtml.includes(' h-[136px]'), 'Main card must auto-expand without fixed height clipping');
 
 const enDetailJs = fs.readFileSync(path.join(ROOT, 'js/en-detail.js'), 'utf8');
 assert.ok(!enDetailJs.includes('renderReading('), 'renderReading must be removed so romaji/hiragana line stays hidden');
@@ -167,11 +169,12 @@ assert.ok(styleCss.includes("url('../fonts/material-symbols-outlined.woff2')"), 
 const swJs = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
 assert.ok(swJs.includes("cache: 'reload'"), 'sw.js install must fetch assets with cache: reload');
 assert.ok(swJs.includes("endsWith('.mp3') || e.request.destination === 'audio'"), 'sw.js fetch must bypass audio requests');
+assert.ok(swJs.includes('./i18n/${lang}.json') && swJs.includes('./data/${lang}/${file}'), 'sw.js must precache i18n and data files for all languages');
 for (const lang of TARGET_LANGS) {
-  for (const file of DATA_FILES) {
-    assert.ok(swJs.includes(`./data/${lang}/${file}`), `sw.js must precache data/${lang}/${file}`);
-  }
-  assert.ok(swJs.includes(`./i18n/${lang}.json`), `sw.js must precache i18n/${lang}.json`);
+  assert.ok(swJs.includes(`'${lang}'`), `sw.js LANGS must include ${lang}`);
+}
+for (const file of DATA_FILES) {
+  assert.ok(swJs.includes(`'${file}'`), `sw.js DATA_FILES must include ${file}`);
 }
 
 for (const lang of TARGET_LANGS) {

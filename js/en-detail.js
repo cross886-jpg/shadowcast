@@ -23,7 +23,7 @@ export function getImpersonalDescription(vb, uiLang = 'ko') {
   return I18n.t('impersonalGeneric');
 }
 
-const KANJI_RE = /[\u4e00-\u9faf\u3400-\u4dbf々]/;
+const KANJI_RE = /[\u4E00-\u9FFF\u3400-\u4DBF々〆ヵヶ]/;
 
 export function getTokenReading(token, vocabList = []) {
   if (!token || !KANJI_RE.test(token)) return '';

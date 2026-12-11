@@ -139,19 +139,19 @@
   <main class="flex-1 flex flex-col relative w-full max-w-xl mx-auto px-4 safe-ad-area">
     <div class="flex flex-col w-full pb-6 space-y-2.5 pt-2">
 
-      <!-- 1. Main Shadowing Audio Card (Fixed Height Layout) -->
+      <!-- 1. Main Shadowing Audio Card (Auto-expand Layout) -->
       <section
-        class="relative bg-surface-card rounded-xl px-5 py-4 shadow-sm h-[264px] flex flex-col justify-between border border-[#e6dfd3] dark:border-[#3d342d]">
-        <div class="text-left pt-2 pb-1 h-[136px] flex flex-col justify-center overflow-y-auto">
-          <div id="spanishContainer" class="transition-opacity duration-200">
+        class="relative bg-surface-card rounded-xl px-5 py-4 shadow-sm min-h-[264px] h-auto flex flex-col justify-between gap-3 border border-[#e6dfd3] dark:border-[#3d342d]">
+        <div class="text-left pt-3 pb-2 min-h-[136px] h-auto flex flex-col justify-center">
+          <div id="spanishContainer" class="pt-1 transition-opacity duration-200">
             <h2 id="spanishText" data-i18n="loadingText"
-              class="text-[21px] sm:text-[23px] font-bold spanish-point-color tracking-tight leading-snug">로딩 중...</h2>
+              class="text-[21px] sm:text-[23px] font-bold spanish-point-color tracking-tight leading-relaxed break-words">로딩 중...</h2>
             <p id="sentenceReadingText"
               class="hidden text-[12px] font-medium text-primary/85 dark:text-[#E8927C] mt-1 leading-snug"></p>
           </div>
           <div id="koreanContainer" class="transition-opacity duration-200 mt-2">
             <p id="koreanText" data-i18n="pleaseWait"
-              class="text-[14px] font-medium text-on-surface-variant leading-relaxed">잠시만 기다려주세요.</p>
+              class="text-[14px] font-medium text-on-surface-variant leading-relaxed break-words">잠시만 기다려주세요.</p>
           </div>
         </div>
 
