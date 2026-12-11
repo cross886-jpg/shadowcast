@@ -1,5 +1,5 @@
 {
-  "appTitle": "Mimiloop",
+  "appTitle": "mimi Loop",
   "allLevels": "Todos",
   "allCategories": "Todos los temas",
   "allBookmarks": "Todos los favoritos",
@@ -210,7 +210,7 @@
   "profileNamePlaceholder": "Ingrese su nombre o apodo",
   "profileNameHint": "Hasta 12 caracteres.",
   "saveChangesBtn": "Guardar cambios",
-  "guideModalTitle": "Guía de Mimiloop",
+  "guideModalTitle": "Guía de mimi Loop",
   "guideModalSubtitle": "Rutina de shadowing multilingüe",
   "guideStep1Title": "Ocultar texto para shadowing",
   "guideStep1Desc": "Oculta el texto o la traducción, escucha con atención y repite en voz alta.",

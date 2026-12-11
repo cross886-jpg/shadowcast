@@ -4,7 +4,7 @@ export const MediaSession = {
     if (!('mediaSession' in navigator) || !sentence) return;
     const albumText = sentence.level && sentence.category
       ? `${sentence.level} · ${sentence.category}`
-      : (sentence.category || 'Mimiloop');
+      : (sentence.category || 'mimi Loop');
 
     navigator.mediaSession.metadata = new MediaMetadata({
       title: sentence[lang] || sentence.target || sentence.es || '',

@@ -160,16 +160,17 @@ const langJs = fs.readFileSync(path.join(ROOT, 'js/lang.js'), 'utf8');
 assert.ok(langJs.includes('opacity-40 pointer-events-none'), 'Disabled language button must use opacity-40 pointer-events-none');
 console.log('   PASS: Device language detection & compact 4-col UI verified.');
 
-// 6. Verify Mimiloop brand renewal & icon files
-console.log('6) Verifying Mimiloop brand renewal & icons...');
+// 6. Verify brand renewal (mimi Loop) & icon files
+console.log('6) Verifying brand renewal (mimi Loop) & icons...');
 const manifest = loadJson('manifest.json');
-assert.equal(manifest.short_name, 'Mimiloop', 'manifest.json short_name must be Mimiloop');
-assert.ok(manifest.name.includes('Mimiloop'), 'manifest.json name must include Mimiloop');
-assert.ok(indexHtml.includes('<title>Mimiloop'), 'index.html title must start with Mimiloop');
+assert.equal(manifest.short_name, 'mimi Loop', 'manifest.json short_name must be "mimi Loop"');
+assert.ok(manifest.name.includes('mimi Loop'), 'manifest.json name must include "mimi Loop"');
+assert.ok(indexHtml.includes('<title>mimi Loop'), 'index.html title must start with "mimi Loop"');
+assert.ok(!indexHtml.includes('Mimiloop'), 'index.html must not keep the old joined spelling Mimiloop');
 assert.ok(!indexHtml.includes('Shadow Cast'), 'index.html must not contain legacy Shadow Cast brand');
 for (const uiLang of UI_LANGS) {
-  assert.equal(i18nByLang[uiLang].appTitle, 'Mimiloop', `i18n/${uiLang}.json appTitle must be Mimiloop`);
-  assert.ok(i18nByLang[uiLang].guideModalTitle.includes('Mimiloop'), `i18n/${uiLang}.json guideModalTitle must include Mimiloop`);
+  assert.equal(i18nByLang[uiLang].appTitle, 'mimi Loop', `i18n/${uiLang}.json appTitle must be "mimi Loop"`);
+  assert.ok(i18nByLang[uiLang].guideModalTitle.includes('mimi Loop'), `i18n/${uiLang}.json guideModalTitle must include "mimi Loop"`);
 }
 for (const iconFile of ['icons/logo.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png']) {
   assert.ok(fs.existsSync(path.join(ROOT, iconFile)) && fs.statSync(path.join(ROOT, iconFile)).size > 0, `Missing icon ${iconFile}`);
@@ -183,7 +184,7 @@ assert.ok(indexHtml.includes('id="settingsAvatarPhoto" src="./icons/logo.png"'),
 for (const uiLang of UI_LANGS) {
   assert.equal(i18nByLang[uiLang].defaultAvatar, 'Mimi', `i18n/${uiLang}.json defaultAvatar must be Mimi`);
 }
-console.log('   PASS: Mimiloop branding, default profile (Mimi + icons/logo.png), and all 4 PWA icons verified.');
+console.log('   PASS: "mimi Loop" branding, default profile (Mimi + icons/logo.png), and all 4 PWA icons verified.');
 
 // 7. Verify offline shell (local vendor/fonts), 4-language precache, and single-voice audio
 console.log('7) Verifying offline shell, 4-language precache, and female-only audio...');

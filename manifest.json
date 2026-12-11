@@ -1,6 +1,6 @@
 {
-  "name": "Mimiloop — 다국어 섀도잉 스튜디오",
-  "short_name": "Mimiloop",
+  "name": "mimi Loop — 다국어 섀도잉 스튜디오",
+  "short_name": "mimi Loop",
   "description": "다국어 기초-중급(A1-B2) 섀도잉 학습 PWA",
   "start_url": "./index.html",
   "display": "standalone",

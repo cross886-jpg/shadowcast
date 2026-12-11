@@ -480,7 +480,7 @@ export const UIRenderer = {
   },
 
   renderBookmarkHeader(onlyBookmarks) {
-    document.getElementById('headerTitle').textContent = onlyBookmarks ? I18n.t('bookmarkTitle', '즐겨찾기') : I18n.t('appTitle', 'Mimiloop');
+    document.getElementById('headerTitle').textContent = onlyBookmarks ? I18n.t('bookmarkTitle', '즐겨찾기') : I18n.t('appTitle', 'mimi Loop');
     document.getElementById('headerBackBtn').classList.replace(onlyBookmarks ? 'hidden' : 'flex', onlyBookmarks ? 'flex' : 'hidden');
     document.getElementById('headerLogo').classList.toggle('hidden', onlyBookmarks);
     document.getElementById('headerBookmarkTitleIcon')?.classList.toggle('hidden', !onlyBookmarks);

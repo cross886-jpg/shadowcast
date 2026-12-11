@@ -1,4 +1,4 @@
-// Modal and secondary view helper module for Mimiloop
+// Modal and secondary view helper module for mimi Loop
 import { Storage } from './storage.js';
 import { I18n } from './i18n.js';
 

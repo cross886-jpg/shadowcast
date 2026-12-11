@@ -1,5 +1,5 @@
 {
-  "appTitle": "Mimiloop",
+  "appTitle": "mimi Loop",
   "allLevels": "All",
   "allCategories": "All Topics",
   "allBookmarks": "All Favorites",
@@ -210,7 +210,7 @@
   "profileNamePlaceholder": "Enter your name or nickname",
   "profileNameHint": "Up to 12 characters.",
   "saveChangesBtn": "Save Changes",
-  "guideModalTitle": "Mimiloop User Guide",
+  "guideModalTitle": "mimi Loop User Guide",
   "guideModalSubtitle": "Effective Multilingual Shadowing",
   "guideStep1Title": "Mask Text for Shadowing",
   "guideStep1Desc": "Hide the target text or translation, listen carefully, and shadow aloud.",

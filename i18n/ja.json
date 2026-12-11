@@ -1,5 +1,5 @@
 {
-  "appTitle": "Mimiloop",
+  "appTitle": "mimi Loop",
   "allLevels": "すべて",
   "allCategories": "すべてのトピック",
   "allBookmarks": "お気に入りすべて",
@@ -210,7 +210,7 @@
   "profileNamePlaceholder": "名前またはニックネームを入力",
   "profileNameHint": "最大12文字まで入力できます。",
   "saveChangesBtn": "変更を保存",
-  "guideModalTitle": "Mimiloop 使い方ガイド",
+  "guideModalTitle": "mimi Loop 使い方ガイド",
   "guideModalSubtitle": "効果的な多言語シャドーイング",
   "guideStep1Title": "テキストを隠してシャドーイング",
   "guideStep1Desc": "文や訳を隠して音声を聴き、声に出して繰り返す練習をしましょう。",

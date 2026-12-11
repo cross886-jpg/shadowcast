@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Mimiloop — multilingual shadowing studio (A1-B2) PWA",
+  "description": "mimi Loop — multilingual shadowing studio (A1-B2) PWA",
   "scripts": {
     "test": "node tests/verify_app.mjs"
   }

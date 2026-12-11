@@ -1,4 +1,4 @@
-// Internationalization (i18n) resource manager for Mimiloop.
+// Internationalization (i18n) resource manager for mimi Loop.
 let currentLocale = 'ko';
 let translations = {};
 
