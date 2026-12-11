@@ -13,7 +13,9 @@ const TENSE_MAP = {
     '수동태': 'Passive', '비인칭': 'Impersonal', '간접화법': 'Reported', '추측': 'Conjecture',
     '현재': 'Present', '과거': 'Past', '미래': 'Future', '명령': 'Imperative',
     '1인칭 단수': '1st Sg.', '2인칭 단수': '2nd Sg.', '3인칭 단수': '3rd Sg.',
-    '1인칭 복수': '1st Pl.', '2인칭 복수': '2nd Pl.', '3인칭 복수': '3rd Pl.'
+    '1인칭 복수': '1st Pl.', '2인칭 복수': '2nd Pl.', '3인칭 복수': '3rd Pl.',
+    '대명사': 'pronoun', '가능보조': 'Modal', '완료': 'perfect',
+    '(수동의 se)': '(passive se)', '(수동)': '(passive)', '(-se형)': '(-se form)'
   },
   es: {
     '직설법': 'Indicativo', '접속법': 'Subjuntivo', '조건법': 'Condicional', '가능법': 'Condicional',
@@ -26,7 +28,9 @@ const TENSE_MAP = {
     '수동태': 'Pasiva', '비인칭': 'Impersonal', '간접화법': 'Estilo ind.', '추측': 'Conjetura',
     '현재': 'Presente', '과거': 'Pasado', '미래': 'Futuro', '명령': 'Imperativo',
     '1인칭 단수': '1.ª sg.', '2인칭 단수': '2.ª sg.', '3인칭 단수': '3.ª sg.',
-    '1인칭 복수': '1.ª pl.', '2인칭 복수': '2.ª pl.', '3인칭 복수': '3.ª pl.'
+    '1인칭 복수': '1.ª pl.', '2인칭 복수': '2.ª pl.', '3인칭 복수': '3.ª pl.',
+    '대명사': 'pronombre', '가능보조': 'Modal', '완료': 'perfecto',
+    '(수동의 se)': '(se pasivo)', '(수동)': '(pasiva)', '(-se형)': '(forma -se)'
   },
   ja: {
     '직설법': '直説法', '접속법': '接続法', '조건법': '条件法', '가능법': '可能法',
@@ -38,7 +42,9 @@ const TENSE_MAP = {
     '수동태': '受動態', '비인칭': '非人称', '간접화법': '間接話法', '추측': '推量',
     '현재': '現在', '과거': '過去', '미래': '未来', '명령': '命令',
     '1인칭 단수': '1人称単数', '2인칭 단수': '2人称単数', '3인칭 단수': '3人称単数',
-    '1인칭 복수': '1人称複数', '2인칭 복수': '2人称複数', '3인칭 복수': '3人称複数'
+    '1인칭 복수': '1人称複数', '2인칭 복수': '2人称複数', '3인칭 복수': '3人称複数',
+    '대명사': '代名詞', '가능보조': '可能補助', '완료': '完了',
+    '(수동의 se)': '(受動のse)', '(수동)': '(受動)', '(-se형)': '(-se形)'
   }
 };
 
@@ -68,6 +74,21 @@ export const I18n = {
     return translations.categories?.[name] || name;
   },
 
+  tPos(pos) {
+    if (!pos) return '';
+    return translations.posTerms?.[pos] || pos;
+  },
+
+  // 언어별로 표시되는 언어 이름은 각 언어의 고유 표기를 그대로 쓴다.
+  langName(code) {
+    return { ko: '한국어', en: 'English', es: 'Español', ja: '日本語' }[code] || code;
+  },
+
+  tHideLang(code) {
+    const key = { ko: 'hideLangKo', en: 'hideLangEn', es: 'hideLangEs', ja: 'hideLangJa' }[code];
+    return key ? this.t(key) : '';
+  },
+
   tTense(tense) {
     if (!tense || currentLocale === 'ko') return tense || '';
     const map = TENSE_MAP[currentLocale];
@@ -80,6 +101,7 @@ export const I18n = {
   },
 
   applyDOM() {
+    document.documentElement.lang = currentLocale;
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const val = this.t(el.dataset.i18n);
       if (val) el.textContent = val;
@@ -95,6 +117,10 @@ export const I18n = {
     document.querySelectorAll('[data-i18n-title]').forEach((el) => {
       const val = this.t(el.dataset.i18nTitle);
       if (val) el.setAttribute('title', val);
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+      const val = this.t(el.dataset.i18nAlt);
+      if (val) el.setAttribute('alt', val);
     });
   }
 };

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shadowcast-v67';
+const CACHE_NAME = 'shadowcast-v68';
 // Offline audio downloads live in their own cache and must survive every shell
 // update, so activate keeps these prefixes instead of wiping all other caches.
 const PRESERVED_CACHE_PREFIXES = ['shadowcast-audio-'];

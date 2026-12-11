@@ -65,7 +65,7 @@
           <button id="headerSettingsBtn" data-i18n-aria="settings" aria-label="설정"
             class="w-8 h-8 rounded-lg bg-surface-container-low dark:bg-[#2b241f] border border-[#e6dfd3] dark:border-[#3d342d] flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors active:scale-95 focus:outline-none focus:ring-0 relative overflow-hidden">
             <span id="headerSettingsIcon" class="material-symbols-outlined text-[18px]">settings</span>
-            <img id="headerProfileAvatar" alt="프로필 사진" class="hidden w-full h-full object-cover rounded-lg">
+            <img id="headerProfileAvatar" alt="프로필 사진" data-i18n-alt="profilePhoto" class="hidden w-full h-full object-cover rounded-lg">
           </button>
         </div>
       </div>
@@ -277,7 +277,7 @@
           </div>
           <button id="toggleGrammarBody"
             class="flex items-center gap-0.5 text-on-surface-variant text-[12px] hover:text-on-surface whitespace-nowrap">
-            <span id="grammarToggleLabel">해설 가리기</span>
+            <span id="grammarToggleLabel" data-i18n="grammarToggleClose">해설 가리기</span>
             <span id="grammarChevron" class="material-symbols-outlined text-[16px]">expand_less</span>
           </button>
         </div>
@@ -302,7 +302,7 @@
           <button id="togglePlaylistHeader" class="flex-1 flex items-center justify-between text-left min-w-0">
             <div class="flex items-center space-x-1.5 min-w-0">
               <span class="material-symbols-outlined text-primary text-[18px] shrink-0">queue_music</span>
-              <span id="playlistHeaderLabel" class="text-[14px] text-on-surface font-bold truncate">학습 문장 목록</span>
+              <span id="playlistHeaderLabel" data-i18n="playlistTitle" class="text-[14px] text-on-surface font-bold truncate">학습 문장 목록</span>
             </div>
             <span id="playlistChevron"
               class="material-symbols-outlined text-on-surface-variant text-[20px] shrink-0">expand_less</span>
@@ -502,7 +502,7 @@
               <span id="settingsAvatarInitials" class="hidden" data-i18n="defaultAvatar">Mimi</span>
               <img id="settingsAvatarPhoto" src="./icons/logo.png" alt="Mimi" class="w-full h-full object-cover">
             </div>
-            <button aria-label="프로필 수정" type="button"
+            <button aria-label="프로필 수정" data-i18n-aria="editProfilePhoto" type="button"
               class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-sm">
               <span class="material-symbols-outlined text-[12px]">edit</span>
             </button>
@@ -527,7 +527,7 @@
         <div class="pt-2 border-t border-[#e6dfd3]/60 dark:border-[#3d342d]" id="detailedProgressSection">
           <div id="settingsProgressLinkBtn" role="button" tabindex="0"
             class="w-full flex items-center justify-between py-1.5 px-2 -mx-2 rounded-lg hover:bg-surface-container/60 dark:hover:bg-[#2b241f] transition-colors text-left group cursor-pointer select-none active:scale-[0.99]"
-            title="내 진도 화면으로 이동">
+            title="내 진도 화면으로 이동" data-i18n-title="goToProgress">
             <div
               class="text-[12px] text-on-surface-variant font-medium flex items-center gap-1.5 group-hover:text-primary transition-colors">
               <span data-i18n="overallProgressRate" class="font-bold text-on-surface">전체 진도율</span>
@@ -541,7 +541,7 @@
           </div>
           <div
             class="w-full bg-surface-container dark:bg-[#332b25] h-1.5 rounded-full overflow-hidden mt-1 cursor-pointer"
-            id="progressTrackClick" title="내 진도 화면으로 이동">
+            id="progressTrackClick" title="내 진도 화면으로 이동" data-i18n-title="goToProgress">
             <div id="settingsProgressBar"
               class="bg-primary h-full rounded-full transition-all duration-300 pointer-events-none" style="width: 0%">
             </div>
@@ -567,7 +567,7 @@
             <div id="settingsTargetLangGrid" class="grid grid-cols-4 gap-1"></div>
             <div id="settingsAudioPackBar"
               class="mt-2 pt-2 border-t border-[#e6dfd3]/60 dark:border-[#3d342d] flex items-center justify-between gap-2">
-              <span id="settingsAudioPackStatus" class="text-[11px] font-medium text-on-surface-variant truncate">음성팩 확인
+              <span id="settingsAudioPackStatus" data-i18n="audioPackChecking" class="text-[11px] font-medium text-on-surface-variant truncate">음성팩 확인
                 중...</span>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button id="settingsDownloadPackBtn" type="button" data-i18n="audioPackDownloadBtn"
@@ -958,8 +958,8 @@
       <div class="flex items-start justify-between gap-2 pb-2 border-b border-[#e6dfd3]/60 dark:border-[#3d342d]">
         <div class="space-y-0.5 min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
-            <h3 id="wordPopupTerm" class="text-[17px] font-bold spanish-point-color tracking-tight break-words">단어</h3>
-            <span id="wordPopupPos"
+            <h3 id="wordPopupTerm" data-i18n="wordPopupDefaultTerm" class="text-[17px] font-bold spanish-point-color tracking-tight break-words">단어</h3>
+            <span id="wordPopupPos" data-i18n="wordPopupPosLabel"
               class="text-[11px] font-semibold bg-surface-container dark:bg-[#332b25] text-primary px-2 py-0.5 rounded border border-[#ebe5db] dark:border-[#473d35]">품사</span>
           </div>
         </div>

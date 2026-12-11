@@ -1,9 +1,9 @@
 // Language helper: 4-language definitions, shared selector rendering, and language switching.
 export const LANG_OPTIONS = [
-  { code: 'ko', label: '한국어', flag: '🇰🇷', hideLabel: '한국어 문장 가리기' },
-  { code: 'en', label: 'English', flag: '🇺🇸', hideLabel: '영어 문장 가리기' },
-  { code: 'es', label: 'Español', flag: '🇪🇸', hideLabel: '스페인어 문장 가리기' },
-  { code: 'ja', label: '日本語', flag: '🇯🇵', hideLabel: '일본어 문장 가리기' }
+  { code: 'ko', label: '한국어', flag: '🇰🇷', hideKey: 'hideLangKo' },
+  { code: 'en', label: 'English', flag: '🇺🇸', hideKey: 'hideLangEn' },
+  { code: 'es', label: 'Español', flag: '🇪🇸', hideKey: 'hideLangEs' },
+  { code: 'ja', label: '日本語', flag: '🇯🇵', hideKey: 'hideLangJa' }
 ];
 
 export function detectDeviceLanguages(nav = typeof navigator !== 'undefined' ? navigator : null) {
@@ -40,7 +40,7 @@ export const LangHelper = {
     });
   },
 
-  applyLanguageUI(targetLang, uiLang, UIRenderer, AudioPlayer) {
+  applyLanguageUI(targetLang, uiLang, UIRenderer, AudioPlayer, I18n) {
     UIRenderer.setLanguage(targetLang);
     UIRenderer.setUiLanguage(uiLang);
     AudioPlayer.setLanguage(targetLang);
@@ -50,13 +50,15 @@ export const LangHelper = {
     const targetFlag = document.getElementById('toggleTargetFlag');
     if (targetFlag) targetFlag.textContent = targetMeta.flag;
     if (targetBtn) {
-      targetBtn.setAttribute('aria-label', targetMeta.hideLabel);
-      targetBtn.setAttribute('title', targetMeta.hideLabel);
+      const hideLabel = I18n.t(targetMeta.hideKey);
+      targetBtn.setAttribute('aria-label', hideLabel);
+      targetBtn.setAttribute('title', hideLabel);
     }
 
     const uiMeta = LANG_OPTIONS.find((l) => l.code === uiLang) || LANG_OPTIONS[0];
     const uiFlag = document.getElementById('toggleUiFlag');
     if (uiFlag) uiFlag.textContent = uiMeta.flag;
+    document.documentElement.lang = uiLang;
   },
 
   async applyLanguages(uiLang, targetLang, ctx) {
@@ -88,7 +90,7 @@ export const LangHelper = {
       UIRenderer.updateLevelChipsUI(appState.currentLevel);
     }
 
-    this.applyLanguageUI(nextTarget, uiLang, UIRenderer, AudioPlayer);
+    this.applyLanguageUI(nextTarget, uiLang, UIRenderer, AudioPlayer, I18n);
     onAfterLoad(targetChanged);
   },
 

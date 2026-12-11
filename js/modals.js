@@ -3,6 +3,17 @@ import { Storage } from './storage.js';
 import { I18n } from './i18n.js';
 
 export const ModalHelper = {
+  // 해설(문법) 접이식 영역의 아이콘·라벨을 현재 열림 상태와 언어에 맞춘다.
+  syncGrammarToggleLabel() {
+    const content = document.getElementById('grammarContent');
+    if (!content) return;
+    const hidden = content.classList.contains('hidden');
+    const chevron = document.getElementById('grammarChevron');
+    const label = document.getElementById('grammarToggleLabel');
+    if (chevron) chevron.textContent = hidden ? 'expand_more' : 'expand_less';
+    if (label) label.textContent = hidden ? I18n.t('grammarToggleOpen', '해설 펼치기') : I18n.t('grammarToggleClose', '해설 가리기');
+  },
+
   bindTutorialModal() {
     const actionTooltip = document.getElementById('actionTooltip');
     const closeTooltipBtn = document.getElementById('closeTooltipBtn');
@@ -44,9 +55,8 @@ export const ModalHelper = {
 
   bindAccordions() {
     document.getElementById('toggleGrammarBody')?.addEventListener('click', () => {
-      const isHidden = document.getElementById('grammarContent').classList.toggle('hidden');
-      document.getElementById('grammarChevron').textContent = isHidden ? 'expand_more' : 'expand_less';
-      document.getElementById('grammarToggleLabel').textContent = isHidden ? I18n.t('grammarToggleOpen', '해설 펼치기') : I18n.t('grammarToggleClose', '해설 가리기');
+      document.getElementById('grammarContent').classList.toggle('hidden');
+      this.syncGrammarToggleLabel();
     });
 
     document.getElementById('togglePlaylistHeader')?.addEventListener('click', () => {

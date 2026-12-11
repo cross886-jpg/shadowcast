@@ -148,7 +148,7 @@ export const UIRenderer = {
 
     if (matched) {
       termElem.textContent = matched.word;
-      posElem.textContent = matched.pos || I18n.t('wordPopupDefaultTerm', '단어');
+      posElem.textContent = matched.pos ? I18n.tPos(matched.pos) : I18n.t('wordPopupPosLabel', '품사');
       meaningElem.textContent = resolveLocalized(matched.meaning, this.uiLang);
       const note = resolveLocalized(matched.note, this.uiLang);
       if (note && note.trim()) {
@@ -226,7 +226,7 @@ export const UIRenderer = {
       tile.innerHTML = `
         <div class="flex items-start justify-between gap-1.5">
           <span class="font-bold text-[#1e1b18] dark:text-[#f5eee6] text-[13px] leading-snug break-words flex-1">${item.word}</span>
-          <span class="text-[10px] text-[#85613d] dark:text-[#d4a373] font-semibold bg-[#f8f5ee] dark:bg-[#332b25] px-1.5 py-0.5 rounded border border-[#ebe5db] dark:border-[#473d35] shrink-0 mt-0.5">${item.pos}</span>
+          <span class="text-[10px] text-[#85613d] dark:text-[#d4a373] font-semibold bg-[#f8f5ee] dark:bg-[#332b25] px-1.5 py-0.5 rounded border border-[#ebe5db] dark:border-[#473d35] shrink-0 mt-0.5">${I18n.tPos(item.pos)}</span>
         </div>
         <span class="text-[11px] text-[#554b42] dark:text-[#c3b7ab] font-medium leading-snug break-words">${meaning}</span>
         ${hasNote ? `<div class="mt-0.5 text-[10px] text-[#7d736a] dark:text-[#9c8e80] bg-[#faf7f2] dark:bg-[#231e1a] px-1.5 py-0.5 rounded leading-normal border border-[#ebe5db] dark:border-[#3d342d] break-words"><span class="font-semibold text-primary">${I18n.t('vocabNotePrefix', '메모:')}</span> ${note}</div>` : ''}

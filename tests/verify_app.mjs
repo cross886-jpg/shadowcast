@@ -97,6 +97,7 @@ console.log(`   PASS: ${rubyCount} kanji tokens mapped to <ruby><rt>, 0 non-kanj
 
 // 4. Verify zero leaked Korean hardcoded strings in non-Korean UI modes (en, es, ja)
 console.log('4) Verifying zero Korean leakage in en, es, ja UI modes...');
+const jsFiles = fs.readdirSync(path.join(ROOT, 'js')).filter((f) => f.endsWith('.js'));
 const forbiddenUiKeys = ['statusWaiting', 'overallProgressRate', 'viewDetail', 'defaultRepeatLabel', 'waitMultiplierLabel', 'baseSpeedLabel'];
 for (const uiLang of ['en', 'es', 'ja']) {
   const dict = i18nByLang[uiLang];
@@ -106,8 +107,38 @@ for (const uiLang of ['en', 'es', 'ja']) {
   }
 }
 
+// Verify no Korean leaked into any en/es/ja string value (keys may be Korean).
+const koreanAllowedKeys = new Set(['formHaeyo', 'formHapsyo']); // 한국어 어미 표기는 학습용으로 유지
+for (const uiLang of ['en', 'es', 'ja']) {
+  const dict = i18nByLang[uiLang];
+  const offenders = [];
+  const walk = (value, keyPath) => {
+    if (typeof value === 'string') {
+      if (/[\uac00-\ud7a3]/.test(value) && !koreanAllowedKeys.has(keyPath)) offenders.push(`${keyPath}=${value}`);
+    } else if (value && typeof value === 'object') {
+      for (const [k, v] of Object.entries(value)) walk(v, k);
+    }
+  };
+  for (const [k, v] of Object.entries(dict)) walk(v, k);
+  assert.deepEqual(offenders, [], `Korean text leaked in i18n/${uiLang}.json: ${offenders.slice(0, 5).join(', ')}`);
+}
+
+// Verify every icon that HTML/JS can put into an icon span exists in the bundled subset.
+const iconManifest = new Set(loadJson('fonts/icons.json'));
+const iconSources = { 'index.html': indexHtml, ...Object.fromEntries(jsFiles.map((f) => [`js/${f}`, fs.readFileSync(path.join(ROOT, 'js', f), 'utf8')])) };
+const usedIcons = new Set();
+for (const src of Object.values(iconSources)) {
+  for (const m of src.matchAll(/material-symbols-outlined[^>]*>\s*([a-z0-9_]+)\s*</g)) usedIcons.add(m[1]);
+  for (const m of src.matchAll(/icon:\s*'([a-z0-9_]+)'/g)) usedIcons.add(m[1]);
+}
+// 동적으로 갈아 끼우는 아이콘들: 폰트 서브셋에서 빠지면 글자(PAUSE/MIC)로 보인다.
+const dynamicIcons = ['pause', 'play_arrow', 'mic', 'volume_up', 'headphones', 'expand_more', 'expand_less'];
+for (const name of dynamicIcons) usedIcons.add(name);
+const missingIcons = [...usedIcons].filter((name) => !iconManifest.has(name));
+assert.deepEqual(missingIcons, [], `Icon(s) missing from fonts/icons.json — regenerate the woff2 subset: ${missingIcons.join(', ')}`);
+assert.ok(fs.statSync(path.join(ROOT, 'fonts/material-symbols-outlined.woff2')).size > 20000, 'icon woff2 subset looks truncated');
+
 // Verify all JS files are <= 500 lines
-const jsFiles = fs.readdirSync(path.join(ROOT, 'js')).filter((f) => f.endsWith('.js'));
 for (const f of jsFiles) {
   const lines = fs.readFileSync(path.join(ROOT, 'js', f), 'utf8').split('\n').length - 1;
   assert.ok(lines <= 500, `js/${f} exceeds 500 lines (${lines})`);

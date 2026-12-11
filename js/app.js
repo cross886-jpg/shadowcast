@@ -36,7 +36,6 @@ async function init() {
   domMap.progressFill = document.getElementById('speakingProgressFill');
 
   UIRenderer.init(domMap);
-  LangHelper.applyLanguageUI(appState.currentLang, appState.uiLang, UIRenderer, AudioPlayer);
   const theme = getEffectiveTheme(appState.settings.theme, appState.settings.nightAutoDark);
   document.documentElement.classList.toggle('dark', theme === 'dark');
 
@@ -45,11 +44,9 @@ async function init() {
 
   await I18n.load(appState.uiLang);
   I18n.applyDOM();
-  if (!appState.settings.autoExpandVerbs) {
-    document.getElementById('grammarContent')?.classList.add('hidden');
-    document.getElementById('grammarChevron').textContent = 'expand_more';
-    document.getElementById('grammarToggleLabel').textContent = I18n.t('grammarToggleOpen', '해설 펼치기');
-  }
+  LangHelper.applyLanguageUI(appState.currentLang, appState.uiLang, UIRenderer, AudioPlayer, I18n);
+  if (!appState.settings.autoExpandVerbs) document.getElementById('grammarContent')?.classList.add('hidden');
+  ModalHelper.syncGrammarToggleLabel();
   await DataLoader.loadAll(appState.currentLang);
 
   AudioPlayer.setSpeed(appState.settings.speed);
@@ -100,8 +97,7 @@ async function init() {
       }
       if (changes.autoExpandVerbs !== undefined) {
         document.getElementById('grammarContent')?.classList.toggle('hidden', !changes.autoExpandVerbs);
-        document.getElementById('grammarChevron').textContent = changes.autoExpandVerbs ? 'expand_less' : 'expand_more';
-        document.getElementById('grammarToggleLabel').textContent = changes.autoExpandVerbs ? I18n.t('grammarToggleClose', '해설 가리기') : I18n.t('grammarToggleOpen', '해설 펼치기');
+        ModalHelper.syncGrammarToggleLabel();
       }
 
       UIRenderer.updateMultiplierChips(AudioPlayer.repeatCount, AudioPlayer.speed, AudioPlayer.waitMultiplier);
@@ -141,8 +137,7 @@ function handleLanguageChange(uiLang, targetLang) {
       UIRenderer.updateMultiplierChips(AudioPlayer.repeatCount, AudioPlayer.speed, AudioPlayer.waitMultiplier);
       UIRenderer.renderActiveFilterBanner(appState.filterMode, () => clearFilterMode());
       UIRenderer.updatePlaylistTitle(appState.filterMode, appState.onlyBookmarks);
-      const isGrammarHidden = document.getElementById('grammarContent')?.classList.contains('hidden');
-      document.getElementById('grammarToggleLabel').textContent = isGrammarHidden ? I18n.t('grammarToggleOpen', '해설 펼치기') : I18n.t('grammarToggleClose', '해설 가리기');
+      ModalHelper.syncGrammarToggleLabel();
       populateCategories();
       const s = targetChanged ? getResumeSentence(getCurrentList()) : DataLoader.getById(appState.currentSentenceId);
       selectSentence(s?.id || null, false);
