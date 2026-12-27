@@ -81,10 +81,10 @@ export const ProgressView = {
     if (!container) return;
 
     const levels = [
-      { key: 'a1', label: 'A1', sub: I18n.t('levelSubA1', '기초 (Principiante)'), color: '#6B8E78', bgLight: '#EDF3EF' },
-      { key: 'a2', label: 'A2', sub: I18n.t('levelSubA2', '초급 (Básico)'), color: '#C86D51', bgLight: '#FDF0EC' },
-      { key: 'b1', label: 'B1', sub: I18n.t('levelSubB1', '중급 (Intermedio)'), color: '#A0988E', bgLight: '#EFE9DF' },
-      { key: 'b2', label: 'B2', sub: I18n.t('levelSubB2', '고급 (Avanzado)'), color: '#A0988E', bgLight: '#EFE9DF' }
+      { key: 'a1', label: 'A1', sub: I18n.t('levelSubA1', '기초 (A1)'), color: '#6B8E78', bgLight: '#EDF3EF' },
+      { key: 'a2', label: 'A2', sub: I18n.t('levelSubA2', '초급 (A2)'), color: '#C86D51', bgLight: '#FDF0EC' },
+      { key: 'b1', label: 'B1', sub: I18n.t('levelSubB1', '중급 (B1)'), color: '#A0988E', bgLight: '#EFE9DF' },
+      { key: 'b2', label: 'B2', sub: I18n.t('levelSubB2', '중상급 (B2)'), color: '#A0988E', bgLight: '#EFE9DF' }
     ];
 
     container.innerHTML = levels.map((lvl) => {

@@ -80,7 +80,7 @@ export const SettingsView = {
         a1: I18n.t('levelBadgeA1', 'A1 기초 레벨 도전 중'),
         a2: I18n.t('levelBadgeA2', 'A2 초급 레벨 도전 중'),
         b1: I18n.t('levelBadgeB1', 'B1 중급 레벨 도전 중'),
-        b2: I18n.t('levelBadgeB2', 'B2 고급 레벨 도전 중')
+        b2: I18n.t('levelBadgeB2', 'B2 중상급 레벨 도전 중')
       };
       levelBadge.textContent = levelNames[currentLevel] || I18n.t('levelBadgeDefault', '섀도잉 진행 중');
     }
