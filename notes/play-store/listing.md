@@ -11,7 +11,7 @@
 | 앱/게임 | 앱 |
 | 카테고리 | 교육 (Education) |
 | 유료/무료 | 무료 |
-| 광고 포함 | 아니요 — **단, 아래 "출시 전 고칠 것"의 광고 자리표 제거가 먼저** |
+| 광고 포함 | 아니요 (광고 자리표는 v1.5.0에서 제거) |
 | 인앱 구매 | 없음 |
 | 연락처 이메일 | [사업자 메일 확정 후 기재] (현재 privacy.html에는 cross886@gmail.com) |
 | 웹사이트 | https://cross886-jpg.github.io/shadowcast/ |
@@ -157,13 +157,13 @@ mimi Loop은 비공식 학습 보조 도구입니다. 문장·번역·합성 음
 | `05-progress.png` | My Progress: sentences completed overall and by level, favorites and daily streak. | Mi progreso: frases completadas en total y por nivel, favoritas y racha diaria. | 내 진도: 전체·등급별 완료 문장, 즐겨찾기, 연속 학습일. |
 | `06-settings-language.png` | Settings: change languages, download the offline audio pack and set repeat count. | Ajustes: cambia de idioma, descarga el paquete de audio sin conexión y elige las repeticiones. | 설정: 언어 변경, 오프라인 음성팩 내려받기, 반복 횟수 설정. |
 
-**현재 스크린샷은 초안입니다.** 아래 두 문제를 고친 뒤 같은 스크립트로 다시 캡처해야 합니다.
+2026-12-27 앱 수정(아래) 뒤 다시 캡처한 최종본입니다. 하단 광고 막대·깨진 i18n 키가 없는 것을 화면과 DOM 검사로 확인했습니다.
 
-## 출시 전 고칠 것 (앱 코드 — 이번 작업에서는 고치지 않음)
+## 출시 전 고친 앱 문제 (v1.5.0, sw v71)
 
-1. **광고 자리표 노출**: 모든 화면 아래에 "Ad Banner Safe Area (56px)" / "광고 배너 안전 여백 구역 (56px)" 막대가 보입니다(`index.html:321` `<aside class="bottom-ad-banner">`, i18n `adBannerPlaceholder`). "광고 없음"으로 등록하면서 이 문구가 보이면 심사·사용자 모두에게 혼란을 줍니다. 광고를 넣기 전까지 숨기거나 문구를 비워야 합니다.
-2. **내 진도 화면 "0itemsUnit"**: en/es에서 `itemsUnit`이 빈 문자열이라 `I18n.t`(`js/i18n.js:64`)가 키 이름을 그대로 보여 줍니다(`05-progress.png`에 보임).
-3. 설정 화면의 앱 버전은 i18n 고정 문구 "v1.5.0"(index.html 기본값은 v1.4.2), package.json은 1.0.0으로 서로 다릅니다. 출시 버전(versionName)과 맞춥니다.
+1. 하단 "광고 배너 안전 여백 구역 (56px)" 막대 제거(`index.html`의 `<aside class="bottom-ad-banner">`, CSS, i18n `adBannerPlaceholder`·`adAreaAria`). 하단 여백은 68px → 16px + 안전 영역.
+2. 내 진도 화면 "0itemsUnit" 수정: en `" items"`, es `" frases"`, 그리고 `I18n.t`가 값이 빈 문자열인 키도 키 이름 대신 빈 값으로 쓰도록 방어.
+3. 버전 표기 통일: 화면 `v1.5.0`, `package.json` `1.5.0`. TWA의 versionName도 1.5.0으로 맞춥니다.
 
 ## 그 밖에 필요한 그래픽 (아직 없음)
 

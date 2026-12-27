@@ -61,7 +61,8 @@ export const I18n = {
   },
 
   t(key, fallback = '', vars = null) {
-    let str = translations[key] || fallback || key;
+    // A key that exists with an empty value stays empty instead of showing the key name.
+    let str = Object.hasOwn(translations, key) ? translations[key] : fallback || key;
     if (vars) {
       for (const [k, v] of Object.entries(vars)) {
         str = str.replaceAll(`{${k}}`, String(v));

@@ -6,15 +6,15 @@
 | --- | --- |
 | 음성 mp3 | es 440 · en 440 · ko 440 · ja 440 = 1,760개. 모든 문장의 `audioUrl` 파일 있음, 고아 파일 0 |
 | 학습 데이터 | 언어별 440문장(A1 125 · A2 115 · B1 100 · B2 100), id 중복 없음 |
-| 서비스워커 | `shadowcast-v70`(terms.html 추가로 v69→v70). ASSETS 목록의 파일 전부 존재, index/css/js가 참조하는 로컬 파일 전부 포함 |
+| 서비스워커 | `shadowcast-v71`(terms.html 추가로 v70, 앱 수정으로 v71). ASSETS 목록의 파일 전부 존재, index/css/js가 참조하는 로컬 파일 전부 포함 |
 | 오프라인 | 헤드리스 Chrome에서 SW 제어 확인 → 네트워크 끊고 새로고침: 440문장 표시, 아이콘 글꼴 로드, 4개 언어 데이터·privacy·terms 캐시 응답 OK. 음성은 음성팩을 받은 언어만 오프라인 재생 |
 | manifest.json | 동작은 정상. TWA 전에 `id`/`scope` 추가, 아이콘 any·maskable 분리, 한국어 고정 name/description 정리 권장(`notes/twa/README.md`) |
 | `npm test` | 7개 검사 모두 통과 |
 | 외부 요청 | 클라이언트 코드에 외부 URL 0개. 분석·광고·추적 코드 없음, 마이크 사용 없음 |
 
-## 출시 전 고칠 앱 문제
+## 출시 전 앱 문제
 
-`notes/play-store/listing.md`의 "출시 전 고칠 것" 참고 (광고 자리표 노출, "0itemsUnit", 버전 표기 불일치).
+광고 자리표 노출, "0itemsUnit", 버전 표기 불일치 — v1.5.0(sw v71)에서 모두 수정하고 스크린샷 재캡처 완료. 자세한 내용은 `notes/play-store/listing.md`.
 
 ## 사업자 등록 후 할 일
 
@@ -25,5 +25,5 @@
 - [ ] 문의 이메일을 사업자 메일로 바꿀지 결정(privacy.html은 현재 개인 Gmail)
 - [ ] 음성 생성 경로 확인, 필요하면 상업 이용 가능한 TTS로 재생성(CREDITS.md)
 - [ ] 아이콘·마스코트 제작 방식 CREDITS.md에 기재
-- [ ] 그래픽 이미지 1024×500 제작, 앱 수정 후 스크린샷 재캡처
+- [ ] 그래픽 이미지 1024×500 제작
 - [ ] 데이터 보안 설문·콘텐츠 등급 설문·타깃 연령(18+) 입력
